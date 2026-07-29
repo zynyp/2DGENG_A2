@@ -18,9 +18,12 @@ public class Player : MonoBehaviour
 
     private bool inputStateAttack;
 
+    private bool inputStateRoll;
+
     private bool isWallInFront;
 
     private bool isGrounded;
+    private bool isLaunched;
     private float timeFallingSecs;
 
     private float attackCooldownSecs;
@@ -28,12 +31,18 @@ public class Player : MonoBehaviour
     private float attackAmtMove;
     private float attackAmtMoveDelaySecs;
 
+    private float rollCooldownSecs;
+    private float rollAmtMove;
+
     private static readonly int idFVelY = Animator.StringToHash("fVelY");
 
     private static readonly int idBIsMoving   = Animator.StringToHash("bIsMoving"  );
     private static readonly int idBIsGrounded = Animator.StringToHash("bIsGrounded");
 
     private static readonly int idTAttack = Animator.StringToHash("tAttack");
+    private static readonly int idTRoll   = Animator.StringToHash("tRoll"  );
+    private static readonly int idTHit    = Animator.StringToHash("tHit"   );
+    private static readonly int idTDie    = Animator.StringToHash("tDie"   );
 
     private static readonly int idFIdleVariantChance   = Animator.StringToHash("fIdleVariantChance"  );
     private static readonly int idFAttackVariantChance = Animator.StringToHash("fAttackVariantChance");
@@ -55,15 +64,21 @@ public class Player : MonoBehaviour
 
         inputStateAttack = false;
 
+        inputStateRoll = false;
+
         isWallInFront = false;
 
         isGrounded = false;
+        isLaunched = false;
         timeFallingSecs = Mathf.Infinity;
 
         attackCooldownSecs = -0.2f;
 
         attackAmtMove = 0.0f;
         attackAmtMoveDelaySecs = 0.0f;
+
+        rollCooldownSecs = 0.0f;
+        rollAmtMove = 0.0f;
 
         RefreshIdleVariantChance();
     }
@@ -127,6 +142,17 @@ public class Player : MonoBehaviour
             }
         }
         else attackCooldownSecs -= Time.deltaTime;
+
+        inputStateRoll = input.Player.Roll.WasPressedThisFrame();
+
+        if (inputStateRoll && isGrounded && rollCooldownSecs <= 0.0f)
+        {
+            rollCooldownSecs = 0.6f;
+            rollAmtMove = 6.4f * Mathf.Sign(transform.localScale.x);
+
+            animator.SetTrigger(idTRoll);
+        }
+        else rollCooldownSecs -= Time.deltaTime;
     }
 
     private void FixedUpdate()
@@ -138,27 +164,48 @@ public class Player : MonoBehaviour
             Physics2D.Raycast(posCheckForward + Vector2.up   * collider.size / 2.0f, Vector2.right * Mathf.Sign(transform.localScale.x), 0.1f) ||
             Physics2D.Raycast(posCheckForward + Vector2.down * collider.size / 2.0f, Vector2.right * Mathf.Sign(transform.localScale.x), 0.1f);
 
-        if (attackAmtMoveDelaySecs > 0.0f) attackAmtMoveDelaySecs -= Time.fixedDeltaTime;
-        else
-        {
-            body.linearVelocityX += attackAmtMove;
-            attackAmtMove = 0.0f;
-        }
-
         if (input.Player.MoveX.IsPressed() /* inputStateMoveX != 0.0f */)
         {
             if (!isWallInFront) body.linearVelocityX = inputStateMoveX * 3.6f;
         }
-        else body.linearVelocityX *= 1.0f - 1.8f * Time.fixedDeltaTime;
+        else body.linearVelocityX *= 1.0f - (isLaunched ? 0.6f : 1.8f) * Time.fixedDeltaTime;
+
+        if (attackAmtMoveDelaySecs > 0.0f) attackAmtMoveDelaySecs -= Time.fixedDeltaTime;
+        else
+        {
+            if (!Mathf.Approximately(attackAmtMove, 0.0f))
+            {
+                body.AddForceX(attackAmtMove, ForceMode2D.Impulse);
+                if (!input.Player.MoveX.IsPressed()) body.linearVelocityX = inputStateMoveX * 3.6f + attackAmtMove;
+            }
+
+            if (!input.Player.MoveX.IsPressed() /* inputStateMoveX == 0.0f */ || attackCooldownSecs < 0.16f) attackAmtMove = 0.0f;
+        }
+
+        if (!Mathf.Approximately(rollAmtMove, 0.0f))
+        {
+            body.AddForceX(rollAmtMove, ForceMode2D.Impulse);
+            if (!input.Player.MoveX.IsPressed()) body.linearVelocityX = inputStateMoveX * 3.6f + rollAmtMove;
+        }
+
+        if (!input.Player.MoveX.IsPressed() /* inputStateMoveX == 0.0f */ || rollCooldownSecs < 0.48f) rollAmtMove = 0.0f;
 
         isGrounded =
             Physics2D.Raycast(posCheckGround + Vector2.left  * collider.size / 2.0f, Vector2.down, 0.1f) ||
             Physics2D.Raycast(posCheckGround + Vector2.right * collider.size / 2.0f, Vector2.down, 0.1f);
 
-        if (isGrounded && Mathf.Abs(body.linearVelocityY) < 0.01f) timeFallingSecs = 0.0f;
+        if (isGrounded && Mathf.Abs(body.linearVelocityY) < 0.01f)
+        {
+            timeFallingSecs = 0.0f;
+            isLaunched = false;
+        }
         else timeFallingSecs += Time.fixedDeltaTime;
 
-        if (inputStateJump && timeFallingSecs < 0.06f) body.AddForceY(1.8f, ForceMode2D.Impulse);
+        if (inputStateJump && timeFallingSecs < 0.06f)
+        {
+            body.AddForceY(1.8f, ForceMode2D.Impulse);
+            isLaunched = true;
+        }
 
         Vector2 vel = body.linearVelocity;
 
