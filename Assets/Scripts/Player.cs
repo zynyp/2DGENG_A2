@@ -157,12 +157,12 @@ public class Player : MonoBehaviour
 
     private void FixedUpdate()
     {
-        Vector2 posCheckForward = body.position + Vector2.right * collider.size / 2.0f * 1.0f * Mathf.Sign(transform.localScale.x) + collider.offset;
-        Vector2 posCheckGround  = body.position + Vector2.down  * collider.size / 2.0f * 1.0f                                      + collider.offset;
+        Vector2 posCheckForward = body.position + Vector2.right * collider.size / 2.0f * Mathf.Sign(transform.localScale.x) + collider.offset;
+        Vector2 posCheckGround  = body.position + Vector2.down  * collider.size / 2.0f                                      + collider.offset;
         
         isWallInFront =
-            Physics2D.Raycast(posCheckForward + Vector2.up   * collider.size / 2.0f, Vector2.right * Mathf.Sign(transform.localScale.x), 0.1f) ||
-            Physics2D.Raycast(posCheckForward + Vector2.down * collider.size / 2.0f, Vector2.right * Mathf.Sign(transform.localScale.x), 0.1f);
+            Physics2D.Raycast(posCheckForward + Vector2.up   * collider.size / 2.0f, Vector2.right * Mathf.Sign(transform.localScale.x), 0.1f, 0b0100_0000 /* 0b1 << 6 */) ||
+            Physics2D.Raycast(posCheckForward + Vector2.down * collider.size / 2.0f, Vector2.right * Mathf.Sign(transform.localScale.x), 0.1f, 0b0100_0000 /* 0b1 << 6 */);
 
         if (input.Player.MoveX.IsPressed() /* inputStateMoveX != 0.0f */)
         {
@@ -191,8 +191,8 @@ public class Player : MonoBehaviour
         if (!input.Player.MoveX.IsPressed() /* inputStateMoveX == 0.0f */ || rollCooldownSecs < 0.48f) rollAmtMove = 0.0f;
 
         isGrounded =
-            Physics2D.Raycast(posCheckGround + Vector2.left  * collider.size / 2.0f, Vector2.down, 0.1f) ||
-            Physics2D.Raycast(posCheckGround + Vector2.right * collider.size / 2.0f, Vector2.down, 0.1f);
+            Physics2D.Raycast(posCheckGround + Vector2.left  * collider.size / 2.0f, Vector2.down, 0.1f, 0b0100_0000 /* 0b1 << 6 */) ||
+            Physics2D.Raycast(posCheckGround + Vector2.right * collider.size / 2.0f, Vector2.down, 0.1f, 0b0100_0000 /* 0b1 << 6 */);
 
         if (isGrounded && Mathf.Abs(body.linearVelocityY) < 0.01f)
         {
