@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 0607dd9211ce5744d940f6f7599e625d
+guid: 252b4afcffad70b498837560d44141f9
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -46,7 +46,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -56,11 +56,11 @@ TextureImporter:
   lightmap: 0
   compressionQuality: 50
   spriteMode: 2
-  spriteExtrude: 1
+  spriteExtrude: 0
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 22
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -122,89 +122,89 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Evil Crow-Dive Attack_0
+      name: BatDive_0
       rect:
         serializedVersion: 2
-        x: 6
-        y: 11
-        width: 25
-        height: 25
+        x: 0
+        y: 0
+        width: 42
+        height: 36
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0389c1d1364b72a10800000000000000
-      internalID: 1884673306861017136
+      spriteID: 1f9d642e8a5f34d4b97fa159c8f3b0aa
+      internalID: 513911822
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Evil Crow-Dive Attack_1
+      name: BatDive_1
       rect:
         serializedVersion: 2
-        x: 49
-        y: 11
-        width: 24
-        height: 25
+        x: 42
+        y: 0
+        width: 42
+        height: 36
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5348ad1fdb357b360800000000000000
-      internalID: 7185303805764469813
+      spriteID: 926ee5023544b6945ae6e746348532e9
+      internalID: 1090432876
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Evil Crow-Dive Attack_2
+      name: BatDive_2
       rect:
         serializedVersion: 2
-        x: 90
-        y: 11
-        width: 25
-        height: 25
+        x: 84
+        y: 0
+        width: 42
+        height: 36
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8a0f16f52140e8b20800000000000000
-      internalID: 3138450467279990952
+      spriteID: f07364f8f02857040bc01fdbdbc65c55
+      internalID: -545505087
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Evil Crow-Dive Attack_3
+      name: BatDive_3
       rect:
         serializedVersion: 2
-        x: 132
-        y: 11
-        width: 25
-        height: 25
+        x: 126
+        y: 0
+        width: 42
+        height: 36
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9442de39f67ed3b10800000000000000
-      internalID: 1962979479012582473
+      spriteID: b40780279f3c5494db57fb323d50ee55
+      internalID: 2100391668
       vertices: []
       indices: 
       edges: []
@@ -213,7 +213,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: a951748b644f2c7499fd37bc2537cd17
     internalID: 0
     vertices: []
     indices: 
@@ -221,12 +221,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":42.0,"y":36.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Evil Crow-Dive Attack_0: 1884673306861017136
-      Evil Crow-Dive Attack_1: 7185303805764469813
-      Evil Crow-Dive Attack_2: 3138450467279990952
-      Evil Crow-Dive Attack_3: 1962979479012582473
+      BatDive_0: 513911822
+      BatDive_1: 1090432876
+      BatDive_2: -545505087
+      BatDive_3: 2100391668
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

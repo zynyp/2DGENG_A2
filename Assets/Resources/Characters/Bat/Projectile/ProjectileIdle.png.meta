@@ -1,31 +1,34 @@
 fileFormatVersion: 2
-guid: 4b0cc4ed0f3a0a747b18c37a3d7175b3
+guid: 0c0cfcf69f945bc48b0ccf13639c6566
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2727103824308725755
-    second: Evil Crow-Idle_0
+      213: 7531223474783001715
+    second: Projectile-Attack Idle_0
   - first:
-      213: 8143899259544671350
-    second: Evil Crow-Idle_1
+      213: -3745857136454729274
+    second: Projectile-Attack Idle_1
   - first:
-      213: -5184252912931999891
-    second: Evil Crow-Idle_2
+      213: 845923048690097574
+    second: Projectile-Attack Idle_2
   - first:
-      213: -3448067777582018787
-    second: Evil Crow-Idle_3
+      213: 2785528377459755826
+    second: Projectile-Attack Idle_3
   - first:
-      213: -6124589437255245178
-    second: Evil Crow-Idle_4
+      213: 3730706335822669947
+    second: Projectile-Attack Idle_4
   - first:
-      213: 7465100406935840015
-    second: Evil Crow-Idle_5
+      213: -4516438795405134985
+    second: Projectile-Attack Idle_5
   - first:
-      213: -8939758514383146541
-    second: Evil Crow-Idle_6
+      213: 5823120145641998063
+    second: Projectile-Attack Idle_6
   - first:
-      213: 3527861338761431840
-    second: Evil Crow-Idle_7
+      213: -1634138942285176793
+    second: Projectile-Attack Idle_7
+  - first:
+      213: -2916184455140278939
+    second: Projectile-Attack Idle_8
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -58,7 +61,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -68,11 +71,11 @@ TextureImporter:
   lightmap: 0
   compressionQuality: 50
   spriteMode: 2
-  spriteExtrude: 1
+  spriteExtrude: 0
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 22
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -134,177 +137,133 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Evil Crow-Idle_0
+      name: ProjectileIdle_0
       rect:
         serializedVersion: 2
-        x: 10
-        y: 10
-        width: 20
-        height: 18
+        x: 0
+        y: 0
+        width: 22
+        height: 22
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: bf7e789ba7e98d520800000000000000
-      internalID: 2727103824308725755
+      spriteID: 67e3c07b438baf545b19d8e4f6fa177d
+      internalID: -1285553052
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Evil Crow-Idle_1
+      name: ProjectileIdle_1
       rect:
         serializedVersion: 2
-        x: 52
-        y: 10
-        width: 20
-        height: 19
+        x: 22
+        y: 0
+        width: 22
+        height: 22
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6741ab37a31f40170800000000000000
-      internalID: 8143899259544671350
+      spriteID: 7f179edfee1a695498879fd0c91ccd0f
+      internalID: 2025330964
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Evil Crow-Idle_2
+      name: ProjectileIdle_2
       rect:
         serializedVersion: 2
-        x: 94
-        y: 10
-        width: 20
-        height: 19
+        x: 44
+        y: 0
+        width: 22
+        height: 22
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d6f67ea6175dd08b0800000000000000
-      internalID: -5184252912931999891
+      spriteID: 0bbb4314e2bda104a99106aeec33eb23
+      internalID: -819059230
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Evil Crow-Idle_3
+      name: ProjectileIdle_3
       rect:
         serializedVersion: 2
-        x: 136
-        y: 10
-        width: 20
-        height: 19
+        x: 66
+        y: 0
+        width: 22
+        height: 22
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d1fc0cbff900620d0800000000000000
-      internalID: -3448067777582018787
+      spriteID: 6b9340a4a2592b94dadbe34bbf61cf71
+      internalID: 825787630
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Evil Crow-Idle_4
+      name: ProjectileIdle_4
       rect:
         serializedVersion: 2
-        x: 178
-        y: 10
-        width: 20
-        height: 19
+        x: 88
+        y: 0
+        width: 22
+        height: 22
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 682aa453b56110ba0800000000000000
-      internalID: -6124589437255245178
+      spriteID: 0608ca735a7c3ee469af338d6d76392f
+      internalID: -820115971
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Evil Crow-Idle_5
+      name: ProjectileIdle_5
       rect:
         serializedVersion: 2
-        x: 220
-        y: 10
-        width: 20
-        height: 19
+        x: 110
+        y: 0
+        width: 22
+        height: 22
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f05e800b44d599760800000000000000
-      internalID: 7465100406935840015
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Evil Crow-Idle_6
-      rect:
-        serializedVersion: 2
-        x: 262
-        y: 10
-        width: 20
-        height: 19
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3d13b6cfef89fe380800000000000000
-      internalID: -8939758514383146541
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Evil Crow-Idle_7
-      rect:
-        serializedVersion: 2
-        x: 304
-        y: 10
-        width: 20
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 02b85b9323b75f030800000000000000
-      internalID: 3527861338761431840
+      spriteID: 2b39dc37234a5264c99475670984e1ec
+      internalID: 622318052
       vertices: []
       indices: 
       edges: []
@@ -313,7 +272,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: fe19f79a01baaef42b16426d034a9db8
     internalID: 0
     vertices: []
     indices: 
@@ -321,16 +280,16 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":22.0,"y":22.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Evil Crow-Idle_0: 2727103824308725755
-      Evil Crow-Idle_1: 8143899259544671350
-      Evil Crow-Idle_2: -5184252912931999891
-      Evil Crow-Idle_3: -3448067777582018787
-      Evil Crow-Idle_4: -6124589437255245178
-      Evil Crow-Idle_5: 7465100406935840015
-      Evil Crow-Idle_6: -8939758514383146541
-      Evil Crow-Idle_7: 3527861338761431840
+      ProjectileIdle_0: -1285553052
+      ProjectileIdle_1: 2025330964
+      ProjectileIdle_2: -819059230
+      ProjectileIdle_3: 825787630
+      ProjectileIdle_4: -820115971
+      ProjectileIdle_5: 622318052
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

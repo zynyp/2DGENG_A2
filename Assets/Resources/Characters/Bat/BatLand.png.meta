@@ -1,16 +1,19 @@
 fileFormatVersion: 2
-guid: f67b84d8edd6a6b45b9dd30b6740a0d5
+guid: 3ffca66902b4cc3429506749ba7cf33d
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8897548887032362614
-    second: Evil Crow-Trans to Fly_0
+      213: 3889463719204276549
+    second: Evil Crow-Land_0
   - first:
-      213: -6623652833384754523
-    second: Evil Crow-Trans to Fly_1
+      213: -6964132100964702436
+    second: Evil Crow-Land_1
   - first:
-      213: -7609302490503009018
-    second: Evil Crow-Trans to Fly_2
+      213: -6920863394220522136
+    second: Evil Crow-Land_2
+  - first:
+      213: 7142102496075117221
+    second: Evil Crow-Land_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -43,7 +46,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -53,11 +56,11 @@ TextureImporter:
   lightmap: 0
   compressionQuality: 50
   spriteMode: 2
-  spriteExtrude: 1
+  spriteExtrude: 0
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 22
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -119,67 +122,89 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Evil Crow-Trans to Fly_0
+      name: BatLand_0
       rect:
         serializedVersion: 2
-        x: 10
-        y: 10
-        width: 20
-        height: 17
+        x: 0
+        y: 0
+        width: 42
+        height: 36
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a8983c0bd6e858480800000000000000
-      internalID: -8897548887032362614
+      spriteID: 861e88e36be6d744394e8fda01b6ebd7
+      internalID: -1899055775
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Evil Crow-Trans to Fly_1
+      name: BatLand_1
       rect:
         serializedVersion: 2
-        x: 51
-        y: 10
-        width: 22
-        height: 20
+        x: 42
+        y: 0
+        width: 42
+        height: 36
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5a2979677de0414a0800000000000000
-      internalID: -6623652833384754523
+      spriteID: 7724dc024e98c944291746e795f4b539
+      internalID: -301462748
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Evil Crow-Trans to Fly_2
+      name: BatLand_2
       rect:
         serializedVersion: 2
-        x: 90
-        y: 12
-        width: 29
-        height: 19
+        x: 84
+        y: 0
+        width: 42
+        height: 36
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 60da21163b3566690800000000000000
-      internalID: -7609302490503009018
+      spriteID: 3de80e0a7b444344ab988d13b4912000
+      internalID: 1419479737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BatLand_3
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 0
+        width: 42
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 557837a6e5776154896a7eead8279e4d
+      internalID: -625433710
       vertices: []
       indices: 
       edges: []
@@ -188,7 +213,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: a2f63db45a09acf439f45337db371d7c
     internalID: 0
     vertices: []
     indices: 
@@ -196,11 +221,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":42.0,"y":36.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Evil Crow-Trans to Fly_0: -8897548887032362614
-      Evil Crow-Trans to Fly_1: -6623652833384754523
-      Evil Crow-Trans to Fly_2: -7609302490503009018
+      BatLand_0: -1899055775
+      BatLand_1: -301462748
+      BatLand_2: 1419479737
+      BatLand_3: -625433710
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

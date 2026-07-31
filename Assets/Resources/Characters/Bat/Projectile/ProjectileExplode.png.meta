@@ -1,25 +1,49 @@
 fileFormatVersion: 2
-guid: b8103ba9e4e21934b9e482864789455e
+guid: b90e7dfcb36b82142ad999ab6119bc05
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -9172032197379981336
-    second: Evil Crow-Fly_0
+      213: 2663496867008776699
+    second: Projectile-Attack Explode_0
   - first:
-      213: 6640904868963409496
-    second: Evil Crow-Fly_1
+      213: 8394053981842615438
+    second: Projectile-Attack Explode_1
   - first:
-      213: 4884272310219863089
-    second: Evil Crow-Fly_2
+      213: 7620682317105458171
+    second: Projectile-Attack Explode_2
   - first:
-      213: 6150185151115457941
-    second: Evil Crow-Fly_3
+      213: -5720022335708128222
+    second: Projectile-Attack Explode_3
   - first:
-      213: -3817851256220231890
-    second: Evil Crow-Fly_4
+      213: -8538669944598821365
+    second: Projectile-Attack Explode_4
   - first:
-      213: -4488086741045715646
-    second: Evil Crow-Fly_5
+      213: 3048417754277304322
+    second: Projectile-Attack Explode_5
+  - first:
+      213: 5338748569531838075
+    second: Projectile-Attack Explode_6
+  - first:
+      213: -261615387146104188
+    second: Projectile-Attack Explode_7
+  - first:
+      213: -2382567647266621571
+    second: Projectile-Attack Explode_8
+  - first:
+      213: -7251392409539054021
+    second: Projectile-Attack Explode_9
+  - first:
+      213: 7068787606925471876
+    second: Projectile-Attack Explode_10
+  - first:
+      213: 1321745597345546673
+    second: Projectile-Attack Explode_11
+  - first:
+      213: -257063939374211407
+    second: Projectile-Attack Explode_12
+  - first:
+      213: -6504729709063251685
+    second: Projectile-Attack Explode_13
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -52,7 +76,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -62,11 +86,11 @@ TextureImporter:
   lightmap: 0
   compressionQuality: 50
   spriteMode: 2
-  spriteExtrude: 1
+  spriteExtrude: 0
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 22
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -128,133 +152,133 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Evil Crow-Fly_0
+      name: ProjectileExplode_0
       rect:
         serializedVersion: 2
-        x: 5
-        y: 13
-        width: 31
-        height: 20
+        x: 0
+        y: 0
+        width: 22
+        height: 22
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8ef78bedf4566b080800000000000000
-      internalID: -9172032197379981336
+      spriteID: 2e1d4d7cf6eb9454c9f9f0f8292fdf8d
+      internalID: 171690171
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Evil Crow-Fly_1
+      name: ProjectileExplode_1
       rect:
         serializedVersion: 2
-        x: 47
-        y: 12
-        width: 31
-        height: 24
+        x: 22
+        y: 0
+        width: 22
+        height: 22
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 85ed9b51bcb392c50800000000000000
-      internalID: 6640904868963409496
+      spriteID: 37f000a0b00c76b4f9d95728e3fa6e36
+      internalID: -970545623
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Evil Crow-Fly_2
+      name: ProjectileExplode_2
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 0
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 425f1d2a9d5bf0d47bfec8b3162824a0
+      internalID: -539792025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProjectileExplode_3
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 0
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18c358062f95023448c43ecfce9028b0
+      internalID: 2024447719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProjectileExplode_4
       rect:
         serializedVersion: 2
         x: 88
-        y: 11
-        width: 33
+        y: 0
+        width: 22
         height: 22
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1347ee4c9cb68c340800000000000000
-      internalID: 4884272310219863089
+      spriteID: 199c475658638c24abc5cc698a55751e
+      internalID: 1376843378
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Evil Crow-Fly_3
+      name: ProjectileExplode_5
       rect:
         serializedVersion: 2
-        x: 131
-        y: 11
-        width: 31
-        height: 19
+        x: 110
+        y: 0
+        width: 22
+        height: 22
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5957e135fc8d95550800000000000000
-      internalID: 6150185151115457941
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Evil Crow-Fly_4
-      rect:
-        serializedVersion: 2
-        x: 174
-        y: 10
-        width: 29
-        height: 21
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e27d6b3a284440bc0800000000000000
-      internalID: -3817851256220231890
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Evil Crow-Fly_5
-      rect:
-        serializedVersion: 2
-        x: 214
-        y: 11
-        width: 33
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 24d54de43ec17b1c0800000000000000
-      internalID: -4488086741045715646
+      spriteID: 3d36923ff7a6ec742ab07a6d477c3b6c
+      internalID: -1331564298
       vertices: []
       indices: 
       edges: []
@@ -263,7 +287,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 0b36c5b072e08ec48b575e269306554f
     internalID: 0
     vertices: []
     indices: 
@@ -271,14 +295,16 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":22.0,"y":22.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Evil Crow-Fly_0: -9172032197379981336
-      Evil Crow-Fly_1: 6640904868963409496
-      Evil Crow-Fly_2: 4884272310219863089
-      Evil Crow-Fly_3: 6150185151115457941
-      Evil Crow-Fly_4: -3817851256220231890
-      Evil Crow-Fly_5: -4488086741045715646
+      ProjectileExplode_0: 171690171
+      ProjectileExplode_1: -970545623
+      ProjectileExplode_2: -539792025
+      ProjectileExplode_3: 2024447719
+      ProjectileExplode_4: 1376843378
+      ProjectileExplode_5: -1331564298
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

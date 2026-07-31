@@ -1,37 +1,37 @@
 fileFormatVersion: 2
-guid: 8d3aea36e7a0b3a458c0cb029e50eeb5
+guid: 2a032e79859ac214dab3268dee03a301
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5343693723975133239
-    second: Projectile-Attack Start_0
+      213: 2388967792632814115
+    second: Evil Crow-Attack Idle_0
   - first:
-      213: -8155408932935572300
-    second: Projectile-Attack Start_1
+      213: -7168841048361254877
+    second: Evil Crow-Attack Idle_1
   - first:
-      213: -5621538077878881611
-    second: Projectile-Attack Start_2
+      213: 4110196931020490435
+    second: Evil Crow-Attack Idle_2
   - first:
-      213: 4193423544077751168
-    second: Projectile-Attack Start_3
+      213: -563002656398328732
+    second: Evil Crow-Attack Idle_3
   - first:
-      213: -265595050889045526
-    second: Projectile-Attack Start_4
+      213: 1436178519172310476
+    second: Evil Crow-Attack Idle_4
   - first:
-      213: 3376854388553704208
-    second: Projectile-Attack Start_5
+      213: -7925001416853647207
+    second: Evil Crow-Attack Idle_5
   - first:
-      213: 7963321214883961469
-    second: Projectile-Attack Start_6
+      213: 3407493073342935944
+    second: Evil Crow-Attack Idle_6
   - first:
-      213: -3135547592541686590
-    second: Projectile-Attack Start_7
+      213: -3949078271264481810
+    second: Evil Crow-Attack Idle_7
   - first:
-      213: -6776689650383717625
-    second: Projectile-Attack Start_8
+      213: 397031322306691627
+    second: Evil Crow-Attack Idle_8
   - first:
-      213: -3040747064527085485
-    second: Projectile-Attack Start_9
+      213: -2308705655526587170
+    second: Evil Crow-Attack Idle_9
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -64,7 +64,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -74,11 +74,11 @@ TextureImporter:
   lightmap: 0
   compressionQuality: 50
   spriteMode: 2
-  spriteExtrude: 1
+  spriteExtrude: 0
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 22
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -140,221 +140,133 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Projectile-Attack Start_0
+      name: BatAttackReady_0
       rect:
         serializedVersion: 2
-        x: 5
-        y: 7
-        width: 31
-        height: 11
+        x: 0
+        y: 0
+        width: 42
+        height: 36
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 738a50e312d982a40800000000000000
-      internalID: 5343693723975133239
+      spriteID: 32a5ab3dc81572120800000000000000
+      internalID: 2388967792632814115
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Projectile-Attack Start_1
+      name: BatAttackReady_1
       rect:
         serializedVersion: 2
-        x: 32
-        y: 7
-        width: 6
-        height: 6
+        x: 42
+        y: 0
+        width: 42
+        height: 36
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4b4e352e8ca22de80800000000000000
-      internalID: -8155408932935572300
+      spriteID: 32040357c09238c90800000000000000
+      internalID: -7168841048361254877
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Projectile-Attack Start_2
+      name: BatAttackReady_2
       rect:
         serializedVersion: 2
-        x: 47
-        y: 10
-        width: 8
-        height: 8
+        x: 84
+        y: 0
+        width: 42
+        height: 36
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5b272b007e84cf1b0800000000000000
-      internalID: -5621538077878881611
+      spriteID: 3c6806ef45a5a0930800000000000000
+      internalID: 4110196931020490435
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Projectile-Attack Start_3
+      name: BatAttackReady_3
       rect:
         serializedVersion: 2
-        x: 51
-        y: 3
-        width: 8
-        height: 8
+        x: 126
+        y: 0
+        width: 42
+        height: 36
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0839381ee78023a30800000000000000
-      internalID: 4193423544077751168
+      spriteID: 46cb6c12110df28f0800000000000000
+      internalID: -563002656398328732
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Projectile-Attack Start_4
+      name: BatAttackReady_4
       rect:
         serializedVersion: 2
-        x: 55
-        y: 10
-        width: 8
-        height: 8
+        x: 168
+        y: 0
+        width: 42
+        height: 36
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ae918a955ba605cf0800000000000000
-      internalID: -265595050889045526
+      spriteID: cc5ef4501c45ee310800000000000000
+      internalID: 1436178519172310476
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Projectile-Attack Start_5
+      name: BatAttackReady_5
       rect:
         serializedVersion: 2
-        x: 69
-        y: 6
-        width: 12
-        height: 14
+        x: 210
+        y: 0
+        width: 42
+        height: 36
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 01366ffcc2ffcde20800000000000000
-      internalID: 3376854388553704208
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Projectile-Attack Start_6
-      rect:
-        serializedVersion: 2
-        x: 77
-        y: 5
-        width: 8
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d7a9d751476638e60800000000000000
-      internalID: 7963321214883961469
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Projectile-Attack Start_7
-      rect:
-        serializedVersion: 2
-        x: 91
-        y: 10
-        width: 8
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2c4b832d31c4c74d0800000000000000
-      internalID: -3135547592541686590
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Projectile-Attack Start_8
-      rect:
-        serializedVersion: 2
-        x: 95
-        y: 3
-        width: 12
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 70bffcbdaac54f1a0800000000000000
-      internalID: -6776689650383717625
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Projectile-Attack Start_9
-      rect:
-        serializedVersion: 2
-        x: 113
-        y: 4
-        width: 16
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3502d07c7a81dc5d0800000000000000
-      internalID: -3040747064527085485
+      spriteID: 99098f7233db40290800000000000000
+      internalID: -7925001416853647207
       vertices: []
       indices: 
       edges: []
@@ -363,7 +275,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: cb5095f5ead7da543b227bdaa04c87dc
     internalID: 0
     vertices: []
     indices: 
@@ -371,18 +283,16 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":42.0,"y":36.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Projectile-Attack Start_0: 5343693723975133239
-      Projectile-Attack Start_1: -8155408932935572300
-      Projectile-Attack Start_2: -5621538077878881611
-      Projectile-Attack Start_3: 4193423544077751168
-      Projectile-Attack Start_4: -265595050889045526
-      Projectile-Attack Start_5: 3376854388553704208
-      Projectile-Attack Start_6: 7963321214883961469
-      Projectile-Attack Start_7: -3135547592541686590
-      Projectile-Attack Start_8: -6776689650383717625
-      Projectile-Attack Start_9: -3040747064527085485
+      BatAttackReady_0: 2388967792632814115
+      BatAttackReady_1: -7168841048361254877
+      BatAttackReady_2: 4110196931020490435
+      BatAttackReady_3: -563002656398328732
+      BatAttackReady_4: 1436178519172310476
+      BatAttackReady_5: -7925001416853647207
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
