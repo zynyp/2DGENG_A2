@@ -14,21 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DataCollectable
   type: 1
   sprite: {fileID: 1801263428120863714, guid: 92279b8634d8ad84f9fad6f44e95611b, type: 3}
-  onCollect:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  dataInt: 0
-  dataFlt: 0
-  dataTransform: {fileID: 0}
+  dataUint: 1
+  dataFlt1: 0
+  dataFlt2: 0

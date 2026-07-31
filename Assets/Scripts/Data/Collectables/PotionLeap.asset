@@ -12,23 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a85d0f009406a74ea2af3dfc2ad222a, type: 3}
   m_Name: PotionLeap
   m_EditorClassIdentifier: Assembly-CSharp::DataCollectable
-  type: 4
+  type: 3
   sprite: {fileID: -488721925442295091, guid: 92279b8634d8ad84f9fad6f44e95611b, type: 3}
-  onCollect:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  dataInt: 0
-  dataFlt: 0
-  dataTransform: {fileID: 0}
+  dataUint: 0
+  dataFlt1: 1.6
+  dataFlt2: 10
