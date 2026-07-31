@@ -13,6 +13,10 @@ public class Player : MonoBehaviour
 
     private InputMap input;
 
+    public uint Health { get; private set; }
+
+    private bool isMoveXPressed;
+
     private float inputStateMoveX;
     private bool inputStateJump;
 
@@ -24,15 +28,42 @@ public class Player : MonoBehaviour
 
     private bool isGrounded;
     private bool isLaunched;
+
     private float timeFallingSecs;
 
-    private float attackCooldownSecs;
+    private float hitCooldownSecs;
 
+    private float attackCooldownSecs;
     private float attackAmtMove;
-    private float attackAmtMoveDelaySecs;
 
     private float rollCooldownSecs;
     private float rollAmtMove;
+
+    [Header("General")]
+    [SerializeField] private uint healthMax = 6;
+
+    [Header("Physics")]
+    [SerializeField] private float distCheck = 0.1f;
+    [SerializeField] private LayerMask maskTerrain;
+
+    [Header("Movement")]
+    [SerializeField] private float  inputMoveAmt = 3.6f;
+    [SerializeField] private float attackMoveAmt = 1.6f;
+    [SerializeField] private float   rollMoveAmt = 6.4f;
+
+    [SerializeField] private float   normalDragAmt = 1.8f;
+    [SerializeField] private float launchedDragAmt = 0.6f;
+
+    [Header("Timing")]
+    [SerializeField] private float hitCooldownMaxSecs = 2.4f;
+
+    [SerializeField] private float jumpMaxSecs = 0.06f;
+
+    [SerializeField] private float attackCooldownMaxSecs    = 0.2f ;
+    [SerializeField] private float attackActiveStopMoveSecs = 0.16f;
+
+    [SerializeField] private float rollCooldownMaxSecs    = 0.6f ;
+    [SerializeField] private float rollActiveStopMoveSecs = 0.48f;
 
     private static readonly int idFVelY = Animator.StringToHash("fVelY");
 
@@ -59,6 +90,10 @@ public class Player : MonoBehaviour
 
     private void Start()
     {
+        Health = healthMax;
+
+        isMoveXPressed = false;
+
         inputStateMoveX = 0.0f;
         inputStateJump = false;
 
@@ -70,12 +105,13 @@ public class Player : MonoBehaviour
 
         isGrounded = false;
         isLaunched = false;
+
         timeFallingSecs = Mathf.Infinity;
 
-        attackCooldownSecs = -0.2f;
+        hitCooldownMaxSecs = 0.0f;
 
+        attackCooldownSecs = 0.0f;
         attackAmtMove = 0.0f;
-        attackAmtMoveDelaySecs = 0.0f;
 
         rollCooldownSecs = 0.0f;
         rollAmtMove = 0.0f;
@@ -95,32 +131,32 @@ public class Player : MonoBehaviour
 
     private void Update()
     {
+        isMoveXPressed = input.Player.MoveX.IsPressed(); /* inputStateMoveX != 0.0f */
+
         animator.SetBool(idBIsGrounded, isGrounded);
 
         inputStateMoveX = input.Player.MoveX.ReadValue<float>();
-        if (input.Player.MoveX.IsPressed() /* inputStateMoveX != 0.0f */) transform.localScale = new Vector3(Mathf.Sign(inputStateMoveX), 1.0f, 1.0f);
+        if (isMoveXPressed) transform.localScale = new Vector3(Mathf.Sign(inputStateMoveX), 1.0f, 1.0f);
 
         inputStateJump = input.Player.Jump.IsPressed();
 
-        inputStateAttack = input.Player.Attack.IsPressed();
+        inputStateAttack = input.Player.Attack.WasPressedThisFrame();
 
         if (inputStateAttack && attackCooldownSecs <= 0.0f)
         {
-            attackCooldownSecs = 0.2f;
-
-            AnimatorStateInfo info = animator.GetCurrentAnimatorStateInfo(0);
-
-            bool startAdvanced =
-                info.IsName("PlayerAttack1") ||
-                info.IsName("PlayerAttack2") ||
-                info.IsName("PlayerAttack3");
+            attackCooldownSecs = attackCooldownMaxSecs;
 
             float chance = Random.value;
             animator.SetFloat(idFAttackVariantChance, chance);
         
             animator.SetTrigger(idTAttack);
 
-            if (!input.Player.MoveX.IsPressed() /* inputStateMoveX == 0.0f */)
+            animator.Update(0.0f);
+
+            AnimatorStateInfo infoNext = animator.GetCurrentAnimatorStateInfo(0);
+            animator.Play(infoNext.fullPathHash, 0, 0.5f /* 4 / 8 */);
+
+            if (!isMoveXPressed)
             {
                 Vector3 posMouseScreen = Mouse.current.position.ReadValue();
                 posMouseScreen.z = -Camera.main.transform.position.z;
@@ -130,16 +166,7 @@ public class Player : MonoBehaviour
                 transform.localScale = new Vector3(Mathf.Sign(posMouseWorld.x - transform.position.x), 1.0f, 1.0f);
             }
 
-            attackAmtMoveDelaySecs = startAdvanced ? 0.0f : 0.2f;
-            attackAmtMove = 1.6f * Mathf.Sign(transform.localScale.x);
-
-            if (startAdvanced)
-            {
-                animator.Update(0.0f);
-
-                AnimatorStateInfo infoNext = animator.GetCurrentAnimatorStateInfo(0);
-                animator.Play(infoNext.fullPathHash, 0, 0.5f /* 4 / 8 */);
-            }
+            attackAmtMove = attackMoveAmt * Mathf.Sign(transform.localScale.x);
         }
         else attackCooldownSecs -= Time.deltaTime;
 
@@ -147,12 +174,14 @@ public class Player : MonoBehaviour
 
         if (inputStateRoll && isGrounded && rollCooldownSecs <= 0.0f)
         {
-            rollCooldownSecs = 0.6f;
-            rollAmtMove = 6.4f * Mathf.Sign(transform.localScale.x);
+            rollCooldownSecs = rollCooldownMaxSecs;
+            rollAmtMove = rollMoveAmt * Mathf.Sign(transform.localScale.x);
 
             animator.SetTrigger(idTRoll);
         }
         else rollCooldownSecs -= Time.deltaTime;
+
+        hitCooldownSecs -= Time.deltaTime;
     }
 
     private void FixedUpdate()
@@ -161,38 +190,34 @@ public class Player : MonoBehaviour
         Vector2 posCheckGround  = body.position + Vector2.down  * collider.size / 2.0f                                      + collider.offset;
         
         isWallInFront =
-            Physics2D.Raycast(posCheckForward + Vector2.up   * collider.size / 2.0f, Vector2.right * Mathf.Sign(transform.localScale.x), 0.1f, 0b0100_0000 /* 0b1 << 6 */) ||
-            Physics2D.Raycast(posCheckForward + Vector2.down * collider.size / 2.0f, Vector2.right * Mathf.Sign(transform.localScale.x), 0.1f, 0b0100_0000 /* 0b1 << 6 */);
+            Physics2D.Raycast(posCheckForward + Vector2.up   * collider.size / 2.0f, Vector2.right * Mathf.Sign(transform.localScale.x), distCheck, maskTerrain) ||
+            Physics2D.Raycast(posCheckForward + Vector2.down * collider.size / 2.0f, Vector2.right * Mathf.Sign(transform.localScale.x), distCheck, maskTerrain);
 
-        if (input.Player.MoveX.IsPressed() /* inputStateMoveX != 0.0f */)
+        if (isMoveXPressed)
         {
-            if (!isWallInFront) body.linearVelocityX = inputStateMoveX * 3.6f;
+            if (!isWallInFront) body.linearVelocityX = inputStateMoveX * inputMoveAmt;
         }
-        else body.linearVelocityX *= 1.0f - (isLaunched ? 0.6f : 1.8f) * Time.fixedDeltaTime;
+        else body.linearVelocityX *= 1.0f - (isLaunched ? launchedDragAmt : normalDragAmt) * Time.fixedDeltaTime;
 
-        if (attackAmtMoveDelaySecs > 0.0f) attackAmtMoveDelaySecs -= Time.fixedDeltaTime;
-        else
+        if (!Mathf.Approximately(attackAmtMove, 0.0f))
         {
-            if (!Mathf.Approximately(attackAmtMove, 0.0f))
-            {
-                body.AddForceX(attackAmtMove, ForceMode2D.Impulse);
-                if (!input.Player.MoveX.IsPressed()) body.linearVelocityX = inputStateMoveX * 3.6f + attackAmtMove;
-            }
-
-            if (!input.Player.MoveX.IsPressed() /* inputStateMoveX == 0.0f */ || attackCooldownSecs < 0.16f) attackAmtMove = 0.0f;
+            body.AddForceX(attackAmtMove, ForceMode2D.Impulse);
+            if (!input.Player.MoveX.IsPressed()) body.linearVelocityX = inputStateMoveX * inputMoveAmt + attackAmtMove;
         }
+
+        if (!isMoveXPressed || attackCooldownSecs < attackActiveStopMoveSecs) attackAmtMove = 0.0f;
 
         if (!Mathf.Approximately(rollAmtMove, 0.0f))
         {
             body.AddForceX(rollAmtMove, ForceMode2D.Impulse);
-            if (!input.Player.MoveX.IsPressed()) body.linearVelocityX = inputStateMoveX * 3.6f + rollAmtMove;
+            if (!input.Player.MoveX.IsPressed()) body.linearVelocityX = inputStateMoveX * inputMoveAmt + rollAmtMove;
         }
 
-        if (!input.Player.MoveX.IsPressed() /* inputStateMoveX == 0.0f */ || rollCooldownSecs < 0.48f) rollAmtMove = 0.0f;
+        if (!isMoveXPressed || rollCooldownSecs < rollActiveStopMoveSecs) rollAmtMove = 0.0f;
 
         isGrounded =
-            Physics2D.Raycast(posCheckGround + Vector2.left  * collider.size / 2.0f, Vector2.down, 0.1f, 0b0100_0000 /* 0b1 << 6 */) ||
-            Physics2D.Raycast(posCheckGround + Vector2.right * collider.size / 2.0f, Vector2.down, 0.1f, 0b0100_0000 /* 0b1 << 6 */);
+            Physics2D.Raycast(posCheckGround + Vector2.left  * collider.size / 2.0f, Vector2.down, distCheck, maskTerrain) ||
+            Physics2D.Raycast(posCheckGround + Vector2.right * collider.size / 2.0f, Vector2.down, distCheck, maskTerrain);
 
         if (isGrounded && Mathf.Abs(body.linearVelocityY) < 0.01f)
         {
@@ -201,7 +226,7 @@ public class Player : MonoBehaviour
         }
         else timeFallingSecs += Time.fixedDeltaTime;
 
-        if (inputStateJump && timeFallingSecs < 0.06f)
+        if (inputStateJump && timeFallingSecs < jumpMaxSecs)
         {
             body.AddForceY(1.8f, ForceMode2D.Impulse);
             isLaunched = true;
@@ -217,28 +242,49 @@ public class Player : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
-        if (body == null || collider == null) return;
+        if (body == null || collider == null)
+        {
+            body = GetComponent<Rigidbody2D>();
+            collider = GetComponent<CapsuleCollider2D>();
+        }
 
         Vector2 posCheckForward = body.position + Vector2.right * collider.size / 2.0f * Mathf.Sign(transform.localScale.x) + collider.offset;
         Vector2 posCheckGround  = body.position + Vector2.down  * collider.size / 2.0f                                      + collider.offset;
         
         Gizmos.color = Color.blue;
 
-        Gizmos.DrawSphere(posCheckForward + Vector2.up   * collider.size / 2.0f, 0.1f);
-        Gizmos.DrawSphere(posCheckForward + Vector2.down * collider.size / 2.0f, 0.1f);
+        Gizmos.DrawSphere(posCheckForward + Vector2.up   * collider.size / 2.0f, distCheck);
+        Gizmos.DrawSphere(posCheckForward + Vector2.down * collider.size / 2.0f, distCheck);
 
-        Gizmos.DrawSphere(posCheckGround + Vector2.left  * collider.size / 2.0f, 0.1f);
-        Gizmos.DrawSphere(posCheckGround + Vector2.right * collider.size / 2.0f, 0.1f);
+        Gizmos.DrawSphere(posCheckGround + Vector2.left  * collider.size / 2.0f, distCheck);
+        Gizmos.DrawSphere(posCheckGround + Vector2.right * collider.size / 2.0f, distCheck);
 
         Gizmos.color = isWallInFront ? Color.green : Color.red;
         
-        Gizmos.DrawLine(posCheckForward + Vector2.up   * collider.size / 2.0f, posCheckForward + Vector2.up   * collider.size / 2.0f + 0.1f * Mathf.Sign(transform.localScale.x) * Vector2.right);
-        Gizmos.DrawLine(posCheckForward + Vector2.down * collider.size / 2.0f, posCheckForward + Vector2.down * collider.size / 2.0f + 0.1f * Mathf.Sign(transform.localScale.x) * Vector2.right);
+        Gizmos.DrawLine(posCheckForward + Vector2.up   * collider.size / 2.0f, posCheckForward + Vector2.up   * collider.size / 2.0f + distCheck * Mathf.Sign(transform.localScale.x) * Vector2.right);
+        Gizmos.DrawLine(posCheckForward + Vector2.down * collider.size / 2.0f, posCheckForward + Vector2.down * collider.size / 2.0f + distCheck * Mathf.Sign(transform.localScale.x) * Vector2.right);
 
         Gizmos.color = isGrounded ? Color.green : Color.red;
 
-        Gizmos.DrawLine(posCheckGround + Vector2.left  * collider.size / 2.0f, posCheckGround + Vector2.left  * collider.size / 2.0f + 0.1f * Vector2.down);
-        Gizmos.DrawLine(posCheckGround + Vector2.right * collider.size / 2.0f, posCheckGround + Vector2.right * collider.size / 2.0f + 0.1f * Vector2.down);
+        Gizmos.DrawLine(posCheckGround + Vector2.left  * collider.size / 2.0f, posCheckGround + Vector2.left  * collider.size / 2.0f + distCheck * Vector2.down);
+        Gizmos.DrawLine(posCheckGround + Vector2.right * collider.size / 2.0f, posCheckGround + Vector2.right * collider.size / 2.0f + distCheck * Vector2.down);
+    }
+
+    public void GetHit()
+    {
+        if (Health == 0) return;
+
+        if (hitCooldownSecs > 0.0f) return;
+        hitCooldownSecs = hitCooldownMaxSecs;
+
+        Health--;
+
+        if (Health == 0)
+        {
+            input.Disable();
+            animator.SetTrigger(idTDie);
+        }
+        else animator.SetTrigger(idTHit);
     }
 
     private void RefreshIdleVariantChance()
