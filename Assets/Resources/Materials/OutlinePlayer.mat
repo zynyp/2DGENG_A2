@@ -20,7 +20,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Outline
+  m_Name: OutlinePlayer
   m_Shader: {fileID: -6465566751694194690, guid: 2f034e2e19f52d6428c845ea03d6fd03, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
