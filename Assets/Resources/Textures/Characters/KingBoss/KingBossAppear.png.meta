@@ -1,46 +1,37 @@
 fileFormatVersion: 2
-guid: 16f659ec5e06242459bf5155393403a4
+guid: 587aa2a5c39f7cb4fa14b770d3676a0e
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5033131608868240517
-    second: Stab and spin throw with no VFX (168x79)_0
+      213: 256208957278509065
+    second: teleport appear (168x79)_0
   - first:
-      213: 4868009935548832773
-    second: Stab and spin throw with no VFX (168x79)_1
+      213: -8555434302639576997
+    second: teleport appear (168x79)_1
   - first:
-      213: -3053329483926044456
-    second: Stab and spin throw with no VFX (168x79)_2
+      213: 3635999737563595368
+    second: teleport appear (168x79)_2
   - first:
-      213: 2568214060812252429
-    second: Stab and spin throw with no VFX (168x79)_3
+      213: 864570385568836256
+    second: teleport appear (168x79)_3
   - first:
-      213: -1465503771528848076
-    second: Stab and spin throw with no VFX (168x79)_4
+      213: -3085412474696973495
+    second: teleport appear (168x79)_4
   - first:
-      213: -3851899297406484496
-    second: Stab and spin throw with no VFX (168x79)_5
+      213: -2827713580350814327
+    second: teleport appear (168x79)_5
   - first:
-      213: 3724619243588645579
-    second: Stab and spin throw with no VFX (168x79)_6
+      213: 509390151390932431
+    second: teleport appear (168x79)_6
   - first:
-      213: -7957807141111582292
-    second: Stab and spin throw with no VFX (168x79)_7
+      213: 1420995626956292270
+    second: teleport appear (168x79)_7
   - first:
-      213: -8054336999457422844
-    second: Stab and spin throw with no VFX (168x79)_8
+      213: -8434707032416113688
+    second: teleport appear (168x79)_8
   - first:
-      213: 8600296991971455780
-    second: Stab and spin throw with no VFX (168x79)_9
-  - first:
-      213: 5067553868422439737
-    second: Stab and spin throw with no VFX (168x79)_10
-  - first:
-      213: 8303601471460794568
-    second: Stab and spin throw with no VFX (168x79)_11
-  - first:
-      213: -8641048098288006831
-    second: Stab and spin throw with no VFX (168x79)_12
+      213: 3673061615616215491
+    second: teleport appear (168x79)_9
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -149,287 +140,265 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Stab and spin throw with no VFX (168x79)_0
+      name: KingBossAppear_0
       rect:
         serializedVersion: 2
-        x: 34
-        y: 947
-        width: 30
-        height: 22
+        x: 0
+        y: 869
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b734e99e779b62ab0800000000000000
-      internalID: -5033131608868240517
+      spriteID: e1dea1070e45e6f40bcd8caa01fbcd82
+      internalID: 1830233366
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Stab and spin throw with no VFX (168x79)_1
+      name: KingBossAppear_1
       rect:
         serializedVersion: 2
-        x: 33
-        y: 868
-        width: 31
-        height: 22
+        x: 0
+        y: 790
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 50cd57b9e35ae8340800000000000000
-      internalID: 4868009935548832773
+      spriteID: 58f96e1ef73802f4cbf2345af900c0d7
+      internalID: 581230413
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Stab and spin throw with no VFX (168x79)_2
+      name: KingBossAppear_2
       rect:
         serializedVersion: 2
-        x: 32
-        y: 789
-        width: 31
-        height: 21
+        x: 0
+        y: 711
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8d08c58f20560a5d0800000000000000
-      internalID: -3053329483926044456
+      spriteID: 5e62475f41ddd0b45af70e913bb16b45
+      internalID: 868440375
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Stab and spin throw with no VFX (168x79)_3
+      name: KingBossAppear_3
       rect:
         serializedVersion: 2
-        x: 36
-        y: 710
-        width: 82
-        height: 19
+        x: 0
+        y: 632
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d05b0e1d41124a320800000000000000
-      internalID: 2568214060812252429
+      spriteID: cebe52eb98645394e94b0eaed1fcc49a
+      internalID: -712358210
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Stab and spin throw with no VFX (168x79)_4
+      name: KingBossAppear_4
       rect:
         serializedVersion: 2
-        x: 79
-        y: 631
-        width: 39
-        height: 19
+        x: 0
+        y: 553
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 43d1709951c79abe0800000000000000
-      internalID: -1465503771528848076
+      spriteID: fb740cf3b78ff1244bbbf4af1531d784
+      internalID: 1686007613
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Stab and spin throw with no VFX (168x79)_5
+      name: KingBossAppear_5
       rect:
         serializedVersion: 2
-        x: 82
-        y: 552
-        width: 37
-        height: 19
+        x: 0
+        y: 474
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0ff728b4ffd4b8ac0800000000000000
-      internalID: -3851899297406484496
+      spriteID: 343c197550220f742906418aab56dc44
+      internalID: -2080359310
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Stab and spin throw with no VFX (168x79)_6
+      name: KingBossAppear_6
       rect:
         serializedVersion: 2
-        x: 82
-        y: 473
-        width: 36
-        height: 19
+        x: 0
+        y: 395
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: bc27fa9d77180b330800000000000000
-      internalID: 3724619243588645579
+      spriteID: 1ad0c1b8a242b014290e254e1d50cc24
+      internalID: 312389476
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Stab and spin throw with no VFX (168x79)_7
+      name: KingBossAppear_7
       rect:
         serializedVersion: 2
-        x: 88
-        y: 394
-        width: 28
-        height: 18
+        x: 0
+        y: 316
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ca13af24190309190800000000000000
-      internalID: -7957807141111582292
+      spriteID: 008e2d68d73e18f4a8d94c750ad64188
+      internalID: -28351465
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Stab and spin throw with no VFX (168x79)_8
+      name: KingBossAppear_8
       rect:
         serializedVersion: 2
-        x: 87
-        y: 315
-        width: 34
-        height: 18
+        x: 0
+        y: 237
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4020e063c2f393090800000000000000
-      internalID: -8054336999457422844
+      spriteID: 7b1a3dd2695073241b7617df8a38b6d8
+      internalID: 434363200
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Stab and spin throw with no VFX (168x79)_9
+      name: KingBossAppear_9
       rect:
         serializedVersion: 2
-        x: 96
-        y: 236
-        width: 24
-        height: 18
+        x: 0
+        y: 158
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 423b1514c846a5770800000000000000
-      internalID: 8600296991971455780
+      spriteID: e338dfd4692a8684ebe4731ed084704c
+      internalID: -326605829
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Stab and spin throw with no VFX (168x79)_10
+      name: KingBossAppear_10
       rect:
         serializedVersion: 2
-        x: 98
-        y: 157
-        width: 22
-        height: 18
+        x: 0
+        y: 79
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 933e97fe461935640800000000000000
-      internalID: 5067553868422439737
+      spriteID: 083ee4b32d5a3a648bad829392cefafc
+      internalID: 1898985283
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Stab and spin throw with no VFX (168x79)_11
+      name: KingBossAppear_11
       rect:
         serializedVersion: 2
-        x: 98
-        y: 78
-        width: 22
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8c0e4de3b815c3370800000000000000
-      internalID: 8303601471460794568
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Stab and spin throw with no VFX (168x79)_12
-      rect:
-        serializedVersion: 2
-        x: 98
+        x: 0
         y: 0
-        width: 22
-        height: 17
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1598a7e6984d41880800000000000000
-      internalID: -8641048098288006831
+      spriteID: eb3144df517c5434fb756c9f5ce81485
+      internalID: 1278271693
       vertices: []
       indices: 
       edges: []
@@ -438,7 +407,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5ee28ceee484f6c4a96ad1d7540e3898
     internalID: 0
     vertices: []
     indices: 
@@ -446,21 +415,22 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":168.0,"y":79.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Stab and spin throw with no VFX (168x79)_0: -5033131608868240517
-      Stab and spin throw with no VFX (168x79)_1: 4868009935548832773
-      Stab and spin throw with no VFX (168x79)_10: 5067553868422439737
-      Stab and spin throw with no VFX (168x79)_11: 8303601471460794568
-      Stab and spin throw with no VFX (168x79)_12: -8641048098288006831
-      Stab and spin throw with no VFX (168x79)_2: -3053329483926044456
-      Stab and spin throw with no VFX (168x79)_3: 2568214060812252429
-      Stab and spin throw with no VFX (168x79)_4: -1465503771528848076
-      Stab and spin throw with no VFX (168x79)_5: -3851899297406484496
-      Stab and spin throw with no VFX (168x79)_6: 3724619243588645579
-      Stab and spin throw with no VFX (168x79)_7: -7957807141111582292
-      Stab and spin throw with no VFX (168x79)_8: -8054336999457422844
-      Stab and spin throw with no VFX (168x79)_9: 8600296991971455780
+      KingBossAppear_0: 1830233366
+      KingBossAppear_1: 581230413
+      KingBossAppear_10: 1898985283
+      KingBossAppear_11: 1278271693
+      KingBossAppear_2: 868440375
+      KingBossAppear_3: -712358210
+      KingBossAppear_4: 1686007613
+      KingBossAppear_5: -2080359310
+      KingBossAppear_6: 312389476
+      KingBossAppear_7: -28351465
+      KingBossAppear_8: 434363200
+      KingBossAppear_9: -326605829
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

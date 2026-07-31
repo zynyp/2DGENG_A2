@@ -1,13 +1,16 @@
 fileFormatVersion: 2
-guid: aae0957f4d45e254aa805678884d999c
+guid: bfbccb39370c80d4d9f72b20f4ad259a
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4367155946674670843
-    second: Hit (32x32))_0
+      213: 9203342881502934897
+    second: Land (48x32)_0
   - first:
-      213: 1622217057181729902
-    second: Hit (32x32))_1
+      213: -3164892171407770189
+    second: Land (48x32)_1
+  - first:
+      213: 8861594724016937238
+    second: Land (48x32)_2
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -116,45 +119,67 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Hit (32x32))_0
+      name: KingBossLand_0
       rect:
         serializedVersion: 2
-        x: 10
-        y: 31
-        width: 21
-        height: 21
+        x: 0
+        y: 64
+        width: 48
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: bfc474002314b9c30800000000000000
-      internalID: 4367155946674670843
+      spriteID: f9fac49f738055948b8d9baf5cb81caa
+      internalID: -1011163335
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Hit (32x32))_1
+      name: KingBossLand_1
       rect:
         serializedVersion: 2
-        x: 10
-        y: 0
-        width: 21
-        height: 20
+        x: 0
+        y: 32
+        width: 48
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e6485e191d5438610800000000000000
-      internalID: 1622217057181729902
+      spriteID: 69df52b7d8f6fb44386820eb794963b8
+      internalID: -67502093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KingBossLand_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 48
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58be824f89eb1534cb3790c50632e3df
+      internalID: 119910149
       vertices: []
       indices: 
       edges: []
@@ -163,7 +188,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 002dddcefedffba448ef4193e060f698
     internalID: 0
     vertices: []
     indices: 
@@ -171,10 +196,13 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":48.0,"y":32.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Hit (32x32))_0: 4367155946674670843
-      Hit (32x32))_1: 1622217057181729902
+      KingBossLand_0: -1011163335
+      KingBossLand_1: -67502093
+      KingBossLand_2: 119910149
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

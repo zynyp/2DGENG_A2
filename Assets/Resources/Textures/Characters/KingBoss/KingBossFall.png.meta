@@ -1,13 +1,19 @@
 fileFormatVersion: 2
-guid: 134152a34ba16c44880dc22ee5bed20a
+guid: 376427e0b8336ab46a5c539b21ff16d1
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -838660129005449165
-    second: Jump to fall trans (32x32)_0
+      213: 8703668590073873130
+    second: fall (48x32)_0
   - first:
-      213: -705810355330888771
-    second: Jump to fall trans (32x32)_1
+      213: -3957600856342836510
+    second: fall (48x32)_1
+  - first:
+      213: 4149603616173771915
+    second: fall (48x32)_2
+  - first:
+      213: 6228061588540369030
+    second: fall (48x32)_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -116,45 +122,89 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Jump to fall trans (32x32)_0
+      name: KingBossFall_0
       rect:
         serializedVersion: 2
-        x: 4
-        y: 32
-        width: 28
-        height: 25
+        x: 0
+        y: 96
+        width: 48
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 330d85b5e0b7c54f0800000000000000
-      internalID: -838660129005449165
+      spriteID: b00d87e76d60bc04b9a632b6047712f8
+      internalID: 19672262
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jump to fall trans (32x32)_1
+      name: KingBossFall_1
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1
-        width: 28
-        height: 24
+        x: 0
+        y: 64
+        width: 48
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: dbbc5bba8357436f0800000000000000
-      internalID: -705810355330888771
+      spriteID: 46f9a3a2c8232634eb682c5377588b82
+      internalID: -950951111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KingBossFall_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 32
+        width: 48
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57b4bdbd7c48b4b43b537ba2eab2c3f6
+      internalID: 1952781831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KingBossFall_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 48
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a69a66e241cc1584c91ea650bb84b7da
+      internalID: 1538780481
       vertices: []
       indices: 
       edges: []
@@ -163,7 +213,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 7ca3c8d894255d542bcb3d611da68d99
     internalID: 0
     vertices: []
     indices: 
@@ -171,10 +221,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":48.0,"y":32.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Jump to fall trans (32x32)_0: -838660129005449165
-      Jump to fall trans (32x32)_1: -705810355330888771
+      KingBossFall_0: 19672262
+      KingBossFall_1: -950951111
+      KingBossFall_2: 1952781831
+      KingBossFall_3: 1538780481
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,49 +1,43 @@
 fileFormatVersion: 2
-guid: 08cd2e52bdeb4b94aa4908b05e0b8846
+guid: 3a7d6ac5c5237994d984d52943a2104a
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1759508753679217032
-    second: Double Slash no VFX (48x32)_0
+      213: -685476648212503728
+    second: idle(32x32)_0
   - first:
-      213: -5870616820729704562
-    second: Double Slash no VFX (48x32)_1
+      213: -6095147714273196852
+    second: idle(32x32)_1
   - first:
-      213: -113396901041067337
-    second: Double Slash no VFX (48x32)_2
+      213: -4706280638639643917
+    second: idle(32x32)_2
   - first:
-      213: 212724354722232959
-    second: Double Slash no VFX (48x32)_3
+      213: -5436756541045269280
+    second: idle(32x32)_3
   - first:
-      213: 5940641069663420390
-    second: Double Slash no VFX (48x32)_4
+      213: -5593506355054140345
+    second: idle(32x32)_4
   - first:
-      213: -2299528291214220154
-    second: Double Slash no VFX (48x32)_5
+      213: 2671354212198587371
+    second: idle(32x32)_5
   - first:
-      213: -1281905667661127784
-    second: Double Slash no VFX (48x32)_6
+      213: 2356573666292365605
+    second: idle(32x32)_6
   - first:
-      213: -9040897094178810061
-    second: Double Slash no VFX (48x32)_7
+      213: 1726400579763367792
+    second: idle(32x32)_7
   - first:
-      213: -7684423422769347202
-    second: Double Slash no VFX (48x32)_8
+      213: -5687651429210214024
+    second: idle(32x32)_8
   - first:
-      213: -5287172806663449331
-    second: Double Slash no VFX (48x32)_9
+      213: 3810049062431336715
+    second: idle(32x32)_9
   - first:
-      213: -5410775027176605643
-    second: Double Slash no VFX (48x32)_10
+      213: 8786271535387794293
+    second: idle(32x32)_10
   - first:
-      213: 4648643707535939006
-    second: Double Slash no VFX (48x32)_11
-  - first:
-      213: 1021441249864635051
-    second: Double Slash no VFX (48x32)_12
-  - first:
-      213: -8873233324725697711
-    second: Double Slash no VFX (48x32)_13
+      213: -8681455078301840192
+    second: idle(32x32)_11
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -152,309 +146,265 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Double Slash no VFX (48x32)_0
-      rect:
-        serializedVersion: 2
-        x: 1
-        y: 415
-        width: 29
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8817d32a3e70b6810800000000000000
-      internalID: 1759508753679217032
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Double Slash no VFX (48x32)_1
+      name: KingBossidle_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 383
-        width: 30
-        height: 21
+        y: 352
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e8f09fbfa11678ea0800000000000000
-      internalID: -5870616820729704562
+      spriteID: 2a092398b675c95459c3521c56bd7332
+      internalID: -11434483
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Double Slash no VFX (48x32)_2
+      name: KingBossidle_1
       rect:
         serializedVersion: 2
         x: 0
-        y: 351
-        width: 30
-        height: 20
+        y: 320
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7ba21da8e122d6ef0800000000000000
-      internalID: -113396901041067337
+      spriteID: 59867878787d67e4e833f85e6b57cbfb
+      internalID: 169138790
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Double Slash no VFX (48x32)_3
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 319
-        width: 39
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f7afa4e6cafb3f200800000000000000
-      internalID: 212724354722232959
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Double Slash no VFX (48x32)_4
-      rect:
-        serializedVersion: 2
-        x: 11
-        y: 287
-        width: 25
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6ef7267f395617250800000000000000
-      internalID: 5940641069663420390
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Double Slash no VFX (48x32)_5
-      rect:
-        serializedVersion: 2
-        x: 9
-        y: 255
-        width: 26
-        height: 26
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 684273bd33f6610e0800000000000000
-      internalID: -2299528291214220154
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Double Slash no VFX (48x32)_6
-      rect:
-        serializedVersion: 2
-        x: 7
-        y: 223
-        width: 26
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 89f9f7b4691c53ee0800000000000000
-      internalID: -1281905667661127784
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Double Slash no VFX (48x32)_7
-      rect:
-        serializedVersion: 2
-        x: 6
-        y: 191
-        width: 37
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3375c9a5ef7488280800000000000000
-      internalID: -9040897094178810061
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Double Slash no VFX (48x32)_8
-      rect:
-        serializedVersion: 2
-        x: 12
-        y: 159
-        width: 30
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e75442e5c917b5590800000000000000
-      internalID: -7684423422769347202
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Double Slash no VFX (48x32)_9
-      rect:
-        serializedVersion: 2
-        x: 14
-        y: 127
-        width: 28
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d0558b0585030a6b0800000000000000
-      internalID: -5287172806663449331
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Double Slash no VFX (48x32)_10
+      name: KingBossidle_2
       rect:
         serializedVersion: 2
         x: 0
-        y: 95
-        width: 26
-        height: 20
+        y: 288
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5387591c7c019e4b0800000000000000
-      internalID: -5410775027176605643
+      spriteID: f7ab557f12674c5429d85a1c0f13bbb1
+      internalID: -1478717656
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Double Slash no VFX (48x32)_11
+      name: KingBossidle_3
       rect:
         serializedVersion: 2
         x: 0
-        y: 63
-        width: 26
-        height: 20
+        y: 256
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: eb5d80b82dc438040800000000000000
-      internalID: 4648643707535939006
+      spriteID: 92665f43922e85144ba4e507c52433ff
+      internalID: 210063492
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Double Slash no VFX (48x32)_12
+      name: KingBossidle_4
       rect:
         serializedVersion: 2
         x: 0
-        y: 31
-        width: 26
-        height: 20
+        y: 224
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ba2dc19a763ec2e00800000000000000
-      internalID: 1021441249864635051
+      spriteID: 8893e38e3f3603942b153c14b4a90421
+      internalID: 1512779586
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Double Slash no VFX (48x32)_13
+      name: KingBossidle_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75987cc3f8e764c45b2ea6c567e1ed5f
+      internalID: -897056293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KingBossidle_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d321f2d7d2929b345a94790e778a2db7
+      internalID: 194648442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KingBossidle_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 799ecbac6fb5dcd4687a593658bb8b1a
+      internalID: -2066943690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KingBossidle_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b986a3f1f54f0e241a0f9ca434e4d8ba
+      internalID: -1074922514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KingBossidle_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5e47070fdb08344296ba09ca5325db2
+      internalID: 326085477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KingBossidle_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 32
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2cedd82b312d164d9c42dec2027f647
+      internalID: 768761449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KingBossidle_11
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 26
-        height: 19
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1530196bd41fbd480800000000000000
-      internalID: -8873233324725697711
+      spriteID: 285388a76368b334e82c7fffbb4b419a
+      internalID: -337746639
       vertices: []
       indices: 
       edges: []
@@ -463,7 +413,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 65a1d594a82f1e440844270b0ee19805
     internalID: 0
     vertices: []
     indices: 
@@ -471,22 +421,22 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":32.0,"y":32.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Double Slash no VFX (48x32)_0: 1759508753679217032
-      Double Slash no VFX (48x32)_1: -5870616820729704562
-      Double Slash no VFX (48x32)_10: -5410775027176605643
-      Double Slash no VFX (48x32)_11: 4648643707535939006
-      Double Slash no VFX (48x32)_12: 1021441249864635051
-      Double Slash no VFX (48x32)_13: -8873233324725697711
-      Double Slash no VFX (48x32)_2: -113396901041067337
-      Double Slash no VFX (48x32)_3: 212724354722232959
-      Double Slash no VFX (48x32)_4: 5940641069663420390
-      Double Slash no VFX (48x32)_5: -2299528291214220154
-      Double Slash no VFX (48x32)_6: -1281905667661127784
-      Double Slash no VFX (48x32)_7: -9040897094178810061
-      Double Slash no VFX (48x32)_8: -7684423422769347202
-      Double Slash no VFX (48x32)_9: -5287172806663449331
+      KingBossidle_0: -11434483
+      KingBossidle_1: 169138790
+      KingBossidle_10: 768761449
+      KingBossidle_11: -337746639
+      KingBossidle_2: -1478717656
+      KingBossidle_3: 210063492
+      KingBossidle_4: 1512779586
+      KingBossidle_5: -897056293
+      KingBossidle_6: 194648442
+      KingBossidle_7: -2066943690
+      KingBossidle_8: -1074922514
+      KingBossidle_9: 326085477
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -164,397 +164,287 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Jump Slam Attack with VFX (168x79)_0
+      name: KingBossAttackJump_0
       rect:
         serializedVersion: 2
-        x: 91
-        y: 947
-        width: 30
-        height: 19
+        x: 0
+        y: 948
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 00bdcdfd04f822bb0800000000000000
-      internalID: -4962246330612393216
+      spriteID: 4e7acd652e0fe614f8f8f7d64e97ae1d
+      internalID: -189435431
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jump Slam Attack with VFX (168x79)_1
+      name: KingBossAttackJump_1
       rect:
         serializedVersion: 2
-        x: 97
-        y: 877
-        width: 28
-        height: 71
+        x: 0
+        y: 869
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5687456cdd7e1b7f0800000000000000
-      internalID: -598442335762352027
+      spriteID: 95050b1b426430542a6984500ec52169
+      internalID: 1723518499
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jump Slam Attack with VFX (168x79)_2
+      name: KingBossAttackJump_2
       rect:
         serializedVersion: 2
-        x: 96
-        y: 843
-        width: 27
-        height: 26
+        x: 0
+        y: 790
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 357ed677f94f5cb20800000000000000
-      internalID: 3154196079783569235
+      spriteID: 631dd6f61ef0d8f45941bd277f5d5217
+      internalID: -1584641799
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jump Slam Attack with VFX (168x79)_3
+      name: KingBossAttackJump_3
       rect:
         serializedVersion: 2
-        x: 92
-        y: 766
-        width: 30
-        height: 24
+        x: 0
+        y: 711
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b176c6ffe3850f780800000000000000
-      internalID: -8651317856582211813
+      spriteID: 3ef8463acf4220744bd05930245666f8
+      internalID: 1865647565
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jump Slam Attack with VFX (168x79)_4
+      name: KingBossAttackJump_4
       rect:
         serializedVersion: 2
-        x: 90
-        y: 688
-        width: 32
-        height: 24
+        x: 0
+        y: 632
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 388236409be770710800000000000000
-      internalID: 1659434320816973955
+      spriteID: 3550823a0f8d33549977ef6ad6753471
+      internalID: 1077013239
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jump Slam Attack with VFX (168x79)_5
+      name: KingBossAttackJump_5
       rect:
         serializedVersion: 2
-        x: 85
+        x: 0
         y: 553
-        width: 34
-        height: 80
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 21845517b73aec1c0800000000000000
-      internalID: -4481464828609345518
+      spriteID: 3c59fb1de93b1944aa6d9ad5f636a7f0
+      internalID: -241441108
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jump Slam Attack with VFX (168x79)_6
+      name: KingBossAttackJump_6
       rect:
         serializedVersion: 2
-        x: 82
-        y: 501
-        width: 9
-        height: 19
+        x: 0
+        y: 474
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f11e084d0dc5b5a00800000000000000
-      internalID: 746292215248118047
+      spriteID: 6b19781a162fdd746a6564f5fce26b04
+      internalID: 1143847742
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jump Slam Attack with VFX (168x79)_7
+      name: KingBossAttackJump_7
       rect:
         serializedVersion: 2
-        x: 84
-        y: 485
-        width: 6
-        height: 11
+        x: 0
+        y: 395
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e90c8441652de9e30800000000000000
-      internalID: 4512275143821148318
+      spriteID: cd3b05d53978ade4682d82adc37b4fac
+      internalID: -979030387
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jump Slam Attack with VFX (168x79)_8
+      name: KingBossAttackJump_8
       rect:
         serializedVersion: 2
-        x: 89
-        y: 473
-        width: 27
-        height: 24
+        x: 0
+        y: 316
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cf444bf13a980a3e0800000000000000
-      internalID: -2044482897121622788
+      spriteID: 8011031ddcaf5ee4499b721515e7cc71
+      internalID: -1093188064
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jump Slam Attack with VFX (168x79)_9
+      name: KingBossAttackJump_9
       rect:
         serializedVersion: 2
-        x: 79
-        y: 400
-        width: 9
-        height: 30
+        x: 0
+        y: 237
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 767e3bed2b2fcdac0800000000000000
-      internalID: -3828918733117331609
+      spriteID: cede5316e35dab845b8d5a81222cc98d
+      internalID: 1077680385
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jump Slam Attack with VFX (168x79)_10
+      name: KingBossAttackJump_10
       rect:
         serializedVersion: 2
-        x: 89
-        y: 394
-        width: 30
-        height: 22
+        x: 0
+        y: 158
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 700c129ef57479fc0800000000000000
-      internalID: -3488240909116391417
+      spriteID: 592ad5f87a9385e4db8cc582a452c861
+      internalID: -53823379
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jump Slam Attack with VFX (168x79)_11
+      name: KingBossAttackJump_11
       rect:
         serializedVersion: 2
-        x: 77
-        y: 322
-        width: 8
-        height: 26
+        x: 0
+        y: 79
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 65c6f663b36aadd70800000000000000
-      internalID: 9068743572910468182
+      spriteID: ce0e82e8ce4517a428c71c03f00e6d80
+      internalID: -1263514587
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jump Slam Attack with VFX (168x79)_12
+      name: KingBossAttackJump_12
       rect:
         serializedVersion: 2
-        x: 85
-        y: 315
-        width: 9
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 667bb3fe8507a15c0800000000000000
-      internalID: -4243956171570170010
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Jump Slam Attack with VFX (168x79)_13
-      rect:
-        serializedVersion: 2
-        x: 89
-        y: 315
-        width: 33
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d799d9d7116554ef0800000000000000
-      internalID: -124598781560907395
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Jump Slam Attack with VFX (168x79)_14
-      rect:
-        serializedVersion: 2
-        x: 75
-        y: 236
-        width: 49
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 73713f109a49088f0800000000000000
-      internalID: -540268501681367241
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Jump Slam Attack with VFX (168x79)_15
-      rect:
-        serializedVersion: 2
-        x: 74
-        y: 157
-        width: 57
-        height: 21
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4c9069065b1083ee0800000000000000
-      internalID: -1281272215465752124
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Jump Slam Attack with VFX (168x79)_16
-      rect:
-        serializedVersion: 2
-        x: 78
-        y: 78
-        width: 37
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 99b55c4b74748fb10800000000000000
-      internalID: 2015439206549379993
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Jump Slam Attack with VFX (168x79)_17
-      rect:
-        serializedVersion: 2
-        x: 77
+        x: 0
         y: 0
-        width: 38
-        height: 15
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c66f4b5ed862fa4f0800000000000000
-      internalID: -815390616644684180
+      spriteID: 1c52f5d57bc08cd46809548c3a1bfba8
+      internalID: 1086322183
       vertices: []
       indices: 
       edges: []
@@ -563,7 +453,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: be6cf04b8f354754e841e5bd796a852e
     internalID: 0
     vertices: []
     indices: 
@@ -571,26 +461,23 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":168.0,"y":79.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Jump Slam Attack with VFX (168x79)_0: -4962246330612393216
-      Jump Slam Attack with VFX (168x79)_1: -598442335762352027
-      Jump Slam Attack with VFX (168x79)_10: -3488240909116391417
-      Jump Slam Attack with VFX (168x79)_11: 9068743572910468182
-      Jump Slam Attack with VFX (168x79)_12: -4243956171570170010
-      Jump Slam Attack with VFX (168x79)_13: -124598781560907395
-      Jump Slam Attack with VFX (168x79)_14: -540268501681367241
-      Jump Slam Attack with VFX (168x79)_15: -1281272215465752124
-      Jump Slam Attack with VFX (168x79)_16: 2015439206549379993
-      Jump Slam Attack with VFX (168x79)_17: -815390616644684180
-      Jump Slam Attack with VFX (168x79)_2: 3154196079783569235
-      Jump Slam Attack with VFX (168x79)_3: -8651317856582211813
-      Jump Slam Attack with VFX (168x79)_4: 1659434320816973955
-      Jump Slam Attack with VFX (168x79)_5: -4481464828609345518
-      Jump Slam Attack with VFX (168x79)_6: 746292215248118047
-      Jump Slam Attack with VFX (168x79)_7: 4512275143821148318
-      Jump Slam Attack with VFX (168x79)_8: -2044482897121622788
-      Jump Slam Attack with VFX (168x79)_9: -3828918733117331609
+      KingBossAttackJump_0: -189435431
+      KingBossAttackJump_1: 1723518499
+      KingBossAttackJump_10: -53823379
+      KingBossAttackJump_11: -1263514587
+      KingBossAttackJump_12: 1086322183
+      KingBossAttackJump_2: -1584641799
+      KingBossAttackJump_3: 1865647565
+      KingBossAttackJump_4: 1077013239
+      KingBossAttackJump_5: -241441108
+      KingBossAttackJump_6: 1143847742
+      KingBossAttackJump_7: -979030387
+      KingBossAttackJump_8: -1093188064
+      KingBossAttackJump_9: 1077680385
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

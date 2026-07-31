@@ -1,37 +1,37 @@
 fileFormatVersion: 2
-guid: 587aa2a5c39f7cb4fa14b770d3676a0e
+guid: 54adfbb2c7588af469a4f5ca2cf5116a
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 256208957278509065
-    second: teleport appear (168x79)_0
+      213: -2600897240526442156
+    second: KingBossSummon2Idle_0
   - first:
-      213: -8555434302639576997
-    second: teleport appear (168x79)_1
+      213: 8283239949737003737
+    second: KingBossSummon2Idle_1
   - first:
-      213: 3635999737563595368
-    second: teleport appear (168x79)_2
+      213: 4733364454962047622
+    second: KingBossSummon2Idle_2
   - first:
-      213: 864570385568836256
-    second: teleport appear (168x79)_3
+      213: 8637838287075417931
+    second: KingBossSummon2Idle_3
   - first:
-      213: -3085412474696973495
-    second: teleport appear (168x79)_4
+      213: -6554795951863609547
+    second: KingBossSummon2Idle_4
   - first:
-      213: -2827713580350814327
-    second: teleport appear (168x79)_5
+      213: 9186745111431546828
+    second: KingBossSummon2Idle_5
   - first:
-      213: 509390151390932431
-    second: teleport appear (168x79)_6
+      213: -6181809105829281965
+    second: KingBossSummon2Idle_6
   - first:
-      213: 1420995626956292270
-    second: teleport appear (168x79)_7
+      213: 1071101876033162368
+    second: KingBossSummon2Idle_7
   - first:
-      213: -8434707032416113688
-    second: teleport appear (168x79)_8
+      213: 5463449957226904584
+    second: KingBossSummon2Idle_8
   - first:
-      213: 3673061615616215491
-    second: teleport appear (168x79)_9
+      213: -7507386155159769139
+    second: KingBossSummon2Idle_9
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -140,221 +140,155 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: teleport appear (168x79)_0
+      name: KingBossSummon2Idle_0
       rect:
         serializedVersion: 2
-        x: 14
-        y: 631
-        width: 91
-        height: 240
+        x: 0
+        y: 192
+        width: 64
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 908dbde60bc3e8300800000000000000
-      internalID: 256208957278509065
+      spriteID: 451b0296db1c7ebd0800000000000000
+      internalID: -2600897240526442156
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: teleport appear (168x79)_1
+      name: KingBossSummon2Idle_1
       rect:
         serializedVersion: 2
-        x: 21
-        y: 552
-        width: 26
-        height: 7
+        x: 0
+        y: 160
+        width: 64
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b58e9f394ddf44980800000000000000
-      internalID: -8555434302639576997
+      spriteID: 9da066909daf3f270800000000000000
+      internalID: 8283239949737003737
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: teleport appear (168x79)_2
+      name: KingBossSummon2Idle_2
       rect:
         serializedVersion: 2
-        x: 48
-        y: 552
-        width: 48
-        height: 6
+        x: 0
+        y: 128
+        width: 64
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 86244e83f7aa57230800000000000000
-      internalID: 3635999737563595368
+      spriteID: 68a2972b4e940b140800000000000000
+      internalID: 4733364454962047622
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: teleport appear (168x79)_3
+      name: KingBossSummon2Idle_3
       rect:
         serializedVersion: 2
-        x: 20
-        y: 473
-        width: 67
-        height: 9
+        x: 0
+        y: 96
+        width: 64
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0aa272b5f229ffb00800000000000000
-      internalID: 864570385568836256
+      spriteID: b4f16682824cfd770800000000000000
+      internalID: 8637838287075417931
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: teleport appear (168x79)_4
+      name: KingBossSummon2Idle_4
       rect:
         serializedVersion: 2
-        x: 26
-        y: 394
-        width: 57
-        height: 9
+        x: 0
+        y: 64
+        width: 64
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 943c02493b96e25d0800000000000000
-      internalID: -3085412474696973495
+      spriteID: 53740028fcfa805a0800000000000000
+      internalID: -6554795951863609547
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: teleport appear (168x79)_5
+      name: KingBossSummon2Idle_5
       rect:
         serializedVersion: 2
-        x: 28
-        y: 315
-        width: 53
-        height: 13
+        x: 0
+        y: 32
+        width: 64
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 98744a40b71f1c8d0800000000000000
-      internalID: -2827713580350814327
+      spriteID: cc70fe06100ed7f70800000000000000
+      internalID: 9186745111431546828
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: teleport appear (168x79)_6
+      name: KingBossSummon2Idle_6
       rect:
         serializedVersion: 2
-        x: 35
-        y: 236
-        width: 42
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fcd2db1d4a7b11700800000000000000
-      internalID: 509390151390932431
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: teleport appear (168x79)_7
-      rect:
-        serializedVersion: 2
-        x: 38
-        y: 157
-        width: 33
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ea00d147ef368b310800000000000000
-      internalID: 1420995626956292270
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: teleport appear (168x79)_8
-      rect:
-        serializedVersion: 2
-        x: 38
-        y: 78
-        width: 27
-        height: 19
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8eb295c94a6e1fa80800000000000000
-      internalID: -8434707032416113688
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: teleport appear (168x79)_9
-      rect:
-        serializedVersion: 2
-        x: 37
+        x: 0
         y: 0
-        width: 25
-        height: 21
+        width: 64
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3c94de4241659f230800000000000000
-      internalID: 3673061615616215491
+      spriteID: 35f35c1fe5dc53aa0800000000000000
+      internalID: -6181809105829281965
       vertices: []
       indices: 
       edges: []
@@ -363,7 +297,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: f91f202244fcf464ea445dd99d16f2e9
     internalID: 0
     vertices: []
     indices: 
@@ -371,18 +305,17 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":32.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      teleport appear (168x79)_0: 256208957278509065
-      teleport appear (168x79)_1: -8555434302639576997
-      teleport appear (168x79)_2: 3635999737563595368
-      teleport appear (168x79)_3: 864570385568836256
-      teleport appear (168x79)_4: -3085412474696973495
-      teleport appear (168x79)_5: -2827713580350814327
-      teleport appear (168x79)_6: 509390151390932431
-      teleport appear (168x79)_7: 1420995626956292270
-      teleport appear (168x79)_8: -8434707032416113688
-      teleport appear (168x79)_9: 3673061615616215491
+      KingBossSummon2Idle_0: -2600897240526442156
+      KingBossSummon2Idle_1: 8283239949737003737
+      KingBossSummon2Idle_2: 4733364454962047622
+      KingBossSummon2Idle_3: 8637838287075417931
+      KingBossSummon2Idle_4: -6554795951863609547
+      KingBossSummon2Idle_5: 9186745111431546828
+      KingBossSummon2Idle_6: -6181809105829281965
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

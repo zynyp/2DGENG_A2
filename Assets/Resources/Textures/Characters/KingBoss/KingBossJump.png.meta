@@ -1,19 +1,19 @@
 fileFormatVersion: 2
-guid: 376427e0b8336ab46a5c539b21ff16d1
+guid: 7a1d5443eb87d7f4cbc646dbd47f6751
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8703668590073873130
-    second: fall (48x32)_0
+      213: 7040464113994632316
+    second: Jump (32x32)_0
   - first:
-      213: -3957600856342836510
-    second: fall (48x32)_1
+      213: -3189815164548763352
+    second: Jump (32x32)_1
   - first:
-      213: 4149603616173771915
-    second: fall (48x32)_2
+      213: 2833811909832372217
+    second: Jump (32x32)_2
   - first:
-      213: 6228061588540369030
-    second: fall (48x32)_3
+      213: 443421026784949492
+    second: Jump (32x32)_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -122,89 +122,89 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: fall (48x32)_0
+      name: KingBossJump_0
       rect:
         serializedVersion: 2
-        x: 4
-        y: 98
-        width: 29
-        height: 23
+        x: 0
+        y: 96
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ae2041af774a9c870800000000000000
-      internalID: 8703668590073873130
+      spriteID: f077af2d7f826904ea482e4c6f4be491
+      internalID: -208667660
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fall (48x32)_1
+      name: KingBossJump_1
       rect:
         serializedVersion: 2
-        x: 4
-        y: 66
-        width: 29
-        height: 23
+        x: 0
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2ea47ea4df6c319c0800000000000000
-      internalID: -3957600856342836510
+      spriteID: f86a7209cf84d6a45b32db7c95bb01c0
+      internalID: -1986395369
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fall (48x32)_2
+      name: KingBossJump_2
       rect:
         serializedVersion: 2
-        x: 4
-        y: 34
-        width: 31
-        height: 23
+        x: 0
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b8cc6bcd08a569930800000000000000
-      internalID: 4149603616173771915
+      spriteID: 3ad3aa6eb50cf4646b1374f06f5cf2b7
+      internalID: -1254250652
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fall (48x32)_3
+      name: KingBossJump_3
       rect:
         serializedVersion: 2
-        x: 4
-        y: 2
-        width: 31
-        height: 23
+        x: 0
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 688243064058e6650800000000000000
-      internalID: 6228061588540369030
+      spriteID: e4dc0736b2692ab409b9613d11379151
+      internalID: 1063027332
       vertices: []
       indices: 
       edges: []
@@ -213,7 +213,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 1c340345e5bea174fb3f49a601a95375
     internalID: 0
     vertices: []
     indices: 
@@ -221,12 +221,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":32.0,"y":32.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      fall (48x32)_0: 8703668590073873130
-      fall (48x32)_1: -3957600856342836510
-      fall (48x32)_2: 4149603616173771915
-      fall (48x32)_3: 6228061588540369030
+      KingBossJump_0: -208667660
+      KingBossJump_1: -1986395369
+      KingBossJump_2: -1254250652
+      KingBossJump_3: 1063027332
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

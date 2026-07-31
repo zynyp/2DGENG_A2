@@ -152,309 +152,397 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: heart slam (168x79)_0
+      name: KingBossGrave_0
       rect:
         serializedVersion: 2
-        x: 62
-        y: 1184
-        width: 21
-        height: 162
+        x: 0
+        y: 1343
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: bd1dd3e0002fb2f50800000000000000
-      internalID: 6857840939654566363
+      spriteID: 0e067421fef81d542b1f7fbc64a58f16
+      internalID: 2018477435
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: heart slam (168x79)_1
+      name: KingBossGrave_1
       rect:
         serializedVersion: 2
-        x: 62
-        y: 1105
-        width: 21
-        height: 26
+        x: 0
+        y: 1264
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7fecb463f13bbcbe0800000000000000
-      internalID: -1455873107887927561
+      spriteID: 68afaea71d42a844b93269be0ba97282
+      internalID: -1147681192
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: heart slam (168x79)_2
+      name: KingBossGrave_2
       rect:
         serializedVersion: 2
-        x: 58
-        y: 1026
-        width: 29
-        height: 36
+        x: 0
+        y: 1185
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c471c477f5ca6b920800000000000000
-      internalID: 3005779327339730764
+      spriteID: b18eb583c2c196245936bb7545c3c0fe
+      internalID: -839427058
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: heart slam (168x79)_3
+      name: KingBossGrave_3
       rect:
         serializedVersion: 2
-        x: 62
-        y: 964
-        width: 23
-        height: 23
+        x: 0
+        y: 1106
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 72b304accb6837250800000000000000
-      internalID: 5941240478836996903
+      spriteID: bf5fc752a76957945b51b203f97f7846
+      internalID: -533550405
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: heart slam (168x79)_4
+      name: KingBossGrave_4
       rect:
         serializedVersion: 2
-        x: 58
-        y: 947
-        width: 27
-        height: 10
+        x: 0
+        y: 1027
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5713d44b995f3a160800000000000000
-      internalID: 7035737083386605941
+      spriteID: 86671219e6dda4745abcc9f1003ee917
+      internalID: -684907441
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: heart slam (168x79)_5
+      name: KingBossGrave_5
       rect:
         serializedVersion: 2
-        x: 58
-        y: 868
-        width: 27
-        height: 41
+        x: 0
+        y: 948
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f7e4c118adfd79b10800000000000000
-      internalID: 1988303890069343871
+      spriteID: bb2047cc8c9ddad44a0c4af92152c0c7
+      internalID: -161771343
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: heart slam (168x79)_6
+      name: KingBossGrave_6
       rect:
         serializedVersion: 2
-        x: 61
-        y: 789
-        width: 24
-        height: 45
+        x: 0
+        y: 869
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b5398e00c8abd52f0800000000000000
-      internalID: -982424033223470245
+      spriteID: 5bc467316dd1c014c84fdf873a08a9ae
+      internalID: -992553496
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: heart slam (168x79)_7
+      name: KingBossGrave_7
       rect:
         serializedVersion: 2
-        x: 60
-        y: 710
-        width: 24
-        height: 46
+        x: 0
+        y: 790
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cb0913e04da885cb0800000000000000
-      internalID: -4874993953252732740
+      spriteID: eb4479085171204418b3e38d9850968f
+      internalID: 1691313815
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: heart slam (168x79)_8
+      name: KingBossGrave_8
       rect:
         serializedVersion: 2
-        x: 63
-        y: 637
-        width: 18
-        height: 36
+        x: 0
+        y: 711
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5c3584218da103da0800000000000000
-      internalID: -5967239990943919163
+      spriteID: 96ae2b28ffd918e4fb190a4857fd3747
+      internalID: 1055506700
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: heart slam (168x79)_9
+      name: KingBossGrave_9
       rect:
         serializedVersion: 2
-        x: 53
-        y: 552
-        width: 39
-        height: 17
+        x: 0
+        y: 632
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 11ec8182b5180ad40800000000000000
-      internalID: 5593612965708877329
+      spriteID: 5bd6718791ad2b748b5640f828d9e69a
+      internalID: -271407630
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: heart slam (168x79)_10
+      name: KingBossGrave_10
       rect:
         serializedVersion: 2
-        x: 32
-        y: 473
-        width: 76
-        height: 13
+        x: 0
+        y: 553
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5f6e063369860dec0800000000000000
-      internalID: -3544217912424208651
+      spriteID: c7b8b1b6a496153459c2867f77ed6b21
+      internalID: 1180839144
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: heart slam (168x79)_11
+      name: KingBossGrave_11
       rect:
         serializedVersion: 2
-        x: 29
-        y: 394
-        width: 92
-        height: 9
+        x: 0
+        y: 474
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 127a3f66bd999cd80800000000000000
-      internalID: -8229877676438739167
+      spriteID: 57679f8492fe74340a2d08e5f2e870a1
+      internalID: 284979927
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: heart slam (168x79)_12
+      name: KingBossGrave_12
       rect:
         serializedVersion: 2
-        x: 13
+        x: 0
+        y: 395
+        width: 168
+        height: 79
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71294a4911438e84084ff0f431d16ecc
+      internalID: -1817564839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KingBossGrave_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 316
+        width: 168
+        height: 79
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f48a9c5ec883e154390f5fa033964631
+      internalID: 2110131875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KingBossGrave_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 237
+        width: 168
+        height: 79
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0c13952061e5124591338f8568f2879
+      internalID: 1423443910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KingBossGrave_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 158
+        width: 168
+        height: 79
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b45dc614a106a341b9057d3df17a775
+      internalID: 73301004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KingBossGrave_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 79
+        width: 168
+        height: 79
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f813159e0c06d44d944207608dc78bb
+      internalID: 464457912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KingBossGrave_17
+      rect:
+        serializedVersion: 2
+        x: 0
         y: 0
-        width: 140
-        height: 321
+        width: 168
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6549bc33bf3fc3e50800000000000000
-      internalID: 6790570598399186006
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: heart slam (168x79)_13
-      rect:
-        serializedVersion: 2
-        x: 22
-        y: 315
-        width: 74
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 48e8e88413e901220800000000000000
-      internalID: 2454635731424808580
+      spriteID: cce2ab9384300c943860a0261095069a
+      internalID: -1747133862
       vertices: []
       indices: 
       edges: []
@@ -463,7 +551,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 2e70f46594adda44a9011a31f6a92538
     internalID: 0
     vertices: []
     indices: 
@@ -471,22 +559,28 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":168.0,"y":79.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      heart slam (168x79)_0: 6857840939654566363
-      heart slam (168x79)_1: -1455873107887927561
-      heart slam (168x79)_10: -3544217912424208651
-      heart slam (168x79)_11: -8229877676438739167
-      heart slam (168x79)_12: 6790570598399186006
-      heart slam (168x79)_13: 2454635731424808580
-      heart slam (168x79)_2: 3005779327339730764
-      heart slam (168x79)_3: 5941240478836996903
-      heart slam (168x79)_4: 7035737083386605941
-      heart slam (168x79)_5: 1988303890069343871
-      heart slam (168x79)_6: -982424033223470245
-      heart slam (168x79)_7: -4874993953252732740
-      heart slam (168x79)_8: -5967239990943919163
-      heart slam (168x79)_9: 5593612965708877329
+      KingBossGrave_0: 2018477435
+      KingBossGrave_1: -1147681192
+      KingBossGrave_10: 1180839144
+      KingBossGrave_11: 284979927
+      KingBossGrave_12: -1817564839
+      KingBossGrave_13: 2110131875
+      KingBossGrave_14: 1423443910
+      KingBossGrave_15: 73301004
+      KingBossGrave_16: 464457912
+      KingBossGrave_17: -1747133862
+      KingBossGrave_2: -839427058
+      KingBossGrave_3: -533550405
+      KingBossGrave_4: -684907441
+      KingBossGrave_5: -161771343
+      KingBossGrave_6: -992553496
+      KingBossGrave_7: 1691313815
+      KingBossGrave_8: 1055506700
+      KingBossGrave_9: -271407630
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

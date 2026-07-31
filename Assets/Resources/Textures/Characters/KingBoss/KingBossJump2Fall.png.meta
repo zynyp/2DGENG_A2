@@ -1,19 +1,13 @@
 fileFormatVersion: 2
-guid: 7a1d5443eb87d7f4cbc646dbd47f6751
+guid: 134152a34ba16c44880dc22ee5bed20a
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7040464113994632316
-    second: Jump (32x32)_0
+      213: -838660129005449165
+    second: Jump to fall trans (32x32)_0
   - first:
-      213: -3189815164548763352
-    second: Jump (32x32)_1
-  - first:
-      213: 2833811909832372217
-    second: Jump (32x32)_2
-  - first:
-      213: 443421026784949492
-    second: Jump (32x32)_3
+      213: -705810355330888771
+    second: Jump to fall trans (32x32)_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -122,89 +116,45 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Jump (32x32)_0
+      name: KingBossJump2Fall_0
       rect:
         serializedVersion: 2
-        x: 5
-        y: 96
-        width: 24
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c7c09884fc0c4b160800000000000000
-      internalID: 7040464113994632316
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Jump (32x32)_1
-      rect:
-        serializedVersion: 2
-        x: 5
-        y: 64
-        width: 25
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 821bae912008bb3d0800000000000000
-      internalID: -3189815164548763352
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Jump (32x32)_2
-      rect:
-        serializedVersion: 2
-        x: 5
+        x: 0
         y: 32
-        width: 25
-        height: 25
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9ff64d5fae8b35720800000000000000
-      internalID: 2833811909832372217
+      spriteID: e11e4a744ba8d4346bd05827b97b6a94
+      internalID: 1843556247
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jump (32x32)_3
+      name: KingBossJump2Fall_1
       rect:
         serializedVersion: 2
-        x: 5
+        x: 0
         y: 0
-        width: 26
-        height: 25
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4f4b4731319572600800000000000000
-      internalID: 443421026784949492
+      spriteID: 9e0040ec0ba96c84fa2418dcf07828e2
+      internalID: 1422422841
       vertices: []
       indices: 
       edges: []
@@ -213,7 +163,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: aaa28bc769a9b1d41bc09fe2c279b744
     internalID: 0
     vertices: []
     indices: 
@@ -221,12 +171,12 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":32.0,"y":32.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Jump (32x32)_0: 7040464113994632316
-      Jump (32x32)_1: -3189815164548763352
-      Jump (32x32)_2: 2833811909832372217
-      Jump (32x32)_3: 443421026784949492
+      KingBossJump2Fall_0: 1843556247
+      KingBossJump2Fall_1: 1422422841
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
