@@ -57,6 +57,6 @@ Material:
     - _fThickness: 1
     m_Colors:
     - White: {r: 1, g: 1, b: 1, a: 1}
-    - _cOutline: {r: 0.5660378, g: 0.34082043, b: 0.248309, a: 1}
+    - _cOutline: {r: 0.28588614, g: 0.23211108, b: 0.3018868, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
