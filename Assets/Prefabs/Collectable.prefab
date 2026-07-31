@@ -174,5 +174,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Collectable
   data: {fileID: 0}
+  consumeDurationSecs: 0.5
+  consumeScaleIncreasePerSec: 2.4
+  consumeFadePerSec: 3.2
+  tKeyTarget: {fileID: 0}
+  timeMove2TargetDurationSecs: 1.2
   bobDist: 0.06
   bobSpeed: 5.6
