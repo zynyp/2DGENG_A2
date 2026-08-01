@@ -104,7 +104,14 @@ public class Collectable : MonoBehaviour
         if (isKey)
         {
             timeMove2TargetCurrSecs = 0.0f;
+
             InvokeRepeating(nameof(MoveToTarget), 0.0f, 0.01f);
+            Invoke(nameof(UnlockTarget), timeMove2TargetDurationSecs);
+        }
+
+        if (data.type == DataCollectable.TYPE.END_EYE)
+        {
+            // TODO: show end screen
         }
     }
 
@@ -120,6 +127,11 @@ public class Collectable : MonoBehaviour
     {
         isBeingConsumed = true;
         Destroy(this.gameObject, consumeDurationSecs);
+    }
+
+    private void UnlockTarget()
+    {
+        // TODO: unlock gate
     }
 
     private void MoveToTarget()

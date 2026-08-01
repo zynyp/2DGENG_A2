@@ -11,7 +11,9 @@ public class DataCollectable : ScriptableObject
 
         POTION_HEAL,
         POTION_LEAP,
-        POTION_RUSH
+        POTION_RUSH,
+
+        END_EYE
     }
 
     public TYPE type;
