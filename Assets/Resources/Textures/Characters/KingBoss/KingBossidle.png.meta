@@ -146,7 +146,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: KingBossidle_0
+      name: KingBossIdle_0
       rect:
         serializedVersion: 2
         x: 0
@@ -161,14 +161,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2a092398b675c95459c3521c56bd7332
-      internalID: -11434483
+      spriteID: 8a9434c4402fd1341bcb283e636e6d50
+      internalID: -1237322113
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KingBossidle_1
+      name: KingBossIdle_1
       rect:
         serializedVersion: 2
         x: 0
@@ -183,14 +183,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 59867878787d67e4e833f85e6b57cbfb
-      internalID: 169138790
+      spriteID: d0cfbee05aad48f4693c9257106210ec
+      internalID: 582096899
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KingBossidle_2
+      name: KingBossIdle_2
       rect:
         serializedVersion: 2
         x: 0
@@ -205,14 +205,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f7ab557f12674c5429d85a1c0f13bbb1
-      internalID: -1478717656
+      spriteID: 4de9be831f86d2448a6d2a0d4b5a4f72
+      internalID: -2042482959
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KingBossidle_3
+      name: KingBossIdle_3
       rect:
         serializedVersion: 2
         x: 0
@@ -227,14 +227,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 92665f43922e85144ba4e507c52433ff
-      internalID: 210063492
+      spriteID: 1e29b7edeb6c258499f1dccab644a800
+      internalID: -960127427
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KingBossidle_4
+      name: KingBossIdle_4
       rect:
         serializedVersion: 2
         x: 0
@@ -249,14 +249,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8893e38e3f3603942b153c14b4a90421
-      internalID: 1512779586
+      spriteID: 90d121adbb061aa408ede399c9750303
+      internalID: 436509026
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KingBossidle_5
+      name: KingBossIdle_5
       rect:
         serializedVersion: 2
         x: 0
@@ -271,14 +271,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 75987cc3f8e764c45b2ea6c567e1ed5f
-      internalID: -897056293
+      spriteID: 8e21d2b3136894248826168fb23f0fee
+      internalID: -543277982
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KingBossidle_6
+      name: KingBossIdle_6
       rect:
         serializedVersion: 2
         x: 0
@@ -293,14 +293,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d321f2d7d2929b345a94790e778a2db7
-      internalID: 194648442
+      spriteID: 3e98c1d0a3f997348b84b2950ac23d8d
+      internalID: 156391309
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KingBossidle_7
+      name: KingBossIdle_7
       rect:
         serializedVersion: 2
         x: 0
@@ -315,14 +315,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 799ecbac6fb5dcd4687a593658bb8b1a
-      internalID: -2066943690
+      spriteID: 4a112c4d8db0d3b4782be06c5e2ca8f2
+      internalID: -256193094
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KingBossidle_8
+      name: KingBossIdle_8
       rect:
         serializedVersion: 2
         x: 0
@@ -337,14 +337,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b986a3f1f54f0e241a0f9ca434e4d8ba
-      internalID: -1074922514
+      spriteID: 98946ccb23489134fb4c885563d3ac37
+      internalID: -619050910
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KingBossidle_9
+      name: KingBossIdle_9
       rect:
         serializedVersion: 2
         x: 0
@@ -359,14 +359,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a5e47070fdb08344296ba09ca5325db2
-      internalID: 326085477
+      spriteID: 3258dbf45ac83284fafc5f8b44e55984
+      internalID: 1003891221
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KingBossidle_10
+      name: KingBossIdle_10
       rect:
         serializedVersion: 2
         x: 0
@@ -381,14 +381,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d2cedd82b312d164d9c42dec2027f647
-      internalID: 768761449
+      spriteID: ccc37937cba9a3b4caced4d00fa5aabf
+      internalID: 231459756
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KingBossidle_11
+      name: KingBossIdle_11
       rect:
         serializedVersion: 2
         x: 0
@@ -403,8 +403,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 285388a76368b334e82c7fffbb4b419a
-      internalID: -337746639
+      spriteID: 11d1e29ce9046224fa9029ce7493569a
+      internalID: -1627780241
       vertices: []
       indices: 
       edges: []
@@ -424,19 +424,21 @@ TextureImporter:
       entries:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":32.0,"y":32.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+      - key: SpriteEditor.SliceOnImport
+        value: False
     nameFileIdTable:
-      KingBossidle_0: -11434483
-      KingBossidle_1: 169138790
-      KingBossidle_10: 768761449
-      KingBossidle_11: -337746639
-      KingBossidle_2: -1478717656
-      KingBossidle_3: 210063492
-      KingBossidle_4: 1512779586
-      KingBossidle_5: -897056293
-      KingBossidle_6: 194648442
-      KingBossidle_7: -2066943690
-      KingBossidle_8: -1074922514
-      KingBossidle_9: 326085477
+      KingBossIdle_0: -1237322113
+      KingBossIdle_1: 582096899
+      KingBossIdle_10: 231459756
+      KingBossIdle_11: -1627780241
+      KingBossIdle_2: -2042482959
+      KingBossIdle_3: -960127427
+      KingBossIdle_4: 436509026
+      KingBossIdle_5: -543277982
+      KingBossIdle_6: 156391309
+      KingBossIdle_7: -256193094
+      KingBossIdle_8: -619050910
+      KingBossIdle_9: 1003891221
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
