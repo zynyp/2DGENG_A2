@@ -12,9 +12,7 @@ public class Player : MonoBehaviour
     private Animator animator;
 
     private InputMap input;
-
-    public static uint Health { get; private set; }
-    public static uint GemsCount { get; private set; }
+    private bool IsDead { get { return GameManager.Instance.IsDead; } }
 
     private bool isMoveXPressed;
 
@@ -45,11 +43,6 @@ public class Player : MonoBehaviour
 
     private float leapDurationSecs;
     private float leapAmtIntensity;
-
-    private bool IsDead { get { return Health == 0; } }
-
-    [Header("General")]
-    [SerializeField] private uint healthMax = 6;
 
     [Header("Physics")]
     [SerializeField] private float distCheck = 0.1f;
@@ -93,14 +86,10 @@ public class Player : MonoBehaviour
         collider = GetComponent<CapsuleCollider2D>();
 
         animator = GetComponent<Animator>();
-
-        input = new();
     }
 
     private void Start()
     {
-        Health = healthMax;
-
         isMoveXPressed = false;
 
         inputStateMoveX = 0.0f;
@@ -136,12 +125,8 @@ public class Player : MonoBehaviour
 
     private void OnEnable()
     {
-        input.Enable();
-    }
-
-    private void OnDisable()
-    {
-        input.Disable();
+        input = GameManager.Instance.Input;
+        GameManager.Instance.EnableInput();
     }
 
     private void Update()
@@ -297,7 +282,7 @@ public class Player : MonoBehaviour
         if (hitCooldownSecs > 0.0f) return;
         hitCooldownSecs = hitCooldownMaxSecs;
 
-        Health--;
+        GameManager.Instance.TakeDamage(1);
 
         if (IsDead)
         {
@@ -309,14 +294,12 @@ public class Player : MonoBehaviour
 
     public void CollectGem(DataCollectable data)
     {
-        if (IsDead) return;
-        GemsCount += data.dataUint;
+        GameManager.Instance.ObtainGem(data.dataUint);
     }
 
     public void Heal(DataCollectable data)
     {
-        if (IsDead) return;
-        Health += data.dataUint;
+        GameManager.Instance.Heal(data.dataUint);
     }
 
     public void ConsumeRush(DataCollectable data)
