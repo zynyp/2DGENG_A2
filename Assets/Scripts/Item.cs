@@ -1,20 +1,31 @@
 using UnityEngine;
-using UnityEngine.Events;
-using UnityEditor;
 
-public class Collectable : MonoBehaviour
+public class Item : MonoBehaviour
 {
+    public enum TYPE
+    {
+        KEY,
+
+        GEM,
+
+        POTION_HEAL,
+        POTION_LEAP,
+        POTION_RUSH,
+
+        END_EYE
+    }
+
     private new SpriteRenderer renderer;
     private Transform tSprite;
 
-    [SerializeField] private DataCollectable data;
+    [SerializeField] private DataItem data;
 
     [SerializeField] private float consumeDurationSecs = 0.5f;
 
     [SerializeField] private float consumeScaleIncreasePerSec = 2.4f;
     [SerializeField] private float consumeFadePerSec = 3.2f;
 
-    [SerializeField] private Transform tKeyTarget;
+    [SerializeField] private Gate targetGate;
 
     private Vector2 posInitial;
 
@@ -26,8 +37,6 @@ public class Collectable : MonoBehaviour
 
     private bool hasBeenCollected;
     private bool isBeingConsumed;
-
-    private readonly UnityEvent<DataCollectable> onCollect = new();
 
     private void Awake()
     {
@@ -43,33 +52,6 @@ public class Collectable : MonoBehaviour
 
         hasBeenCollected = false;
         isBeingConsumed = false;
-    }
-
-    private void OnEnable()
-    {
-        GameObject[] oPlayers = GameObject.FindGameObjectsWithTag("Player");
-
-        foreach (GameObject oPlayer in oPlayers)
-            if (oPlayer.TryGetComponent<Player>(out var p))
-            {
-                UnityAction<DataCollectable> action = data.type switch
-                {
-                    DataCollectable.TYPE.GEM => p.CollectGem,
-
-                    DataCollectable.TYPE.POTION_HEAL => p.Heal,
-                    DataCollectable.TYPE.POTION_LEAP => p.ConsumeLeap,
-                    DataCollectable.TYPE.POTION_RUSH => p.ConsumeRush,
-
-                    _ => null
-                };
-
-                onCollect.AddListener(action);
-            }
-    }
-
-    private void OnDisable()
-    {
-        onCollect.RemoveAllListeners();
     }
 
     private void Update()
@@ -93,26 +75,55 @@ public class Collectable : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (hasBeenCollected || collision.transform.GetComponent<Player>() == null) return;
+        if (hasBeenCollected || GameManager.Instance.Player.transform != collision.transform) return;
         hasBeenCollected = true;
 
-        onCollect.Invoke(data);
+        bool skipNextSteps = false;
 
-        bool isKey = data.type == DataCollectable.TYPE.KEY;
-
-        Invoke(nameof(GetConsumed), isKey ? timeMove2TargetDurationSecs : 0.0f);
-        if (isKey)
+        switch (data.type)
         {
-            timeMove2TargetCurrSecs = 0.0f;
+            case TYPE.KEY:
+            {
+                timeMove2TargetCurrSecs = 0.0f;
 
-            InvokeRepeating(nameof(MoveToTarget), 0.0f, 0.01f);
-            Invoke(nameof(UnlockTarget), timeMove2TargetDurationSecs);
+                Invoke(nameof(GetConsumed), timeMove2TargetDurationSecs);
+
+                InvokeRepeating(nameof(MoveToTarget), 0.0f, 0.01f);
+                Invoke(nameof(UnlockTarget), timeMove2TargetDurationSecs);
+
+                skipNextSteps = true;
+                break;
+            }
+
+            case TYPE.GEM:
+            {
+                GameManager.Instance.TakeGem();
+                break;
+            }
+
+            case TYPE.POTION_HEAL:
+            {
+                GameManager.Instance.Heal();
+                break;
+            }
+
+            case TYPE.POTION_LEAP:
+            case TYPE.POTION_RUSH:
+            {
+                GameManager.Instance.TakeItem(data.type);
+                break;
+            }
+
+            case TYPE.END_EYE:
+            {
+                GameManager.Instance.ShowEndScreen();
+                break;
+            }
         }
 
-        if (data.type == DataCollectable.TYPE.END_EYE)
-        {
-            // TODO: show end screen
-        }
+        if (skipNextSteps) return;
+
+        GetConsumed();
     }
 
     private void OnValidate()
@@ -131,11 +142,11 @@ public class Collectable : MonoBehaviour
 
     private void UnlockTarget()
     {
-        // TODO: unlock gate
+        targetGate.Unlock();
     }
 
     private void MoveToTarget()
     {
-        transform.position = Vector2.Lerp(posInitial, tKeyTarget.position, timeMove2TargetCurrSecs / timeMove2TargetDurationSecs);
+        transform.position = Vector2.Lerp(posInitial, targetGate.transform.position, timeMove2TargetCurrSecs / timeMove2TargetDurationSecs);
     }
 }

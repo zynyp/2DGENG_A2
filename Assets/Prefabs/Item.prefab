@@ -103,7 +103,7 @@ GameObject:
   - component: {fileID: 2317183352697646017}
   - component: {fileID: 6971139476805440487}
   m_Layer: 0
-  m_Name: Collectable
+  m_Name: Item
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
