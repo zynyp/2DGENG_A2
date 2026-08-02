@@ -5,6 +5,8 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
+    public bool IsGameOver { get; private set; }
+
     public Player Player { get; private set; }
 
     public uint Health { get; private set; }
@@ -12,7 +14,7 @@ public class GameManager : MonoBehaviour
 
     public uint GemsCount { get; private set; }
 
-    public Queue<Item.TYPE> Inventory { get; private set; }
+    public List<Item.TYPE> Inventory { get; private set; }
 
     public InputMap Input { get; private set; }
 
@@ -27,9 +29,7 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private uint takeGemAmt = 1;
 
-    [SerializeField] private int sizeInventory = 2;
-
-    [SerializeField] private GameObject pfEndDialog;
+    [SerializeField] private GameObject oEndDialog;
 
     private void Awake()
     {
@@ -46,14 +46,18 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        IsGameOver = false;
+
         Player = player;
 
         Health = healthMax;
         GemsCount = 0;
 
-        Inventory = new();
+        Inventory = new(){ Capacity = 2 }; 
 
         timeStartSecs = Time.time;
+
+        oEndDialog.SetActive(false);
     }
 
     private void OnEnable()
@@ -69,7 +73,7 @@ public class GameManager : MonoBehaviour
 
     public void TakeDamage()
     {
-        if (IsDead) return;
+        if (IsDead || IsGameOver) return;
 
         if (takeDamageAmt > Health) Health = 0;
         else Health -= takeDamageAmt;
@@ -79,31 +83,54 @@ public class GameManager : MonoBehaviour
 
     public void Heal()
     {
-        if (IsDead) return;
+        if (IsDead || IsGameOver) return;
         Health += healAmt;
     }
 
     public void TakeGem()
     {
-        if (IsDead) return;
+        if (IsDead || IsGameOver) return;
         GemsCount += takeGemAmt;
     }
 
     public void TakeItem(Item.TYPE item)
     {
-        while (Inventory.Count >= sizeInventory || Inventory.Count != 0) Inventory.Dequeue();
-        Inventory.Enqueue(item);
+        while (IsDead || IsGameOver || Inventory.Capacity >= 2 || Inventory.Count != 0) Inventory.RemoveAt(0);
+        Inventory.Add(item);
     }
 
-    public Item.TYPE? UseItem()
+    public Item.TYPE? UseItem(bool useOther = false)
     {
-        if (Inventory.TryDequeue(out Item.TYPE item)) return item;
-        return null;
+        if (IsDead || IsGameOver || Inventory.Count == 0) return null;
+
+        Item.TYPE? item = GetItem(useOther);
+        if (item != null)
+        {
+            int iItem = useOther ? 1 : 0;
+            Inventory.RemoveAt(iItem);
+        }
+
+        return item;
     }
 
-    public void ShowEndScreen()
+    public Item.TYPE? GetItem(bool getOther = false)
     {
-        GameObject endScreen = Instantiate(pfEndDialog);
-        endScreen.SetActive(true);
+        if (Inventory.Count == 0) return null;
+
+        int iItem = getOther ? 1 : 0;
+        return Inventory.Count < iItem ? Inventory[iItem] : null;
+    }
+
+    public void EndGame()
+    {
+        if (IsGameOver) return;
+        IsGameOver = true;
+
+        oEndDialog.SetActive(true);
+    }
+
+    public float ComputeTimeTaken()
+    {
+        return Time.time - timeStartSecs;
     }
 }

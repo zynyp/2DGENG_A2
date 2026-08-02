@@ -129,9 +129,18 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""UseItem"",
+                    ""name"": ""UseItemFirst"",
                     ""type"": ""Button"",
                     ""id"": ""3a6788ae-1bba-49f3-8cb1-789c0f16e1c9"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""UseItemOther"",
+                    ""type"": ""Button"",
+                    ""id"": ""2c2950d1-0751-4d46-9c6b-24894028e5a0"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -212,7 +221,18 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";PC"",
-                    ""action"": ""UseItem"",
+                    ""action"": ""UseItemFirst"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""edd55178-4813-4644-80c8-b7be731ea65d"",
+                    ""path"": ""<Keyboard>/f"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";PC"",
+                    ""action"": ""UseItemOther"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -244,7 +264,8 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
         m_Player_Jump = m_Player.FindAction("Jump", throwIfNotFound: true);
         m_Player_Roll = m_Player.FindAction("Roll", throwIfNotFound: true);
         m_Player_Attack = m_Player.FindAction("Attack", throwIfNotFound: true);
-        m_Player_UseItem = m_Player.FindAction("UseItem", throwIfNotFound: true);
+        m_Player_UseItemFirst = m_Player.FindAction("UseItemFirst", throwIfNotFound: true);
+        m_Player_UseItemOther = m_Player.FindAction("UseItemOther", throwIfNotFound: true);
     }
 
     ~@InputMap()
@@ -329,7 +350,8 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Jump;
     private readonly InputAction m_Player_Roll;
     private readonly InputAction m_Player_Attack;
-    private readonly InputAction m_Player_UseItem;
+    private readonly InputAction m_Player_UseItemFirst;
+    private readonly InputAction m_Player_UseItemOther;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -358,9 +380,13 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @Attack => m_Wrapper.m_Player_Attack;
         /// <summary>
-        /// Provides access to the underlying input action "Player/UseItem".
+        /// Provides access to the underlying input action "Player/UseItemFirst".
         /// </summary>
-        public InputAction @UseItem => m_Wrapper.m_Player_UseItem;
+        public InputAction @UseItemFirst => m_Wrapper.m_Player_UseItemFirst;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/UseItemOther".
+        /// </summary>
+        public InputAction @UseItemOther => m_Wrapper.m_Player_UseItemOther;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -399,9 +425,12 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
             @Attack.started += instance.OnAttack;
             @Attack.performed += instance.OnAttack;
             @Attack.canceled += instance.OnAttack;
-            @UseItem.started += instance.OnUseItem;
-            @UseItem.performed += instance.OnUseItem;
-            @UseItem.canceled += instance.OnUseItem;
+            @UseItemFirst.started += instance.OnUseItemFirst;
+            @UseItemFirst.performed += instance.OnUseItemFirst;
+            @UseItemFirst.canceled += instance.OnUseItemFirst;
+            @UseItemOther.started += instance.OnUseItemOther;
+            @UseItemOther.performed += instance.OnUseItemOther;
+            @UseItemOther.canceled += instance.OnUseItemOther;
         }
 
         /// <summary>
@@ -425,9 +454,12 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
             @Attack.started -= instance.OnAttack;
             @Attack.performed -= instance.OnAttack;
             @Attack.canceled -= instance.OnAttack;
-            @UseItem.started -= instance.OnUseItem;
-            @UseItem.performed -= instance.OnUseItem;
-            @UseItem.canceled -= instance.OnUseItem;
+            @UseItemFirst.started -= instance.OnUseItemFirst;
+            @UseItemFirst.performed -= instance.OnUseItemFirst;
+            @UseItemFirst.canceled -= instance.OnUseItemFirst;
+            @UseItemOther.started -= instance.OnUseItemOther;
+            @UseItemOther.performed -= instance.OnUseItemOther;
+            @UseItemOther.canceled -= instance.OnUseItemOther;
         }
 
         /// <summary>
@@ -510,11 +542,18 @@ public partial class @InputMap: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnAttack(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "UseItem" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "UseItemFirst" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnUseItem(InputAction.CallbackContext context);
+        void OnUseItemFirst(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "UseItemOther" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnUseItemOther(InputAction.CallbackContext context);
     }
 }

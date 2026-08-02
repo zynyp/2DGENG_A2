@@ -185,7 +185,8 @@ public class Player : MonoBehaviour
         rushCurrSecs -= Time.deltaTime;
         leapCurrSecs -= Time.deltaTime;
 
-        if (input.Player.UseItem.WasPressedThisFrame()) UseItem();
+        if (input.Player.UseItemFirst.WasPressedThisFrame()) UseItem(false);
+        if (input.Player.UseItemOther.WasPressedThisFrame()) UseItem(true );
     }
 
     private void FixedUpdate()
@@ -282,11 +283,11 @@ public class Player : MonoBehaviour
         animator.SetTrigger(IsDead ? idTDie : idTHit);
     }
 
-    public void UseItem()
+    public void UseItem(bool useOther = false)
     {
         if (IsDead) return;
 
-        Item.TYPE? item = GameManager.Instance.UseItem();
+        Item.TYPE? item = GameManager.Instance.UseItem(useOther);
         if (item == null) return;
 
         switch (item)

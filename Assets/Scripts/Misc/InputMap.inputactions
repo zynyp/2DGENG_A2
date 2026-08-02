@@ -43,9 +43,18 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "UseItem",
+                    "name": "UseItemFirst",
                     "type": "Button",
                     "id": "3a6788ae-1bba-49f3-8cb1-789c0f16e1c9",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "UseItemOther",
+                    "type": "Button",
+                    "id": "2c2950d1-0751-4d46-9c6b-24894028e5a0",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -126,7 +135,18 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";PC",
-                    "action": "UseItem",
+                    "action": "UseItemFirst",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "edd55178-4813-4644-80c8-b7be731ea65d",
+                    "path": "<Keyboard>/f",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";PC",
+                    "action": "UseItemOther",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
