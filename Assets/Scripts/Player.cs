@@ -182,8 +182,10 @@ public class Player : MonoBehaviour
 
         hitCooldownSecs -= Time.deltaTime;
 
-        rushDurationSecs -= Time.deltaTime;
-        leapDurationSecs -= Time.deltaTime;
+        rushCurrSecs -= Time.deltaTime;
+        leapCurrSecs -= Time.deltaTime;
+
+        if (input.Player.UseItem.WasPressedThisFrame()) UseItem();
     }
 
     private void FixedUpdate()
@@ -195,12 +197,12 @@ public class Player : MonoBehaviour
             Physics2D.Raycast(posCheckForward + Vector2.up * collider.size / 2.0f, Vector2.right * Mathf.Sign(transform.localScale.x), distCheck, maskTerrain) ||
             Physics2D.Raycast(posCheckForward + Vector2.down * collider.size / 2.0f, Vector2.right * Mathf.Sign(transform.localScale.x), distCheck, maskTerrain);
 
-        if (isMoveXPressed && !isWallInFront) body.linearVelocityX = inputStateMoveX * inputMoveAmt * (rushDurationSecs < 0.0f ? 1.0f : rushAmtIntensity);
+        if (isMoveXPressed && !isWallInFront) body.linearVelocityX = inputStateMoveX * inputMoveAmt * (rushCurrSecs > 0.0f ? rushAmtIntensity : 1.0f);
         else body.linearVelocityX *= 1.0f - (isLaunched ? launchedDragAmt : normalDragAmt) * Time.fixedDeltaTime;
 
         if (!Mathf.Approximately(attackAmtMove, 0.0f))
         {
-            if (isMoveXPressed && !Mathf.Approximately(body.mass, 0.0f)) body.linearVelocityX += attackAmtMove / body.mass;
+            if (!isMoveXPressed && !Mathf.Approximately(body.mass, 0.0f)) body.linearVelocityX += attackAmtMove / body.mass;
             else body.AddForceX(attackAmtMove, ForceMode2D.Impulse);
         }
 
@@ -208,8 +210,8 @@ public class Player : MonoBehaviour
 
         if (!Mathf.Approximately(rollAmtMove, 0.0f))
         {
-            if (isMoveXPressed && !Mathf.Approximately(body.mass, 0.0f)) body.linearVelocityX += rollAmtMove / body.mass;
-            else body.AddForceX(rollAmtMove, ForceMode2D.Impulse); 
+            if (!isMoveXPressed && !Mathf.Approximately(body.mass, 0.0f)) body.linearVelocityX += rollAmtMove / body.mass;
+            else body.AddForceX(attackAmtMove, ForceMode2D.Impulse);
         }
 
         if (!isMoveXPressed || rollCooldownSecs < rollActiveStopMoveSecs) rollAmtMove = 0.0f;
