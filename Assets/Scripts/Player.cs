@@ -38,11 +38,8 @@ public class Player : MonoBehaviour
     private float rollCooldownSecs;
     private float rollAmtMove;
 
-    private float rushDurationSecs;
-    private float rushAmtIntensity;
-
-    private float leapDurationSecs;
-    private float leapAmtIntensity;
+    private float rushCurrSecs;
+    private float leapCurrSecs;
 
     [Header("Physics")]
     [SerializeField] private float distCheck = 0.1f;
@@ -56,6 +53,9 @@ public class Player : MonoBehaviour
     [SerializeField] private float normalDragAmt = 1.8f;
     [SerializeField] private float launchedDragAmt = 0.6f;
 
+    [SerializeField] private float rushAmtIntensity = 2.0f;
+    [SerializeField] private float leapAmtIntensity = 1.6f;
+
     [Header("Timing")]
     [SerializeField] private float hitCooldownMaxSecs = 2.4f;
 
@@ -66,6 +66,9 @@ public class Player : MonoBehaviour
 
     [SerializeField] private float rollCooldownMaxSecs = 0.6f;
     [SerializeField] private float rollActiveStopMoveSecs = 0.48f;
+
+    [SerializeField] private float rushDurationSecs = 8.0f;
+    [SerializeField] private float leapDurationSecs = 6.4f;
 
     private static readonly int idFVelY = Animator.StringToHash("fVelY");
 
@@ -114,11 +117,8 @@ public class Player : MonoBehaviour
         rollCooldownSecs = 0.0f;
         rollAmtMove = 0.0f;
 
-        rushDurationSecs = 0.0f;
-        rushAmtIntensity = 1.0f;
-
-        leapDurationSecs = 0.0f;
-        leapAmtIntensity = 1.0f;
+        rushCurrSecs = 0.0f;
+        leapCurrSecs = 0.0f;
 
         RefreshIdleVariantChance();
     }
@@ -126,7 +126,6 @@ public class Player : MonoBehaviour
     private void OnEnable()
     {
         input = GameManager.Instance.Input;
-        GameManager.Instance.EnableInput();
     }
 
     private void Update()
@@ -184,10 +183,7 @@ public class Player : MonoBehaviour
         hitCooldownSecs -= Time.deltaTime;
 
         rushDurationSecs -= Time.deltaTime;
-        if (rushDurationSecs < 0.0f) rushAmtIntensity = 1.0f;
-
         leapDurationSecs -= Time.deltaTime;
-        if (leapDurationSecs < 0.0f) leapAmtIntensity = 1.0f;
     }
 
     private void FixedUpdate()
@@ -199,24 +195,21 @@ public class Player : MonoBehaviour
             Physics2D.Raycast(posCheckForward + Vector2.up * collider.size / 2.0f, Vector2.right * Mathf.Sign(transform.localScale.x), distCheck, maskTerrain) ||
             Physics2D.Raycast(posCheckForward + Vector2.down * collider.size / 2.0f, Vector2.right * Mathf.Sign(transform.localScale.x), distCheck, maskTerrain);
 
-        if (isMoveXPressed)
-        {
-            if (!isWallInFront) body.linearVelocityX = inputStateMoveX * inputMoveAmt * rushAmtIntensity;
-        }
+        if (isMoveXPressed && !isWallInFront) body.linearVelocityX = inputStateMoveX * inputMoveAmt * (rushDurationSecs < 0.0f ? 1.0f : rushAmtIntensity);
         else body.linearVelocityX *= 1.0f - (isLaunched ? launchedDragAmt : normalDragAmt) * Time.fixedDeltaTime;
 
         if (!Mathf.Approximately(attackAmtMove, 0.0f))
         {
-            body.AddForceX(attackAmtMove, ForceMode2D.Impulse);
-            if (!input.Player.MoveX.IsPressed()) body.linearVelocityX = inputStateMoveX * inputMoveAmt * rushAmtIntensity + attackAmtMove;
+            if (isMoveXPressed && !Mathf.Approximately(body.mass, 0.0f)) body.linearVelocityX += attackAmtMove / body.mass;
+            else body.AddForceX(attackAmtMove, ForceMode2D.Impulse);
         }
 
         if (!isMoveXPressed || attackCooldownSecs < attackActiveStopMoveSecs) attackAmtMove = 0.0f;
 
         if (!Mathf.Approximately(rollAmtMove, 0.0f))
         {
-            body.AddForceX(rollAmtMove, ForceMode2D.Impulse);
-            if (!input.Player.MoveX.IsPressed()) body.linearVelocityX = inputStateMoveX * inputMoveAmt * rushAmtIntensity + rollAmtMove;
+            if (isMoveXPressed && !Mathf.Approximately(body.mass, 0.0f)) body.linearVelocityX += rollAmtMove / body.mass;
+            else body.AddForceX(rollAmtMove, ForceMode2D.Impulse); 
         }
 
         if (!isMoveXPressed || rollCooldownSecs < rollActiveStopMoveSecs) rollAmtMove = 0.0f;
@@ -235,7 +228,7 @@ public class Player : MonoBehaviour
         if (inputStateJump && timeFallingSecs < jumpMaxSecs)
         {
             body.AddForceY(1.8f, ForceMode2D.Impulse);
-            body.linearVelocityY *= leapAmtIntensity;
+            if (leapCurrSecs > 0.0f) body.linearVelocityY *= leapAmtIntensity;
 
             isLaunched = true;
         }
@@ -282,40 +275,32 @@ public class Player : MonoBehaviour
         if (hitCooldownSecs > 0.0f) return;
         hitCooldownSecs = hitCooldownMaxSecs;
 
-        GameManager.Instance.TakeDamage(1);
+        GameManager.Instance.TakeDamage();
 
-        if (IsDead)
+        animator.SetTrigger(IsDead ? idTDie : idTHit);
+    }
+
+    public void UseItem()
+    {
+        if (IsDead) return;
+
+        Item.TYPE? item = GameManager.Instance.UseItem();
+        if (item == null) return;
+
+        switch (item)
         {
-            input.Disable();
-            animator.SetTrigger(idTDie);
+            case Item.TYPE.POTION_LEAP:
+            {
+                leapCurrSecs = leapDurationSecs;
+                break;
+            }
+
+            case Item.TYPE.POTION_RUSH:
+            {
+                rushCurrSecs = rushDurationSecs;
+                break;
+            }
         }
-        else animator.SetTrigger(idTHit);
-    }
-
-    public void CollectGem(DataCollectable data)
-    {
-        GameManager.Instance.ObtainGem(data.dataUint);
-    }
-
-    public void Heal(DataCollectable data)
-    {
-        GameManager.Instance.Heal(data.dataUint);
-    }
-
-    public void ConsumeRush(DataCollectable data)
-    {
-        if (IsDead) return;
-
-        rushAmtIntensity = data.dataFlt1;
-        rushDurationSecs = data.dataFlt2;
-    }
-
-    public void ConsumeLeap(DataCollectable data)
-    {
-        if (IsDead) return;
-
-        leapAmtIntensity = data.dataFlt1;
-        leapDurationSecs = data.dataFlt2;
     }
 
     private void RefreshIdleVariantChance()
