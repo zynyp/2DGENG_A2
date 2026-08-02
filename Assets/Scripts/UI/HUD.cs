@@ -3,22 +3,31 @@ using UnityEngine.UI;
 
 using TMPro;
 
-public class UI : MonoBehaviour
+public class HUD : MonoBehaviour
 {
     [SerializeField] private Transform tHealth;
     [SerializeField] private Transform tGems;
 
+    [SerializeField] private Transform tItemFirst;
+    [SerializeField] private Transform tItemOther;
+
     [SerializeField] private Sprite spriteHeartFull;
     [SerializeField] private Sprite spriteHeartHalf;
 
-    [SerializeField] private float heartSize = 24.0f;
+    [SerializeField] private float heartSize = 0.8f;
     [SerializeField] private float heartMoveX = 28.0f;
 
     private TextMeshProUGUI textGems;
 
+    private Image imgItemFirst;
+    private Image imgItemOther;
+
     private void Awake()
     {
         textGems = tGems.GetComponentInChildren<TextMeshProUGUI>();
+
+        imgItemFirst = tItemFirst.GetChild(0).GetComponent<Image>();
+        imgItemOther = tItemOther.GetChild(0).GetComponent<Image>();
     }
 
     private void Update()
@@ -78,5 +87,23 @@ public class UI : MonoBehaviour
         }
 
         textGems.text = GameManager.Instance.GemsCount.ToString();
+
+        Item.TYPE? itemFirst = GameManager.Instance.GetItem(false);
+
+        if (itemFirst == null) imgItemFirst.enabled = false;
+        else
+        {
+            imgItemFirst.sprite = DataItem.GetSprite((Item.TYPE)itemFirst);
+            imgItemFirst.enabled = true;
+        }
+
+        Item.TYPE? itemOther = GameManager.Instance.GetItem(true);
+
+        if (itemOther == null) imgItemOther.enabled = false;
+        else
+        {
+            imgItemOther.sprite = DataItem.GetSprite((Item.TYPE)itemOther);
+            imgItemOther.enabled = true;
+        }
     }
 }

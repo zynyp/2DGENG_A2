@@ -116,7 +116,7 @@ public class Item : MonoBehaviour
 
             case TYPE.END_EYE:
             {
-                GameManager.Instance.ShowEndScreen();
+                GameManager.Instance.EndGame();
                 break;
             }
         }
