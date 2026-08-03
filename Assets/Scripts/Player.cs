@@ -9,6 +9,8 @@ public class Player : MonoBehaviour
     private Rigidbody2D body;
     private new CapsuleCollider2D collider;
 
+    private TrailRenderer trail;
+
     private Animator animator;
 
     private InputMap input;
@@ -88,6 +90,8 @@ public class Player : MonoBehaviour
         body = GetComponent<Rigidbody2D>();
         collider = GetComponent<CapsuleCollider2D>();
 
+        trail = GetComponentInChildren<TrailRenderer>();
+
         animator = GetComponent<Animator>();
     }
 
@@ -109,7 +113,7 @@ public class Player : MonoBehaviour
 
         timeFallingSecs = Mathf.Infinity;
 
-        hitCooldownMaxSecs = 0.0f;
+        hitCooldownSecs = hitCooldownMaxSecs;
 
         attackCooldownSecs = 0.0f;
         attackAmtMove = 0.0f;
@@ -275,12 +279,21 @@ public class Player : MonoBehaviour
     {
         if (IsDead) return;
 
-        if (hitCooldownSecs > 0.0f) return;
-        hitCooldownSecs = hitCooldownMaxSecs;
-
         GameManager.Instance.TakeDamage();
+        BecomeImmune();
 
         animator.SetTrigger(IsDead ? idTDie : idTHit);
+    }
+
+    public void BrieflyHideTrail()
+    {
+        trail.Clear();
+    }
+
+    public void BecomeImmune()
+    {
+        if (hitCooldownSecs > 0.0f) return;
+        hitCooldownSecs = hitCooldownMaxSecs;
     }
 
     public void UseItem(bool useOther = false)

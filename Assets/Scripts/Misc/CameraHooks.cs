@@ -24,6 +24,7 @@ public class CameraHooks : MonoBehaviour
     private void Start()
     {
         tTargetInitial = camera.Target.TrackingTarget;
+        DontDestroyOnLoad(this.gameObject);
     }
 
     private void Update()
@@ -34,12 +35,22 @@ public class CameraHooks : MonoBehaviour
     public void Focus(Transform tTarget)
     {
         camera.Follow = tTarget;
+        LockCamera();
+    }
+
+    public void LockCamera()
+    {
         composer.Composition.DeadZone.Enabled = false;
+    }
+
+    public void UnlockCamera()
+    {
+        composer.Composition.DeadZone.Enabled = true;
     }
 
     public void RevertToDefault()
     {
         camera.Follow = tTargetInitial;
-        composer.Composition.DeadZone.Enabled = true;
+        UnlockCamera();
     }
 }

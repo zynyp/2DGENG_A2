@@ -30,6 +30,11 @@ public class HUD : MonoBehaviour
         imgItemOther = tItemOther.GetChild(0).GetComponent<Image>();
     }
 
+    private void Start()
+    {
+        DontDestroyOnLoad(this.gameObject);
+    }
+
     private void Update()
     {
         uint healthCurr = 0;

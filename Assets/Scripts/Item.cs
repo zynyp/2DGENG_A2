@@ -25,7 +25,7 @@ public class Item : MonoBehaviour
     [SerializeField] private float consumeScaleIncreasePerSec = 2.4f;
     [SerializeField] private float consumeFadePerSec = 3.2f;
 
-    [SerializeField] private Gate targetGate;
+    [SerializeField] private Transform tTargetGate;
 
     private Vector2 posInitial;
 
@@ -142,11 +142,11 @@ public class Item : MonoBehaviour
 
     private void UnlockTarget()
     {
-        targetGate.Unlock();
+        Destroy(tTargetGate.gameObject);
     }
 
     private void MoveToTarget()
     {
-        transform.position = Vector2.Lerp(posInitial, targetGate.transform.position, timeMove2TargetCurrSecs / timeMove2TargetDurationSecs);
+        transform.position = Vector2.Lerp(posInitial, tTargetGate.position, timeMove2TargetCurrSecs / timeMove2TargetDurationSecs);
     }
 }

@@ -29,14 +29,19 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private uint takeGemAmt = 1;
 
-    [SerializeField] private GameObject oEndDialog;
+    [SerializeField] private new CameraHooks camera;
+
+    [SerializeField] private float timeRespawnUnlockCameraSecs = 1.2f;
+
+    [SerializeField] private Transform tCheckpoints;
+    [SerializeField] private EndDialog endDialog;
 
     private void Awake()
     {
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(Instance);
+            DontDestroyOnLoad(this.gameObject);
 
             return;
         }
@@ -56,8 +61,6 @@ public class GameManager : MonoBehaviour
         Inventory = new(){ Capacity = 2 }; 
 
         timeStartSecs = Time.time;
-
-        oEndDialog.SetActive(false);
     }
 
     private void OnEnable()
@@ -121,12 +124,28 @@ public class GameManager : MonoBehaviour
         return Inventory.Count < iItem ? Inventory[iItem] : null;
     }
 
+    public void RespawnPlayer()
+    {
+        Player.transform.position = tCheckpoints.GetChild(0).position;
+
+        Player.BecomeImmune();
+        Player.BrieflyHideTrail();
+
+        camera.LockCamera();
+        Invoke(nameof(UnlockCamera), timeRespawnUnlockCameraSecs);
+    }
+
+    private void UnlockCamera()
+    {
+        camera.UnlockCamera();
+    }
+
     public void EndGame()
     {
         if (IsGameOver) return;
         IsGameOver = true;
 
-        oEndDialog.SetActive(true);
+        endDialog.Init();
     }
 
     public float ComputeTimeTaken()
