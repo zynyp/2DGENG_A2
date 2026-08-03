@@ -43,6 +43,8 @@ public class Player : MonoBehaviour
     private float rushCurrSecs;
     private float leapCurrSecs;
 
+    private float periodStepCurrSecs;
+
     [Header("Physics")]
     [SerializeField] private float distCheck = 0.1f;
     [SerializeField] private LayerMask maskTerrain;
@@ -50,13 +52,15 @@ public class Player : MonoBehaviour
     [Header("Movement")]
     [SerializeField] private float inputMoveAmt = 3.6f;
     [SerializeField] private float attackMoveAmt = 1.6f;
-    [SerializeField] private float rollMoveAmt = 6.4f;
+    [SerializeField] private float rollMoveAmt = 8.4f;
 
     [SerializeField] private float normalDragAmt = 1.8f;
     [SerializeField] private float launchedDragAmt = 0.6f;
 
     [SerializeField] private float rushAmtIntensity = 2.0f;
     [SerializeField] private float leapAmtIntensity = 1.6f;
+
+    [SerializeField] private float speedAnimateMoving = 0.48f;
 
     [Header("Timing")]
     [SerializeField] private float hitCooldownMaxSecs = 2.4f;
@@ -71,6 +75,8 @@ public class Player : MonoBehaviour
 
     [SerializeField] private float rushDurationSecs = 8.0f;
     [SerializeField] private float leapDurationSecs = 6.4f;
+
+    [SerializeField] private float periodStepDurationSecs = 0.4f;
 
     private static readonly int idFVelY = Animator.StringToHash("fVelY");
 
@@ -124,6 +130,8 @@ public class Player : MonoBehaviour
         rushCurrSecs = 0.0f;
         leapCurrSecs = 0.0f;
 
+        periodStepCurrSecs = 0.0f;
+
         RefreshIdleVariantChance();
     }
 
@@ -139,7 +147,22 @@ public class Player : MonoBehaviour
         animator.SetBool(idBIsGrounded, isGrounded);
 
         inputStateMoveX = input.Player.MoveX.ReadValue<float>();
-        if (isMoveXPressed) transform.localScale = new Vector3(Mathf.Sign(inputStateMoveX), 1.0f, 1.0f);
+
+        if (isMoveXPressed)
+        {
+            transform.localScale = new Vector3(Mathf.Sign(inputStateMoveX), 1.0f, 1.0f);
+
+            if (isGrounded)
+            {
+                if (periodStepCurrSecs < 0.0f)
+                {
+                    periodStepCurrSecs = periodStepDurationSecs;
+                    AudioManager.Instance.PlayLocal(AudioManager.SOUND.PLAYER_RUN, transform.position);
+                }
+            }
+            else periodStepCurrSecs = 0.0f;
+        }
+        else periodStepCurrSecs = 0.0f;
 
         inputStateJump = input.Player.Jump.IsPressed();
 
@@ -158,6 +181,8 @@ public class Player : MonoBehaviour
 
             AnimatorStateInfo infoNext = animator.GetCurrentAnimatorStateInfo(0);
             animator.Play(infoNext.fullPathHash, 0, 0.5f /* 4 / 8 */);
+
+            AudioManager.Instance.PlayLocal(AudioManager.SOUND.PLAYER_ATTACK, transform.position);
 
             if (!isMoveXPressed)
             {
@@ -181,6 +206,7 @@ public class Player : MonoBehaviour
             rollAmtMove = rollMoveAmt * Mathf.Sign(transform.localScale.x);
 
             animator.SetTrigger(idTRoll);
+            AudioManager.Instance.PlayLocal(AudioManager.SOUND.PLAYER_ROLL, transform.position);
         }
         else rollCooldownSecs -= Time.deltaTime;
 
@@ -188,6 +214,8 @@ public class Player : MonoBehaviour
 
         rushCurrSecs -= Time.deltaTime;
         leapCurrSecs -= Time.deltaTime;
+
+        periodStepCurrSecs -= Time.deltaTime;
 
         if (input.Player.UseItemFirst.WasPressedThisFrame()) UseItem(false);
         if (input.Player.UseItemOther.WasPressedThisFrame()) UseItem(true );
@@ -206,19 +234,13 @@ public class Player : MonoBehaviour
         else body.linearVelocityX *= 1.0f - (isLaunched ? launchedDragAmt : normalDragAmt) * Time.fixedDeltaTime;
 
         if (!Mathf.Approximately(attackAmtMove, 0.0f))
-        {
-            if (!isMoveXPressed && !Mathf.Approximately(body.mass, 0.0f)) body.linearVelocityX += attackAmtMove / body.mass;
-            else body.AddForceX(attackAmtMove, ForceMode2D.Impulse);
-        }
-
+            if (!Mathf.Approximately(body.mass, 0.0f)) body.linearVelocityX += attackAmtMove / body.mass;
+           
         if (!isMoveXPressed || attackCooldownSecs < attackActiveStopMoveSecs) attackAmtMove = 0.0f;
 
         if (!Mathf.Approximately(rollAmtMove, 0.0f))
-        {
-            if (!isMoveXPressed && !Mathf.Approximately(body.mass, 0.0f)) body.linearVelocityX += rollAmtMove / body.mass;
-            else body.AddForceX(attackAmtMove, ForceMode2D.Impulse);
-        }
-
+            if (!Mathf.Approximately(body.mass, 0.0f)) body.linearVelocityX += rollAmtMove / body.mass;
+            
         if (!isMoveXPressed || rollCooldownSecs < rollActiveStopMoveSecs) rollAmtMove = 0.0f;
 
         isGrounded =
@@ -237,6 +259,7 @@ public class Player : MonoBehaviour
             body.AddForceY(1.8f, ForceMode2D.Impulse);
             if (leapCurrSecs > 0.0f) body.linearVelocityY *= leapAmtIntensity;
 
+            if (!isLaunched) AudioManager.Instance.PlayLocal(AudioManager.SOUND.PLAYER_JUMP, transform.position);
             isLaunched = true;
         }
 
@@ -244,7 +267,9 @@ public class Player : MonoBehaviour
 
         body.linearVelocityY = vel.y;
 
-        animator.SetBool(idBIsMoving, Mathf.Abs(vel.x) > 0.48f);
+        bool isMoving = Mathf.Abs(vel.x) > speedAnimateMoving;
+
+        animator.SetBool(idBIsMoving, isMoving);
         animator.SetFloat(idFVelY, vel.y);
     }
 
@@ -283,6 +308,7 @@ public class Player : MonoBehaviour
         BecomeImmune();
 
         animator.SetTrigger(IsDead ? idTDie : idTHit);
+        AudioManager.Instance.PlayGlobal(IsDead ? AudioManager.SOUND.PLAYER_DIE : AudioManager.SOUND.PLAYER_GET_HIT);
     }
 
     public void BrieflyHideTrail()
@@ -317,6 +343,9 @@ public class Player : MonoBehaviour
                 break;
             }
         }
+
+        AudioManager.SOUND? sound = DataItem.GetSoundUse((Item.TYPE)item);
+        if (sound != null) AudioManager.Instance.PlayGlobal((AudioManager.SOUND)sound);
     }
 
     private void RefreshIdleVariantChance()

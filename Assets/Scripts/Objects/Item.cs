@@ -79,6 +79,7 @@ public class Item : MonoBehaviour
         hasBeenCollected = true;
 
         bool skipNextSteps = false;
+        bool playCollectInsteadOfUse = false;
 
         switch (data.type)
         {
@@ -92,6 +93,9 @@ public class Item : MonoBehaviour
                 Invoke(nameof(UnlockTarget), timeMove2TargetDurationSecs);
 
                 skipNextSteps = true;
+
+                AudioManager.Instance.PlayLocal(data.soundCollect, transform.position);
+
                 break;
             }
 
@@ -111,6 +115,8 @@ public class Item : MonoBehaviour
             case TYPE.POTION_RUSH:
             {
                 GameManager.Instance.TakeItem(data.type);
+
+                playCollectInsteadOfUse = true;
                 break;
             }
 
@@ -123,7 +129,7 @@ public class Item : MonoBehaviour
 
         if (skipNextSteps) return;
 
-        GetConsumed();
+        GetConsumed(playCollectInsteadOfUse);
     }
 
     private void OnValidate()
@@ -134,10 +140,12 @@ public class Item : MonoBehaviour
         renderer.sprite = data.sprite;
     }
 
-    private void GetConsumed()
+    private void GetConsumed(bool playCollectInsteadOfUse = false)
     {
         isBeingConsumed = true;
         Destroy(this.gameObject, consumeDurationSecs);
+
+        AudioManager.Instance.PlayLocal(playCollectInsteadOfUse ? data.soundCollect : data.soundUse, transform.position);
     }
 
     private void UnlockTarget()

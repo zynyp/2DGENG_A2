@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4874d3960f8b45d4eb5e309b37018dbe, type: 3}
+  m_Name: FinishGame
+  m_EditorClassIdentifier: Assembly-CSharp::DataSound
+  type: 20
+  clips:
+  - {fileID: 8300000, guid: f7d63439ce174c4409fac1a0abfad4ba, type: 3}
+  - {fileID: 8300000, guid: 326e7188cc90f1f4b891ba8d539938fa, type: 3}
+  - {fileID: 8300000, guid: eef3bd1270d8f2b4f98a76e345d01d89, type: 3}
+  - {fileID: 8300000, guid: 7e9cae94bad65e447b2b52b245fedbfa, type: 3}
+  - {fileID: 8300000, guid: 4ed9d9765069af54fbc8ab2f21cf097b, type: 3}
+  - {fileID: 8300000, guid: fb22a6356d7770e498c0723ad007d4a0, type: 3}
+  pitchMin: 1
+  pitchMax: 1

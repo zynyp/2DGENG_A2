@@ -39,7 +39,9 @@ public static class EditModeReloadSkip
         needsReload = false;
 
         EditorApplication.UnlockReloadAssemblies();
+
         AssetDatabase.Refresh();
+        CompilationPipeline.RequestScriptCompilation();
     }
 }
 

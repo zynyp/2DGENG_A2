@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4874d3960f8b45d4eb5e309b37018dbe, type: 3}
+  m_Name: PlayerAttack
+  m_EditorClassIdentifier: Assembly-CSharp::DataSound
+  type: 2
+  clips:
+  - {fileID: 8300000, guid: 5fe66bda9aaed6841a82f6f04dae83cc, type: 3}
+  - {fileID: 8300000, guid: 0a7096850dafa1f428f2a731dd5acd6f, type: 3}
+  - {fileID: 8300000, guid: 5991d9ed8b1b8b1468d53e8e2790c29a, type: 3}
+  - {fileID: 8300000, guid: 7a527a1fe8853af4b9a3248cfe0c1aae, type: 3}
+  - {fileID: 8300000, guid: 06f85539141136444bd2a301a4e587bb, type: 3}
+  - {fileID: 8300000, guid: e3cfaddd67db8a24796ff21b0b43b73f, type: 3}
+  volMin: 3.6
+  volMax: 3.6
+  pitchMin: 1
+  pitchMax: 1

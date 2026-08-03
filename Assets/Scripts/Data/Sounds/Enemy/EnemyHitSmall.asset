@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4874d3960f8b45d4eb5e309b37018dbe, type: 3}
+  m_Name: EnemyHitSmall
+  m_EditorClassIdentifier: Assembly-CSharp::DataSound
+  type: 15
+  clips:
+  - {fileID: 8300000, guid: a438b3c7189ccf641a5150464293c4b0, type: 3}
+  - {fileID: 8300000, guid: af830498c746d2d4e98724985b8fef47, type: 3}
+  - {fileID: 8300000, guid: da6228f274fecc84dbd0d866ac83fe22, type: 3}
+  - {fileID: 8300000, guid: 4f52b8370a5f1854f805b3af9ab898fb, type: 3}
+  - {fileID: 8300000, guid: f6cbad34cd3ae074c8726826511fd817, type: 3}
+  - {fileID: 8300000, guid: ef9cf40f3cdba964bbf3294b8b051cff, type: 3}
+  - {fileID: 8300000, guid: 939064bb256a20947b5af648f8130e8f, type: 3}
+  - {fileID: 8300000, guid: a425148023e52dc4bb46c5b1524c08f8, type: 3}
+  pitchMin: 1
+  pitchMax: 1

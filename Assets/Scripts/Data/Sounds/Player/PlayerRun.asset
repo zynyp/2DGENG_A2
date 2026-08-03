@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4874d3960f8b45d4eb5e309b37018dbe, type: 3}
+  m_Name: PlayerRun
+  m_EditorClassIdentifier: Assembly-CSharp::DataSound
+  type: 0
+  clips:
+  - {fileID: 8300000, guid: 3eeb4ffbbdc99eb4dac4374a6e2a9d44, type: 3}
+  - {fileID: 8300000, guid: 8fbb0dbae68fac2458623d381b495112, type: 3}
+  - {fileID: 8300000, guid: 0c9641571f6d01f4eb3345981ab813a7, type: 3}
+  - {fileID: 8300000, guid: 268d05a3425e49249bab04c8a2be0d18, type: 3}
+  volMin: 0.8
+  volMax: 0.8
+  pitchMin: 1
+  pitchMax: 1

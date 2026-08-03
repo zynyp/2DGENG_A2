@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4874d3960f8b45d4eb5e309b37018dbe, type: 3}
+  m_Name: DeathFall
+  m_EditorClassIdentifier: Assembly-CSharp::DataSound
+  type: 19
+  clips:
+  - {fileID: 8300000, guid: 56ed6b4dcc36b684f86976adb9e65ff4, type: 3}
+  - {fileID: 8300000, guid: 93afab61ed730074483583863ba0e2b1, type: 3}
+  - {fileID: 8300000, guid: e9777ffceb43aae4b9aa5873c2ed7984, type: 3}
+  - {fileID: 8300000, guid: 5083fc3442071b140b68ba58ea209639, type: 3}
+  pitchMin: 1
+  pitchMax: 1

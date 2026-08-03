@@ -9,6 +9,8 @@ public class DeathZone : MonoBehaviour
         if (collision.transform != GameManager.Instance.Player.transform) return;
 
         GameManager.Instance.TakeDamage();
+        AudioManager.Instance.PlayGlobal(AudioManager.SOUND.PLAYER_GET_HIT);
+
         Invoke(nameof(Respawn), timeAfterDamageTaken);
     }
 

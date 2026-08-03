@@ -14,6 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DataCollectable
   type: 1
   sprite: {fileID: 1801263428120863714, guid: 92279b8634d8ad84f9fad6f44e95611b, type: 3}
-  dataUint: 1
-  dataFlt1: 0
-  dataFlt2: 0
+  soundCollect: 10
+  soundUse: 10

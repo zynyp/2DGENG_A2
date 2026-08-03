@@ -1,12 +1,24 @@
+using System;
+using System.Collections;
 using System.Collections.Generic;
+
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
+    public enum SCENE
+    { 
+        MAIN,
+        BOSS
+    }
+    
     public static GameManager Instance { get; private set; }
+    public static bool IsReady { get { return Instance != null; } }
 
     public bool IsGameOver { get; private set; }
 
+    public SCENE Scene { get; private set; }
     public Player Player { get; private set; }
 
     public uint Health { get; private set; }
@@ -19,7 +31,9 @@ public class GameManager : MonoBehaviour
     public InputMap Input { get; private set; }
 
     private float timeStartSecs;
+    private AudioSource sourceMusic;
 
+    [SerializeField] private SCENE sceneInitial;
     [SerializeField] private Player player;
 
     [SerializeField] private uint healthMax = 6;
@@ -53,6 +67,7 @@ public class GameManager : MonoBehaviour
     {
         IsGameOver = false;
 
+        Scene = sceneInitial;
         Player = player;
 
         Health = healthMax;
@@ -61,6 +76,13 @@ public class GameManager : MonoBehaviour
         Inventory = new(){ Capacity = 2 }; 
 
         timeStartSecs = Time.time;
+
+        Resources.LoadAll<DataScene>("");
+
+        Resources.LoadAll<DataItem>("");
+        Resources.LoadAll<DataSound>("");
+
+        StartCoroutine(DataScene.WaitUntilReady(() => SwitchScene(sceneInitial)));
     }
 
     private void OnEnable()
@@ -72,6 +94,35 @@ public class GameManager : MonoBehaviour
     private void OnDisable()
     {
         Input.Disable();
+    }
+
+    public IEnumerator WaitUntilReady()
+    {
+        yield return new WaitUntil(() => IsReady);
+    }
+
+    public IEnumerator WaitUntilReady(Action callback)
+    {
+        yield return WaitUntilReady();
+        callback();
+    }
+
+    public void SwitchScene(SCENE scene)
+    {
+        SCENE? sceneCurr = DataScene.GetSceneFromName(SceneManager.GetActiveScene().name);
+
+        if (sceneCurr != scene) 
+        {
+            Scene sceneNext = SceneManager.GetSceneByName(DataScene.GetName(scene));
+            if (sceneNext != null) SceneManager.SetActiveScene(sceneNext);
+        }
+
+        if (sourceMusic != null) AudioManager.Instance.Stop(sourceMusic);
+
+        AudioManager.SOUND? soundMusic = DataScene.GetSoundMusic(scene);
+        sourceMusic = soundMusic == null ? null : AudioManager.Instance.PlayGlobal((AudioManager.SOUND)soundMusic, 0.0f, true);
+
+        Scene = scene;
     }
 
     public void TakeDamage()

@@ -148,12 +148,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c98d85dbd566bdc458847e56499fcc79, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  sceneInitial: 0
   player: {fileID: 1644919085}
   healthMax: 6
   takeDamageAmt: 1
   healAmt: 2
   takeGemAmt: 1
   camera: {fileID: 1919652486}
+  timeRespawnUnlockCameraSecs: 1.2
   tCheckpoints: {fileID: 112389929}
   endDialog: {fileID: 1929425109}
 --- !u!4 &2437631
@@ -5532,6 +5534,56 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &1496043123
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1496043124}
+  - component: {fileID: 1496043125}
+  m_Layer: 5
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1496043124
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1496043123}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.015860533, y: 0.015860533, z: 0.015860533}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -378.2975, y: -15.762396}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1496043125
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1496043123}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e769421bfaeea7e448ba08342cce78fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  distRolloffMin: 2.4
+  distRolloffMax: 14.4
 --- !u!1 &1556030779
 GameObject:
   m_ObjectHideFlags: 0
@@ -6028,11 +6080,12 @@ MonoBehaviour:
     m_Bits: 64
   inputMoveAmt: 3.6
   attackMoveAmt: 1.6
-  rollMoveAmt: 6.4
+  rollMoveAmt: 8.4
   normalDragAmt: 1.8
   launchedDragAmt: 0.6
   rushAmtIntensity: 2
   leapAmtIntensity: 1.6
+  speedAnimateMoving: 0.48
   hitCooldownMaxSecs: 2.4
   jumpMaxSecs: 0.06
   attackCooldownMaxSecs: 0.2
@@ -6041,7 +6094,7 @@ MonoBehaviour:
   rollActiveStopMoveSecs: 0.48
   rushDurationSecs: 8
   leapDurationSecs: 6.4
-  trailAppearSecs: 0.48
+  periodStepDurationSecs: 0.4
 --- !u!95 &1644919086
 Animator:
   serializedVersion: 7
@@ -10638,6 +10691,7 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 2437631}
+  - {fileID: 1496043124}
   - {fileID: 1644919090}
   - {fileID: 1324988422}
   - {fileID: 441729444}

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4874d3960f8b45d4eb5e309b37018dbe, type: 3}
+  m_Name: ItemKeyUnlock
+  m_EditorClassIdentifier: Assembly-CSharp::DataSound
+  type: 9
+  clips:
+  - {fileID: 8300000, guid: c62e18dc0e028dd4886c85868948f2f1, type: 3}
+  - {fileID: 8300000, guid: 5972c7c916a82114da0478713bad0dbb, type: 3}
+  - {fileID: 8300000, guid: 91680dcf9a11a544d9a740b685720a1d, type: 3}
+  - {fileID: 8300000, guid: 8fa37d0bf1136a746a2f730a86dec236, type: 3}
+  pitchMin: 1
+  pitchMax: 1
