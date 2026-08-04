@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEditor;
 
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(CapsuleCollider2D))]
@@ -30,6 +31,8 @@ public class Player : MonoBehaviour
     private bool isGrounded;
     private bool isLaunched;
 
+    private uint nJumpsLeft;
+
     private float timeFallingSecs;
 
     private float hitCooldownSecs;
@@ -51,8 +54,14 @@ public class Player : MonoBehaviour
 
     [Header("Movement")]
     [SerializeField] private float inputMoveAmt = 3.6f;
+
+    [SerializeField] private float inputJumpAmt = 1.8f;
+    [SerializeField] private float inputJumpDoubleAmt = 1.2f;
+
     [SerializeField] private float attackMoveAmt = 1.6f;
     [SerializeField] private float rollMoveAmt = 8.4f;
+
+    [SerializeField] private uint nJumpsMax = 2;
 
     [SerializeField] private float normalDragAmt = 1.8f;
     [SerializeField] private float launchedDragAmt = 0.6f;
@@ -77,6 +86,9 @@ public class Player : MonoBehaviour
     [SerializeField] private float leapDurationSecs = 6.4f;
 
     [SerializeField] private float periodStepDurationSecs = 0.4f;
+
+    [Header("Misc")]
+    [SerializeField] private GameObject pfParticlesDoubleJump;
 
     private static readonly int idFVelY = Animator.StringToHash("fVelY");
 
@@ -116,6 +128,8 @@ public class Player : MonoBehaviour
 
         isGrounded = false;
         isLaunched = false;
+
+        nJumpsLeft = nJumpsMax;
 
         timeFallingSecs = Mathf.Infinity;
 
@@ -165,8 +179,21 @@ public class Player : MonoBehaviour
         else periodStepCurrSecs = 0.0f;
 
         inputStateJump = input.Player.Jump.IsPressed();
+        if (input.Player.Jump.WasPressedThisFrame() && nJumpsLeft > 0)
+        {
+            nJumpsLeft--;
+            if (nJumpsLeft == 0)
+            {
+                GameObject particles = Instantiate(pfParticlesDoubleJump);
+                particles.transform.position = transform.position;
 
-        inputStateAttack = input.Player.Attack.WasPressedThisFrame();
+                particles.SetActive(true);
+            }
+
+            timeFallingSecs = 0.0f; 
+        }
+
+       inputStateAttack = input.Player.Attack.WasPressedThisFrame();
 
         if (inputStateAttack && attackCooldownSecs <= 0.0f)
         {
@@ -249,14 +276,20 @@ public class Player : MonoBehaviour
 
         if (isGrounded && Mathf.Abs(body.linearVelocityY) < 0.01f)
         {
+            if (timeFallingSecs > jumpMaxSecs) nJumpsLeft = nJumpsMax;
             timeFallingSecs = 0.0f;
+
             isLaunched = false;
         }
-        else timeFallingSecs += Time.fixedDeltaTime;
+        else
+        {
+            if (nJumpsLeft >= 2 && Mathf.Abs(body.linearVelocityY) < 0.01f) nJumpsLeft = 1;
+            timeFallingSecs += Time.fixedDeltaTime;
+        }
 
         if (inputStateJump && timeFallingSecs < jumpMaxSecs)
         {
-            body.AddForceY(1.8f, ForceMode2D.Impulse);
+            body.AddForceY(nJumpsLeft == 0 ? inputJumpDoubleAmt : inputJumpAmt, ForceMode2D.Impulse);
             if (leapCurrSecs > 0.0f) body.linearVelocityY *= leapAmtIntensity;
 
             if (!isLaunched) AudioManager.Instance.PlayLocal(AudioManager.SOUND.PLAYER_JUMP, transform.position);
@@ -298,6 +331,11 @@ public class Player : MonoBehaviour
 
         Gizmos.DrawLine(posCheckGround + Vector2.left * collider.size / 2.0f, posCheckGround + Vector2.left * collider.size / 2.0f + distCheck * Vector2.down);
         Gizmos.DrawLine(posCheckGround + Vector2.right * collider.size / 2.0f, posCheckGround + Vector2.right * collider.size / 2.0f + distCheck * Vector2.down);
+
+        Handles.color = Color.white;
+        GUIStyle style = new(){ fontSize = 36 };
+
+        Handles.Label(Vector2.zero, nJumpsLeft.ToString(), style);
     }
 
     public void GetHit()

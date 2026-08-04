@@ -4887,10 +4887,7 @@ GameObject:
   - component: {fileID: 1324988420}
   - component: {fileID: 1324988419}
   - component: {fileID: 1324988423}
-  - component: {fileID: 1324988426}
-  - component: {fileID: 1324988425}
   - component: {fileID: 1324988424}
-  - component: {fileID: 1324988427}
   m_Layer: 8
   m_Name: Bat
   m_TagString: Untagged
@@ -5024,7 +5021,7 @@ Transform:
   m_GameObject: {fileID: 1324988418}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 2.82, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5045,7 +5042,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 0
+  m_GravityScale: 0.6
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -5066,98 +5063,23 @@ MonoBehaviour:
   m_GameObject: {fileID: 1324988418}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f6eb1402c17e84a9282a7f0f62eb584f, type: 3}
+  m_Script: {fileID: 11500000, guid: 774d6eb8f3fd0154b82d1fc2fca94dbf, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: AstarPathfindingProject::Pathfinding.AIPath
-  version: 5
-  radius: 0.2
-  height: 1
-  canMove: 1
-  maxSpeed: 1.2
-  gravity: {x: NaN, y: NaN, z: NaN}
-  groundMask:
+  m_EditorClassIdentifier: Assembly-CSharp::Bat
+  distCheck: 0.1
+  maskTerrain:
     serializedVersion: 2
-    m_Bits: 4294967295
-  centerOffsetCompatibility: NaN
-  repathRateCompatibility: NaN
-  canSearchCompability: 0
-  orientation: 1
-  enableRotation: 0
-  autoRepath:
-    mode: 2
-    interval: 0.5
-    sensitivity: 10
-    maximumInterval: 2
-    visualizeSensitivity: 0
-  targetCompatibility: {fileID: 0}
-  maxAcceleration: -2.5
-  rotationSpeed: 360
-  slowdownDistance: 0.6
-  pickNextWaypointDist: 2
-  endReachedDistance: 0.2
-  alwaysDrawGizmos: 0
-  slowWhenNotFacingTarget: 1
-  whenCloseToDestination: 0
-  constrainInsideGraph: 0
---- !u!114 &1324988425
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1324988418}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c9679e68a0f1144e79c664d9a11ca121, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: AstarPathfindingProject::Pathfinding.AIDestinationSetter
-  version: 1
-  target: {fileID: 1644919090}
---- !u!114 &1324988426
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1324988418}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 373b52eb9bf8c40f785bb6947a1aee66, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: AstarPathfindingProject::Pathfinding.Seeker
-  version: 1
-  drawGizmos: 1
-  detailedGizmos: 0
-  startEndModifier:
-    addPoints: 0
-    exactStartPoint: 3
-    exactEndPoint: 3
-    useRaycasting: 0
-    mask:
-      serializedVersion: 2
-      m_Bits: 4294967295
-    useGraphRaycasting: 0
-  traversableTags: -1
-  tagPenalties: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-  graphMask:
-    value: -1
---- !u!114 &1324988427
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1324988418}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 232bb45c0a968c2419b97fa6fa06e78f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PathAdapter
-  maskGraphPrimary:
-    value: 1
-  maskGraphSecondary:
-    value: 2
-  distUseSecondaryPathMax: 1.2
+    m_Bits: 64
+  posPatrolArea: {x: 0, y: 0}
+  distPatrolArea: 14.4
+  distStartFlying: 8.4
+  idleGravityFactor: 0.54
+  speedMaxFly: 1.6
+  speedMaxChase: 5.6
+  heightFlyFromPlayer: 2.8
+  xDiffStartChasing: 5.4
+  xDiffStopChasing: 2.4
+  durationDiveDelaySecs: 0.4
 --- !u!1 &1349567544
 GameObject:
   m_ObjectHideFlags: 0
@@ -6079,8 +6001,11 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   inputMoveAmt: 3.6
+  inputJumpAmt: 1.8
+  inputJumpDoubleAmt: 1.2
   attackMoveAmt: 1.6
   rollMoveAmt: 8.4
+  nJumpsMax: 2
   normalDragAmt: 1.8
   launchedDragAmt: 0.6
   rushAmtIntensity: 2
@@ -6095,6 +6020,7 @@ MonoBehaviour:
   rushDurationSecs: 8
   leapDurationSecs: 6.4
   periodStepDurationSecs: 0.4
+  pfParticlesDoubleJump: {fileID: 8139388211023021759, guid: b68fad7eb7d605746b51dc0712e317b4, type: 3}
 --- !u!95 &1644919086
 Animator:
   serializedVersion: 7
@@ -10697,10 +10623,10 @@ SceneRoots:
   - {fileID: 441729444}
   - {fileID: 2140220761}
   - {fileID: 1599320156}
-  - {fileID: 1556030780}
   - {fileID: 112389929}
   - {fileID: 470393254}
   - {fileID: 1238959124}
+  - {fileID: 1556030780}
   - {fileID: 519420032}
   - {fileID: 1919652483}
   - {fileID: 2109039845}
