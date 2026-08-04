@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 
 using UnityEngine;
-using UnityEngine.Rendering;
 
 public class AudioManager : MonoBehaviour
 {
@@ -35,7 +34,11 @@ public class AudioManager : MonoBehaviour
         ENEMY_FINAL_BLOW_SMALL,
         ENEMY_FINAL_BLOW_BIG,
 
-        DEATH_FALL,
+        PROJECTILE_PREPARE,
+        PROJECTILE_EXPLODE,
+
+        GROUND_POP_OUT,
+        DIVE_DOWN_SWOSH,
 
         FINISH_GAME
     }
@@ -46,6 +49,8 @@ public class AudioManager : MonoBehaviour
 
     [SerializeField] private float distRolloffMin = 2.4f;
     [SerializeField] private float distRolloffMax = 14.4f;
+
+    private bool allowPlaying;
 
     private void Awake()
     {
@@ -58,6 +63,12 @@ public class AudioManager : MonoBehaviour
         }
 
         if (Instance != this) Destroy(this.gameObject);
+    }
+
+    private void Start()
+    {
+        allowPlaying = false;
+        StartCoroutine(DataSound.WaitUntilReady(() => allowPlaying = true));
     }
 
     public static IEnumerator WaitUntilReady()
@@ -73,6 +84,8 @@ public class AudioManager : MonoBehaviour
 
     public AudioSource PlayLocal(SOUND sound, Vector2 position, float delaySecs = 0.0f, bool doLoop = false)
     {
+        if (!allowPlaying) return null;
+
         GameObject container = new($"Sound {sound}");
         container.transform.position = position;
 
@@ -108,6 +121,8 @@ public class AudioManager : MonoBehaviour
 
     public AudioSource PlayGlobal(SOUND sound, float delaySecs = 0.0f, bool doLoop = false)
     {
+        if (!allowPlaying) return null;
+
         GameObject container = new($"Sound {sound}");
 
         AudioSource source = container.AddComponent<AudioSource>();

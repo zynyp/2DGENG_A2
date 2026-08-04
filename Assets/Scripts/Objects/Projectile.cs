@@ -79,6 +79,7 @@ public class Projectile : MonoBehaviour
         collider.enabled = false;
 
         animator.SetTrigger(idTExplode);
+        AudioManager.Instance.PlayLocal(AudioManager.SOUND.PROJECTILE_EXPLODE, transform.position);
 
         animator.Update(0.0f);
 
@@ -95,5 +96,7 @@ public class Projectile : MonoBehaviour
 
         path.enabled = true;
         targetOrigin = true;
+
+        gameObject.layer = 0b1;
     }
 }

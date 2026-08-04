@@ -82,7 +82,7 @@ public class GameManager : MonoBehaviour
         Resources.LoadAll<DataItem>("");
         Resources.LoadAll<DataSound>("");
 
-        StartCoroutine(DataScene.WaitUntilReady(() => SwitchScene(sceneInitial)));
+        StartCoroutine(DataScene.WaitUntilReady(() => StartCoroutine(AudioManager.WaitUntilReady(() => SwitchScene(sceneInitial)))));
     }
 
     private void OnEnable()

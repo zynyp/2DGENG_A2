@@ -202,7 +202,9 @@ public class Player : MonoBehaviour
                 particles.SetActive(true);
             }
 
-            timeFallingSecs = 0.0f; 
+            timeFallingSecs = 0.0f;
+
+            AudioManager.Instance.PlayLocal(AudioManager.SOUND.PLAYER_JUMP, transform.position);
         }
 
        inputStateAttack = input.Player.Attack.WasPressedThisFrame();
@@ -326,7 +328,6 @@ public class Player : MonoBehaviour
             body.AddForceY(nJumpsLeft == 0 ? inputJumpDoubleAmt : inputJumpAmt, ForceMode2D.Impulse);
             if (leapCurrSecs > 0.0f) body.linearVelocityY *= leapAmtIntensity;
 
-            if (!isLaunched) AudioManager.Instance.PlayLocal(AudioManager.SOUND.PLAYER_JUMP, transform.position);
             isLaunched = true;
         }
 

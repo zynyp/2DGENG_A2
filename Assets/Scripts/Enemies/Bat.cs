@@ -48,6 +48,8 @@ public class Bat : MonoBehaviour
     [SerializeField] private float xDiffStartChasing = 5.4f;
     [SerializeField] private float xDiffStopChasing = 2.4f;
 
+    [SerializeField] private float xDiffStartActionFactor = 0.84f;
+
     [SerializeField] private float yDiffCanDoFlyActionMax = 0.6f;
 
     [SerializeField] private float rangeDoDiveAttack = 0.6f;
@@ -159,7 +161,7 @@ public class Bat : MonoBehaviour
                 animator.SetBool(idBIsFlying, !isGrounded);
 
                 float distance = Vector2.Distance(tPlayer.position, transform.position);
-                if (distance < distStartFlying || !GameManager.Instance.IsDead) state = STATE.FLY;
+                if (distance < distStartFlying && !GameManager.Instance.IsDead) state = STATE.FLY;
 
                 break;
             }
@@ -191,6 +193,8 @@ public class Bat : MonoBehaviour
                         timeDiveDelaySecs = durationDiveDelaySecs;
 
                         animator.SetTrigger(idTDive);
+
+                        AudioManager.Instance.PlayLocal(AudioManager.SOUND.DIVE_DOWN_SWOSH, transform.position, durationDiveDelaySecs);
                     }
                     else
                     {
@@ -198,6 +202,8 @@ public class Bat : MonoBehaviour
                         timeShootDelaySecs = Random.Range(durationRangeMinShootDelaySecs, durationRangeMaxShootDelaySecs);
 
                         animator.SetTrigger(idTAttack);
+
+                        AudioManager.Instance.PlayLocal(AudioManager.SOUND.PROJECTILE_PREPARE, transform.position);
                     }
                 }
 
@@ -289,7 +295,7 @@ public class Bat : MonoBehaviour
                 if (state == STATE.CHASE)
                 {
                     float xDiff = tPlayer.position.x - transform.position.x;
-                    pos.x += Mathf.Sign(xDiff) * Mathf.Min(Mathf.Abs(xDiff) - xDiffStopChasing * 0.9f, speedMaxChase) * Time.fixedDeltaTime;
+                    pos.x += Mathf.Sign(xDiff) * Mathf.Min(Mathf.Abs(xDiff) - xDiffStopChasing * xDiffStartActionFactor, speedMaxChase) * Time.fixedDeltaTime;
                 }
 
                 body.position = pos;
@@ -342,7 +348,9 @@ public class Bat : MonoBehaviour
     public void TakeDamage(float damage)
     {
         healthCurr -= damage;
-        if (healthCurr < 0.0f)
+
+        bool isDead = healthCurr < 0.0f;
+        if (isDead)
         {
             state = STATE.DEAD;
 
@@ -353,5 +361,7 @@ public class Bat : MonoBehaviour
             Destroy(healthBar.gameObject);
             healthBar = null;
         }
+
+        AudioManager.Instance.PlayLocal(isDead ? AudioManager.SOUND.ENEMY_FINAL_BLOW_SMALL : AudioManager.SOUND.ENEMY_HIT_SMALL, transform.position);
     }
 }
