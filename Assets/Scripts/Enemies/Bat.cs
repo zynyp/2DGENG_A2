@@ -16,7 +16,9 @@ public class Bat : MonoBehaviour
         CHASE,
 
         ATTACK_SHOOT,
-        ATTACK_DIVE
+        ATTACK_DIVE,
+
+        DEAD
     }
 
     private Rigidbody2D body;
@@ -26,6 +28,8 @@ public class Bat : MonoBehaviour
 
     [SerializeField] private float distCheck = 0.24f;
     [SerializeField] private LayerMask maskTerrain;
+
+    [SerializeField] private float healthMax = 3.6f;
 
     [SerializeField] private Vector2 posPatrolArea;
 
@@ -56,6 +60,10 @@ public class Bat : MonoBehaviour
     [SerializeField] private float durationRangeMinShootDelaySecs = 0.64f;
     [SerializeField] private float durationRangeMaxShootDelaySecs = 1.2f;
 
+    [SerializeField] private float timeDespawnAfterDeathSecs = 1.75f;
+
+    [SerializeField] private Healthbar healthBar;
+
     [SerializeField] private GameObject pfProjectile;
     [SerializeField] private Transform tSpawnProjectile;
 
@@ -63,6 +71,8 @@ public class Bat : MonoBehaviour
     private STATE statePrev;
 
     private bool isGrounded;
+
+    private float healthCurr;
 
     private float timeFlyActionDelaySecs;
 
@@ -98,6 +108,9 @@ public class Bat : MonoBehaviour
 
         isGrounded = false;
 
+        healthBar.healthMax = healthMax;
+        healthCurr = healthMax;
+
         timeFlyActionDelaySecs = 0.0f;
 
         timeDiveDelaySecs  = 0.0f;
@@ -108,12 +121,6 @@ public class Bat : MonoBehaviour
     {
         if (statePrev != state)
         {
-            // cleanup old state
-            switch (statePrev)
-            {
-
-            }
-
             statePrev = state;
 
             // setup new state
@@ -130,6 +137,8 @@ public class Bat : MonoBehaviour
 
                 case STATE.ATTACK_SHOOT:
                 case STATE.ATTACK_DIVE:
+
+                case STATE.DEAD:
                 {
                     body.gravityScale = 0.0f;
                     break;
@@ -150,7 +159,7 @@ public class Bat : MonoBehaviour
                 animator.SetBool(idBIsFlying, !isGrounded);
 
                 float distance = Vector2.Distance(tPlayer.position, transform.position);
-                if (distance < distStartFlying) state = STATE.FLY;
+                if (distance < distStartFlying || !GameManager.Instance.IsDead) state = STATE.FLY;
 
                 break;
             }
@@ -161,7 +170,7 @@ public class Bat : MonoBehaviour
                 animator.SetBool(idBIsFlying, !isGrounded);
                     
                 float distance = Vector2.Distance(tPlayer.position, posPatrolArea);
-                if (distance > distPatrolArea) state = STATE.IDLE;
+                if (distance > distPatrolArea || GameManager.Instance.IsDead) state = STATE.IDLE;
 
                 if (state == STATE.FLY)
                 {
@@ -208,6 +217,8 @@ public class Bat : MonoBehaviour
                 {
                     state = STATE.FLY;
                     timeFlyActionDelaySecs = durationFlyActionDelaySecs;
+
+                    if (Vector2.Distance(GameManager.Instance.Player.transform.position, transform.position) < collider.radius) GameManager.Instance.Player.GetHit();
                 }
 
                 break;
@@ -238,6 +249,16 @@ public class Bat : MonoBehaviour
         }
 
         if (state != STATE.ATTACK_DIVE) transform.localScale = new Vector3(Mathf.Sign(xDiff), 1.0f, 1.0f);
+
+        if (healthBar != null)
+        {
+            healthBar.healthCurr = healthCurr;
+
+            Vector3 scaleHealthbar = healthBar.transform.localScale;
+            scaleHealthbar.x = Mathf.Abs(scaleHealthbar.x) / transform.localScale.x;
+
+            healthBar.transform.localScale = scaleHealthbar;
+        }    
 
         timeFlyActionDelaySecs -= Time.deltaTime;
 
@@ -316,5 +337,21 @@ public class Bat : MonoBehaviour
 
         Gizmos.color = Color.blue;
         Gizmos.DrawSphere(tSpawnProjectile.position, 0.1f);
+    }
+
+    public void TakeDamage(float damage)
+    {
+        healthCurr -= damage;
+        if (healthCurr < 0.0f)
+        {
+            state = STATE.DEAD;
+
+            animator.SetTrigger(idTDie);
+
+            Destroy(this.gameObject, timeDespawnAfterDeathSecs);
+
+            Destroy(healthBar.gameObject);
+            healthBar = null;
+        }
     }
 }

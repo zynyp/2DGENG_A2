@@ -12,9 +12,11 @@ GameObject:
   - component: {fileID: 5125393065907125313}
   - component: {fileID: 1347417088612201947}
   - component: {fileID: 5513962647959579893}
+  - component: {fileID: 5555685797141287798}
   - component: {fileID: 7905270976730247633}
   - component: {fileID: 2696976268242195836}
-  m_Layer: 0
+  - component: {fileID: 4147451517740791883}
+  m_Layer: 8
   m_Name: Projectile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -115,6 +117,48 @@ MonoBehaviour:
   m_EditorClassIdentifier: AstarPathfindingProject::Pathfinding.AIDestinationSetter
   version: 1
   target: {fileID: 0}
+--- !u!114 &5555685797141287798
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2504020884910764123}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6eb1402c17e84a9282a7f0f62eb584f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AstarPathfindingProject::Pathfinding.AIPath
+  version: 5
+  radius: 0.5
+  height: 2
+  canMove: 1
+  maxSpeed: 6.4
+  gravity: {x: NaN, y: NaN, z: NaN}
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  centerOffsetCompatibility: NaN
+  repathRateCompatibility: NaN
+  canSearchCompability: 0
+  orientation: 1
+  enableRotation: 0
+  autoRepath:
+    mode: 2
+    interval: 0.5
+    sensitivity: 10
+    maximumInterval: 2
+    visualizeSensitivity: 0
+  targetCompatibility: {fileID: 0}
+  maxAcceleration: -2.5
+  rotationSpeed: 360
+  slowdownDistance: 0.6
+  pickNextWaypointDist: 2
+  endReachedDistance: 0.2
+  alwaysDrawGizmos: 0
+  slowWhenNotFacingTarget: 1
+  whenCloseToDestination: 0
+  constrainInsideGraph: 0
 --- !u!114 &7905270976730247633
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -146,11 +190,44 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
   tOrigin: {fileID: 0}
   speedMovePerSec: 6.4
-  maskExplode:
-  - serializedVersion: 2
+  damageOriginMin: 0.84
+  damageOriginMax: 1.16
+  maskTerrain:
+    serializedVersion: 2
     m_Bits: 64
-  - serializedVersion: 2
+  maskPlayer:
+    serializedVersion: 2
     m_Bits: 128
+  maskEnemy:
+    serializedVersion: 2
+    m_Bits: 256
+--- !u!50 &4147451517740791883
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2504020884910764123}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!1 &3503057550617697075
 GameObject:
   m_ObjectHideFlags: 0
@@ -162,7 +239,7 @@ GameObject:
   - component: {fileID: 997554518409045438}
   - component: {fileID: 4863348637368342094}
   - component: {fileID: 4618948305658684971}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}

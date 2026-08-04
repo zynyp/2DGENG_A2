@@ -74,6 +74,7 @@ public class Player : MonoBehaviour
     [SerializeField] private float hitCooldownMaxSecs = 2.4f;
 
     [SerializeField] private float jumpMaxSecs = 0.06f;
+    [SerializeField] private float jumpCheckSecs = 0.14f;
 
     [SerializeField] private float attackCooldownMaxSecs = 0.2f;
     [SerializeField] private float attackActiveStopMoveSecs = 0.16f;
@@ -85,6 +86,18 @@ public class Player : MonoBehaviour
     [SerializeField] private float leapDurationSecs = 6.4f;
 
     [SerializeField] private float periodStepDurationSecs = 0.4f;
+
+    [Header("Attack")]
+    [SerializeField] private LayerMask maskEnemy;
+
+    [SerializeField] private float amtAttackMin = 0.84f;
+    [SerializeField] private float amtAttackMax = 1.16f;
+
+    [SerializeField] private Transform tCheckAttack;
+    [SerializeField] private float distCheckAttack = 0.36f;
+
+    [SerializeField] private Transform tCheckAttackProjectiles;
+    [SerializeField] private float distCheckAttackProjectiles = 0.96f;
 
     [Header("Misc")]
     [SerializeField] private GameObject pfParticlesDoubleJump;
@@ -198,6 +211,28 @@ public class Player : MonoBehaviour
         {
             attackCooldownSecs = attackCooldownMaxSecs;
 
+            float attackAmt = Random.Range(amtAttackMin, amtAttackMax);
+
+            Collider2D[] hitColliders = Physics2D.OverlapCircleAll(tCheckAttack.position, distCheckAttack);
+            foreach (Collider2D collider in hitColliders)
+            {
+                GameObject obj = collider.gameObject;
+
+                if (maskEnemy != (1 << obj.layer)) continue;
+
+                if (obj.TryGetComponent<Bat>(out var b)) b.TakeDamage(attackAmt);
+            }
+            
+            hitColliders = Physics2D.OverlapCircleAll(tCheckAttackProjectiles.position, distCheckAttackProjectiles);
+            foreach (Collider2D collider in hitColliders)
+            {
+                GameObject obj = collider.gameObject;
+
+                if (maskEnemy != (1 << obj.layer)) continue;
+
+                if (obj.TryGetComponent<Projectile>(out var p)) p.ReturnBack();
+            }
+
             float chance = Random.value;
             animator.SetFloat(idFAttackVariantChance, chance);
 
@@ -275,7 +310,7 @@ public class Player : MonoBehaviour
 
         if (isGrounded && Mathf.Abs(body.linearVelocityY) < 0.01f)
         {
-            if (timeFallingSecs > jumpMaxSecs) nJumpsLeft = nJumpsMax;
+            if (timeFallingSecs > jumpCheckSecs) nJumpsLeft = nJumpsMax;
             timeFallingSecs = 0.0f;
 
             isLaunched = false;
@@ -330,6 +365,16 @@ public class Player : MonoBehaviour
 
         Gizmos.DrawLine(posCheckGround + Vector2.left * collider.size / 2.0f, posCheckGround + Vector2.left * collider.size / 2.0f + distCheck * Vector2.down);
         Gizmos.DrawLine(posCheckGround + Vector2.right * collider.size / 2.0f, posCheckGround + Vector2.right * collider.size / 2.0f + distCheck * Vector2.down);
+
+        Gizmos.color = Color.blue;
+
+        Gizmos.DrawSphere(tCheckAttack           .position, 0.1f);
+        Gizmos.DrawSphere(tCheckAttackProjectiles.position, 0.1f);
+
+        Gizmos.color = Color.yellow;
+
+        Gizmos.DrawWireSphere(tCheckAttack           .position, distCheckAttack           );
+        Gizmos.DrawWireSphere(tCheckAttackProjectiles.position, distCheckAttackProjectiles);
     }
 
     public void GetHit()
