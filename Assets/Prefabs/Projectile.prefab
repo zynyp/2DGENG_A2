@@ -145,9 +145,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
   tOrigin: {fileID: 0}
-  tTarget: {fileID: 0}
-  speedMovePerSec: 2.4
-  speedRotateDegPerSec: 72
+  speedMovePerSec: 6.4
+  maskExplode:
+  - serializedVersion: 2
+    m_Bits: 64
+  - serializedVersion: 2
+    m_Bits: 128
 --- !u!1 &3503057550617697075
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 using UnityEngine;
 using Pathfinding;
 
@@ -11,8 +13,9 @@ public class Projectile : MonoBehaviour
 
     public Transform tOrigin;
 
-    [SerializeField] private float speedMovePerSec = 2.4f;
-    [SerializeField] private float speedRotateDegPerSec = 72.0f;
+    [SerializeField] private float speedMovePerSec = 6.4f;
+
+    [SerializeField] private List<LayerMask> maskExplode;
 
     private bool pauseMovement;
     private bool usePathfinder;
@@ -30,14 +33,10 @@ public class Projectile : MonoBehaviour
     private void Start()
     {
         destSetter.enabled = false;
+        destSetter.target = tOrigin;
 
         pauseMovement = false;
         usePathfinder = false;
-    }
-
-    private void Update()
-    {
-        tSprite.localRotation *= Quaternion.AngleAxis(speedRotateDegPerSec * Time.deltaTime, Vector3.forward);
     }
 
     private void FixedUpdate()
@@ -47,13 +46,16 @@ public class Projectile : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if
-        (
-            !collision.CompareTag("Terrain") &&
+        bool shouldExplode = false;
 
-            !collision.CompareTag("Player") &&
-            !collision.CompareTag( "Enemy")
-        ) return;
+        foreach (LayerMask mask in maskExplode)
+            if (mask == (1 << collision.gameObject.layer))
+            {
+                shouldExplode = true;
+                break;
+            }
+
+        if (!shouldExplode) return;
 
         animator.SetTrigger(idTExplode);
 
@@ -67,7 +69,6 @@ public class Projectile : MonoBehaviour
 
     public void ReturnBack()
     {
-        destSetter.target = tOrigin;
         destSetter.enabled = true;
     }
 }

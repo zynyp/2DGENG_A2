@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEditor;
 
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(CapsuleCollider2D))]
@@ -331,11 +330,6 @@ public class Player : MonoBehaviour
 
         Gizmos.DrawLine(posCheckGround + Vector2.left * collider.size / 2.0f, posCheckGround + Vector2.left * collider.size / 2.0f + distCheck * Vector2.down);
         Gizmos.DrawLine(posCheckGround + Vector2.right * collider.size / 2.0f, posCheckGround + Vector2.right * collider.size / 2.0f + distCheck * Vector2.down);
-
-        Handles.color = Color.white;
-        GUIStyle style = new(){ fontSize = 36 };
-
-        Handles.Label(Vector2.zero, nJumpsLeft.ToString(), style);
     }
 
     public void GetHit()
