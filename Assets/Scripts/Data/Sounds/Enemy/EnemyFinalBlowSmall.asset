@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4874d3960f8b45d4eb5e309b37018dbe, type: 3}
   m_Name: EnemyFinalBlowSmall
   m_EditorClassIdentifier: Assembly-CSharp::DataSound
-  type: 16
+  type: 17
   clips:
   - {fileID: 8300000, guid: 3728d9a2f90447747b12a2981e884f6c, type: 3}
   - {fileID: 8300000, guid: 81de9339a866f714c936c9819dd290d3, type: 3}
@@ -20,5 +20,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 64f8c294b224cc34999bdbda592d8557, type: 3}
   - {fileID: 8300000, guid: 2356478cddfc271439aa089ec3c856ab, type: 3}
   - {fileID: 8300000, guid: a8afbb120c89da54f984912e7def1c1a, type: 3}
+  volMin: 2.4
+  volMax: 2.4
   pitchMin: 1
   pitchMax: 1

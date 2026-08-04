@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4874d3960f8b45d4eb5e309b37018dbe, type: 3}
   m_Name: FinishGame
   m_EditorClassIdentifier: Assembly-CSharp::DataSound
-  type: 20
+  type: 23
   clips:
   - {fileID: 8300000, guid: f7d63439ce174c4409fac1a0abfad4ba, type: 3}
   - {fileID: 8300000, guid: 326e7188cc90f1f4b891ba8d539938fa, type: 3}
@@ -20,5 +20,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 7e9cae94bad65e447b2b52b245fedbfa, type: 3}
   - {fileID: 8300000, guid: 4ed9d9765069af54fbc8ab2f21cf097b, type: 3}
   - {fileID: 8300000, guid: fb22a6356d7770e498c0723ad007d4a0, type: 3}
+  volMin: 1
+  volMax: 1
   pitchMin: 1
   pitchMax: 1

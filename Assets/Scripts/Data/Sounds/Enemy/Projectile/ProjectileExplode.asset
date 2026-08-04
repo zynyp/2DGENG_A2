@@ -10,13 +10,12 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4874d3960f8b45d4eb5e309b37018dbe, type: 3}
-  m_Name: DeathFall
+  m_Name: ProjectileExplode
   m_EditorClassIdentifier: Assembly-CSharp::DataSound
-  type: 19
+  type: 20
   clips:
-  - {fileID: 8300000, guid: 56ed6b4dcc36b684f86976adb9e65ff4, type: 3}
-  - {fileID: 8300000, guid: 93afab61ed730074483583863ba0e2b1, type: 3}
-  - {fileID: 8300000, guid: e9777ffceb43aae4b9aa5873c2ed7984, type: 3}
-  - {fileID: 8300000, guid: 5083fc3442071b140b68ba58ea209639, type: 3}
-  pitchMin: 1
-  pitchMax: 1
+  - {fileID: 8300000, guid: da8e7a5a60dba504b8313a6650d6cfa4, type: 3}
+  volMin: 1.2
+  volMax: 1.2
+  pitchMin: 0.84
+  pitchMax: 1.16

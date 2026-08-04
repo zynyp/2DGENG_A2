@@ -12,10 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4874d3960f8b45d4eb5e309b37018dbe, type: 3}
   m_Name: EnemyHitBig
   m_EditorClassIdentifier: Assembly-CSharp::DataSound
-  type: 15
+  type: 16
   clips:
   - {fileID: 8300000, guid: 310300d0c12cfcb49aefd9f530108d85, type: 3}
   - {fileID: 8300000, guid: 9d03aee251700c041bec0d4f9646fdf7, type: 3}
   - {fileID: 8300000, guid: f347081164069f9439f26e728ad9c25e, type: 3}
+  volMin: 2.4
+  volMax: 2.4
   pitchMin: 1
   pitchMax: 1
