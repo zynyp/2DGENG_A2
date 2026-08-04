@@ -96,12 +96,12 @@ public class GameManager : MonoBehaviour
         Input.Disable();
     }
 
-    public IEnumerator WaitUntilReady()
+    public static IEnumerator WaitUntilReady()
     {
         yield return new WaitUntil(() => IsReady);
     }
 
-    public IEnumerator WaitUntilReady(Action callback)
+    public static IEnumerator WaitUntilReady(Action callback)
     {
         yield return WaitUntilReady();
         callback();
