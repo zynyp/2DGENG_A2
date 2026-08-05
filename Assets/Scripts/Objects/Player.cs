@@ -222,6 +222,7 @@ public class Player : MonoBehaviour
 
                 if (maskEnemy != (1 << obj.layer)) continue;
 
+                if (obj.TryGetComponent<Monster>(out var m)) m.TakeDamage(attackAmt);
                 if (obj.TryGetComponent<Bat>(out var b)) b.TakeDamage(attackAmt);
             }
             

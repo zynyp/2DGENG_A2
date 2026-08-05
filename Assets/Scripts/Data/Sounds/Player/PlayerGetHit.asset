@@ -15,7 +15,7 @@ MonoBehaviour:
   type: 4
   clips:
   - {fileID: 8300000, guid: e8ab9077b88e7ba4db85cdbb3abca997, type: 3}
-  volMin: 0.6
-  volMax: 0.6
-  pitchMin: 0.9
-  pitchMax: 0.9
+  volMin: 0.54
+  volMax: 0.54
+  pitchMin: 0.96
+  pitchMax: 0.96
