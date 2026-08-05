@@ -85,11 +85,6 @@ public class GameManager : MonoBehaviour
 
         tCheckpoints = GameObject.Find("Checkpoints").transform;
 
-        Resources.LoadAll<DataSound>("");
-        Resources.LoadAll<DataItem>("");
-
-        Resources.LoadAll<DataScene>("");
-
         StartCoroutine(DataScene.WaitUntilReady(() => StartCoroutine(AudioManager.WaitUntilReady(() => SwitchScene(sceneInitial)))));
     }
 
