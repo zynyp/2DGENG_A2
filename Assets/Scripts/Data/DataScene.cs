@@ -3,7 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 [CreateAssetMenu(fileName = "Scene", menuName = "Data/Scene")]
 public class DataScene : ScriptableObject
@@ -11,7 +10,11 @@ public class DataScene : ScriptableObject
     public GameManager.SCENE type;
 
     public new string name;
+
     public AudioManager.SOUND soundMusic;
+
+    public Vector2   sizeConfinerCamera;
+    public Vector2 offsetConfinerCamera;
 
     private static readonly Dictionary<GameManager.SCENE, DataScene> dictType2Data;
 
@@ -55,5 +58,15 @@ public class DataScene : ScriptableObject
     public static AudioManager.SOUND? GetSoundMusic(GameManager.SCENE scene)
     {
         return dictType2Data.TryGetValue(scene, out DataScene data) ? data.soundMusic : null;
+    }
+
+    public static Vector2? GetSizeConfinerCamera(GameManager.SCENE scene)
+    {
+        return dictType2Data.TryGetValue(scene, out DataScene data) ? data.sizeConfinerCamera : null;
+    }
+
+    public static Vector2? GetOffsetConfinerCamera(GameManager.SCENE scene)
+    {
+        return dictType2Data.TryGetValue(scene, out DataScene data) ? data.offsetConfinerCamera : null;
     }
 }

@@ -11,6 +11,7 @@ public class AreaEnterBoss : MonoBehaviour
     [SerializeField] private float durationSwitchSceneSecs = 2.4f;
         
     private bool doFadeToBlack;
+    private float volSourceMusicInitial;
 
     private void Start()
     {
@@ -18,6 +19,8 @@ public class AreaEnterBoss : MonoBehaviour
 
         timeFadeBlackSecs = 0.0f;
         doFadeToBlack = false;
+
+        volSourceMusicInitial = 1.0f;
     }
 
     private void Update()
@@ -30,9 +33,12 @@ public class AreaEnterBoss : MonoBehaviour
         if (collision.transform != GameManager.Instance.Player.transform) return;
 
         Invoke(nameof(SwitchScene), durationSwitchSceneSecs);
+        InvokeRepeating(nameof(FadeToScene), 0.0f, 0.01f);
 
         doFadeToBlack = true;
-        InvokeRepeating(nameof(FadeToBlack), 0.0f, 0.01f);
+
+        AudioSource sourceMusic = GameManager.Instance.SourceMusic;
+        if (sourceMusic != null) volSourceMusicInitial = sourceMusic.volume;
     }
 
     private void SwitchScene()
@@ -40,11 +46,14 @@ public class AreaEnterBoss : MonoBehaviour
         GameManager.Instance.SwitchScene(GameManager.SCENE.BOSS);
     }
 
-    private void FadeToBlack()
+    private void FadeToScene()
     {
         Color color = Color.black;
         color.a = timeFadeBlackSecs / durationFadeBlackSecs;
 
         imgHUDBlack.color = color;
+
+        AudioSource sourceMusic = GameManager.Instance.SourceMusic;
+        if (sourceMusic != null) sourceMusic.volume = (1.0f - timeFadeBlackSecs / durationFadeBlackSecs) * volSourceMusicInitial;
     }
 }

@@ -161,15 +161,14 @@ public class Player : MonoBehaviour
         periodStepCurrSecs = 0.0f;
 
         RefreshIdleVariantChance();
-    }
 
-    private void OnEnable()
-    {
-        input = GameManager.Instance.Input;
+        StartCoroutine(GameManager.WaitUntilReady(() => input = GameManager.Instance.Input));
     }
 
     private void Update()
     {
+        if (input == null) return;
+
         isMoveXPressed = input.Player.MoveX.IsPressed(); /* inputStateMoveX != 0.0f */
 
         animator.SetBool(idBIsGrounded, isGrounded);
@@ -422,6 +421,8 @@ public class Player : MonoBehaviour
 
         animator.SetTrigger(IsDead ? idTDie : idTHit);
         AudioManager.Instance.PlayGlobal(IsDead ? AudioManager.SOUND.PLAYER_DIE : AudioManager.SOUND.PLAYER_GET_HIT);
+
+        if (IsDead) GameManager.Instance.EndGame();
     }
 
     public void BrieflyHideTrail()

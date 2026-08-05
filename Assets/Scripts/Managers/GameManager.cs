@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
+using Unity.Cinemachine;
 public class GameManager : MonoBehaviour
 {
     public enum SCENE
@@ -31,12 +32,18 @@ public class GameManager : MonoBehaviour
 
     public bool IsInDeathZone { get; private set; }
 
+    public AudioSource SourceMusic { get; private set; }
+
     public InputMap Input { get; private set; }
 
     private float timeStartSecs;
-    private AudioSource sourceMusic;
 
     private Transform tCheckpoints;
+
+    private BoxCollider2D cameraCollider;
+
+    private CinemachineConfiner2D cameraConfiner;
+    private CameraHooks cameraHooks;
 
     [SerializeField] private SCENE sceneInitial;
     [SerializeField] private Player player;
@@ -48,8 +55,10 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private uint takeGemAmt = 1;
 
-    [SerializeField] private new CameraHooks camera;
-    [SerializeField] private float timeRespawnUnlockCameraSecs = 1.2f;
+    [SerializeField] private new Camera camera;
+    [SerializeField] private Transform tCinemachine;
+
+    [SerializeField] private float timeRespawnUnlockCameraSecs = 0.8f;
 
     [SerializeField] private Image imgHUDBlack;
     [SerializeField] private EndDialog endDialog;
@@ -85,6 +94,14 @@ public class GameManager : MonoBehaviour
 
         tCheckpoints = GameObject.Find("Checkpoints").transform;
 
+        cameraCollider = gameObject.AddComponent<BoxCollider2D>();
+        cameraCollider.isTrigger = true;
+
+        cameraConfiner = tCinemachine.GetComponent<CinemachineConfiner2D>();
+        cameraConfiner.BoundingShape2D = cameraCollider;
+
+        cameraHooks = tCinemachine.GetComponent<CameraHooks>();
+
         StartCoroutine(DataScene.WaitUntilReady(() => StartCoroutine(AudioManager.WaitUntilReady(() => SwitchScene(sceneInitial)))));
     }
 
@@ -112,22 +129,28 @@ public class GameManager : MonoBehaviour
 
     public void SwitchScene(SCENE scene)
     {
+        if (SourceMusic != null) AudioManager.Instance.Stop(SourceMusic);
+
         SCENE? sceneCurr = DataScene.GetSceneFromName(SceneManager.GetActiveScene().name);
-
-        if (sceneCurr != scene) 
-        {
-            SceneManager.LoadScene(DataScene.GetName(scene));
-
-            tCheckpoints = GameObject.Find("Checkpoints").transform;
-            Player.transform.position = tCheckpoints.GetChild(0).position;
-        }
-
-        if (sourceMusic != null) AudioManager.Instance.Stop(sourceMusic);
-
-        AudioManager.SOUND? soundMusic = DataScene.GetSoundMusic(scene);
-        sourceMusic = soundMusic == null ? null : AudioManager.Instance.PlayGlobal((AudioManager.SOUND)soundMusic, 0.0f, true);
+        if (sceneCurr != scene) SceneManager.LoadScene(DataScene.GetName(scene));
 
         Scene = scene;
+
+        tCheckpoints = GameObject.Find("Checkpoints").transform;
+        Player.transform.position = tCheckpoints.GetChild(0).position;
+
+        float zCamera = Mathf.Abs(tCinemachine.position.z);
+
+        float hAdditional = zCamera * 2 * Mathf.Tan(camera.fieldOfView / 2.0f * Mathf.Deg2Rad);
+        float wAdditional = hAdditional * camera.aspect;
+
+        cameraCollider.size = (Vector2)DataScene.GetSizeConfinerCamera(scene) + new Vector2(wAdditional, hAdditional);
+        cameraCollider.offset = (Vector2)DataScene.GetOffsetConfinerCamera(scene);
+
+        cameraConfiner.InvalidateBoundingShapeCache();
+
+        AudioManager.SOUND? soundMusic = DataScene.GetSoundMusic(scene);
+        SourceMusic = soundMusic == null ? null : AudioManager.Instance.PlayGlobal((AudioManager.SOUND)soundMusic, 0.0f, true);
 
         imgHUDBlack.color = Color.clear;
     }
@@ -197,7 +220,7 @@ public class GameManager : MonoBehaviour
         Player.BecomeImmune();
         Player.BrieflyHideTrail();
 
-        camera.LockCamera();
+        cameraHooks.LockCamera();
         Invoke(nameof(UnlockCamera), timeRespawnUnlockCameraSecs);
 
         if (IsInDeathZone)
@@ -209,7 +232,7 @@ public class GameManager : MonoBehaviour
 
     private void UnlockCamera()
     {
-        camera.UnlockCamera();
+        cameraHooks.UnlockCamera();
     }
 
     public void EndGame()

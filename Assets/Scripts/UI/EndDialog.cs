@@ -4,20 +4,16 @@ using TMPro;
 [RequireComponent(typeof(Canvas))]
 public class EndDialog : MonoBehaviour
 {
-    [SerializeField] private Transform tTimeTaken;
-    [SerializeField] private Transform tGemsCollected;
-
     private Canvas canvas;
 
-    private TextMeshProUGUI textTimeTaken;
-    private TextMeshProUGUI textGemsCollected;
+    [SerializeField] private TextMeshProUGUI textTitle;
+
+    [SerializeField] private TextMeshProUGUI textTimeTaken;
+    [SerializeField] private TextMeshProUGUI textGemsCollected;
 
     private void Awake()
     {
         canvas = GetComponent<Canvas>();
-
-        textTimeTaken = tTimeTaken.GetComponent<TextMeshProUGUI>();
-        textGemsCollected = tGemsCollected.GetComponentInChildren<TextMeshProUGUI>();
     }
 
     private void Start()
@@ -29,6 +25,8 @@ public class EndDialog : MonoBehaviour
     public void Init()
     {
         canvas.enabled = true;
+
+        textTitle.text = GameManager.Instance.IsDead ? "You Died!" : "You Won!";
 
         float timeTakenSecs = GameManager.Instance.ComputeTimeTaken();
 

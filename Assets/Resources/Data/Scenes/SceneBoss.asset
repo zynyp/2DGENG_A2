@@ -15,3 +15,5 @@ MonoBehaviour:
   type: 1
   name: SceneBoss
   soundMusic: 7
+  sizeConfinerCamera: {x: 18, y: 17}
+  offsetConfinerCamera: {x: 0, y: 0}
