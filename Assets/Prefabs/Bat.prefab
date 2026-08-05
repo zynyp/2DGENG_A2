@@ -229,7 +229,7 @@ MonoBehaviour:
   maskTerrain:
     serializedVersion: 2
     m_Bits: 64
-  healthMax: 3.6
+  healthMax: 2.7
   posPatrolArea: {x: 0, y: 0}
   distPatrolArea: 14.4
   distStartFlying: 8.4
@@ -240,6 +240,7 @@ MonoBehaviour:
   heightFlyFromPlayer: 2.8
   xDiffStartChasing: 5.4
   xDiffStopChasing: 2.4
+  xDiffStartActionFactor: 0.84
   yDiffCanDoFlyActionMax: 0.6
   rangeDoDiveAttack: 0.6
   durationFlyActionDelaySecs: 1

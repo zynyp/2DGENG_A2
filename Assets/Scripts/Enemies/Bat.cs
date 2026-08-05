@@ -29,7 +29,7 @@ public class Bat : MonoBehaviour
     [SerializeField] private float distCheck = 0.24f;
     [SerializeField] private LayerMask maskTerrain;
 
-    [SerializeField] private float healthMax = 3.6f;
+    [SerializeField] private float healthMax = 2.7f;
 
     [SerializeField] private Vector2 posPatrolArea;
 
