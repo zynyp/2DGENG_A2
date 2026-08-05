@@ -65,8 +65,8 @@ public class Player : MonoBehaviour
     [SerializeField] private float normalDragAmt = 1.8f;
     [SerializeField] private float launchedDragAmt = 0.6f;
 
-    [SerializeField] private float rushAmtIntensity = 2.0f;
-    [SerializeField] private float leapAmtIntensity = 1.6f;
+    [SerializeField] private float rushAmtIntensity = 1.8f;
+    [SerializeField] private float leapAmtIntensity = 1.2f;
 
     [SerializeField] private float speedAnimateMoving = 0.48f;
 
@@ -123,6 +123,8 @@ public class Player : MonoBehaviour
         trail = GetComponentInChildren<TrailRenderer>();
 
         animator = GetComponent<Animator>();
+
+        DontDestroyOnLoad(this.gameObject);
     }
 
     private void Start()
@@ -193,7 +195,16 @@ public class Player : MonoBehaviour
         inputStateJump = input.Player.Jump.IsPressed();
         if (input.Player.Jump.WasPressedThisFrame() && nJumpsLeft > 0)
         {
-            nJumpsLeft--;
+            if (nJumpsLeft < 2)
+            {
+                nJumpsLeft--;
+
+                body.linearVelocityY = inputJumpAmt;
+                timeFallingSecs = -Time.deltaTime;
+
+                AudioManager.Instance.PlayLocal(AudioManager.SOUND.PLAYER_JUMP, transform.position);
+            }
+            
             if (nJumpsLeft == 0)
             {
                 GameObject particles = Instantiate(pfParticlesDoubleJump);
@@ -201,10 +212,6 @@ public class Player : MonoBehaviour
 
                 particles.SetActive(true);
             }
-
-            timeFallingSecs = 0.0f;
-
-            AudioManager.Instance.PlayLocal(AudioManager.SOUND.PLAYER_JUMP, transform.position);
         }
 
        inputStateAttack = input.Player.Attack.WasPressedThisFrame();
@@ -290,9 +297,30 @@ public class Player : MonoBehaviour
         Vector2 posCheckForward = body.position + Vector2.right * collider.size / 2.0f * Mathf.Sign(transform.localScale.x) + collider.offset;
         Vector2 posCheckGround = body.position + Vector2.down * collider.size / 2.0f + collider.offset;
 
-        isWallInFront =
-            Physics2D.Raycast(posCheckForward + Vector2.up * collider.size / 2.0f, Vector2.right * Mathf.Sign(transform.localScale.x), distCheck, maskTerrain) ||
-            Physics2D.Raycast(posCheckForward + Vector2.down * collider.size / 2.0f, Vector2.right * Mathf.Sign(transform.localScale.x), distCheck, maskTerrain);
+        bool wallIsReallyInFront = false;
+
+        RaycastHit2D[] hits = Physics2D.RaycastAll(posCheckForward + Vector2.up * collider.size / 2.0f, Vector2.right * Mathf.Sign(transform.localScale.x), distCheck, maskTerrain);
+        foreach (RaycastHit2D hit in hits)
+        {
+            if (hit.transform.name.Contains("Platform")) continue;
+
+            wallIsReallyInFront = true;
+            break;
+        }
+
+        if (!wallIsReallyInFront) 
+        {
+            hits = Physics2D.RaycastAll(posCheckForward + Vector2.down * collider.size / 2.0f, Vector2.right * Mathf.Sign(transform.localScale.x), distCheck, maskTerrain);
+            foreach (RaycastHit2D hit in hits)
+            {
+                if (hit.transform.name.Contains("Platform")) continue;
+
+                wallIsReallyInFront = true;
+                break;
+            }
+        }
+
+        isWallInFront = wallIsReallyInFront;
 
         if (isMoveXPressed && !isWallInFront) body.linearVelocityX = inputStateMoveX * inputMoveAmt * (rushCurrSecs > 0.0f ? rushAmtIntensity : 1.0f);
         else body.linearVelocityX *= 1.0f - (isLaunched ? launchedDragAmt : normalDragAmt) * Time.fixedDeltaTime;
@@ -329,6 +357,12 @@ public class Player : MonoBehaviour
             body.AddForceY(nJumpsLeft == 0 ? inputJumpDoubleAmt : inputJumpAmt, ForceMode2D.Impulse);
             if (leapCurrSecs > 0.0f) body.linearVelocityY *= leapAmtIntensity;
 
+            if (!isLaunched)
+            {
+                nJumpsLeft--;
+                AudioManager.Instance.PlayLocal(AudioManager.SOUND.PLAYER_JUMP, transform.position);
+            }
+         
             isLaunched = true;
         }
 

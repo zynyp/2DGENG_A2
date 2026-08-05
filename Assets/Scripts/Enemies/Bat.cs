@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+
 using UnityEngine;
 
 using Random = UnityEngine.Random;
@@ -63,8 +65,12 @@ public class Bat : MonoBehaviour
     [SerializeField] private float durationRangeMaxShootDelaySecs = 1.2f;
 
     [SerializeField] private float timeDespawnAfterDeathSecs = 1.75f;
+    [SerializeField] private float timeSpawnItemBeforeDespawnSecs = 0.4f;
 
     [SerializeField] private Healthbar healthBar;
+
+    [SerializeField] private GameObject pfItem;
+    [SerializeField] private List<Item.TYPE> items;
 
     [SerializeField] private GameObject pfProjectile;
     [SerializeField] private Transform tSpawnProjectile;
@@ -347,9 +353,12 @@ public class Bat : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
+        bool isDead = healthCurr < 0.0f;
+        if (isDead) return;
+
         healthCurr -= damage;
 
-        bool isDead = healthCurr < 0.0f;
+        isDead = healthCurr < 0.0f;
         if (isDead)
         {
             state = STATE.DEAD;
@@ -357,11 +366,25 @@ public class Bat : MonoBehaviour
             animator.SetTrigger(idTDie);
 
             Destroy(this.gameObject, timeDespawnAfterDeathSecs);
+            if (items.Count > 0) Invoke(nameof(SpawnItem), timeDespawnAfterDeathSecs - timeSpawnItemBeforeDespawnSecs);
 
-            Destroy(healthBar.gameObject);
-            healthBar = null;
+            if (healthBar != null && healthBar.gameObject != null)
+            {
+                Destroy(healthBar.gameObject);
+                healthBar = null;
+            }
         }
 
         AudioManager.Instance.PlayLocal(isDead ? AudioManager.SOUND.ENEMY_FINAL_BLOW_SMALL : AudioManager.SOUND.ENEMY_HIT_SMALL, transform.position);
+    }
+
+    private void SpawnItem()
+    {
+        GameObject item = Instantiate(pfItem);
+
+        item.transform.position = transform.position;
+        if (item.TryGetComponent<Item>(out var i)) i.ChangeType(items[Mathf.FloorToInt(Random.Range(0, items.Count))]);
+
+        item.SetActive(true);
     }
 }

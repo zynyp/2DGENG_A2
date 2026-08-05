@@ -54,4 +54,9 @@ public class DataItem : ScriptableObject
     {
         return dictType2Data.TryGetValue(item, out DataItem data) ? data.soundUse : null;
     }
+
+    public static DataItem GetDataItem(Item.TYPE item)
+    {
+        return dictType2Data.TryGetValue(item, out DataItem data) ? data : null;
+    }
 }

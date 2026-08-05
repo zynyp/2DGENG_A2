@@ -28,10 +28,7 @@ public class HUD : MonoBehaviour
 
         imgItemFirst = tItemFirst.GetChild(0).GetComponent<Image>();
         imgItemOther = tItemOther.GetChild(0).GetComponent<Image>();
-    }
 
-    private void Start()
-    {
         DontDestroyOnLoad(this.gameObject);
     }
 

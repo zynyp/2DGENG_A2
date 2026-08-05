@@ -4,6 +4,7 @@ using System.Collections.Generic;
 
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
@@ -28,10 +29,14 @@ public class GameManager : MonoBehaviour
 
     public List<Item.TYPE> Inventory { get; private set; }
 
+    public bool IsInDeathZone { get; private set; }
+
     public InputMap Input { get; private set; }
 
     private float timeStartSecs;
     private AudioSource sourceMusic;
+
+    private Transform tCheckpoints;
 
     [SerializeField] private SCENE sceneInitial;
     [SerializeField] private Player player;
@@ -44,10 +49,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] private uint takeGemAmt = 1;
 
     [SerializeField] private new CameraHooks camera;
-
     [SerializeField] private float timeRespawnUnlockCameraSecs = 1.2f;
 
-    [SerializeField] private Transform tCheckpoints;
+    [SerializeField] private Image imgHUDBlack;
     [SerializeField] private EndDialog endDialog;
 
     private void Awake()
@@ -73,14 +77,18 @@ public class GameManager : MonoBehaviour
         Health = healthMax;
         GemsCount = 0;
 
-        Inventory = new(){ Capacity = 2 }; 
+        Inventory = new(){ Capacity = 2 };
+
+        IsInDeathZone = false;
 
         timeStartSecs = Time.time;
 
-        Resources.LoadAll<DataScene>("");
+        tCheckpoints = GameObject.Find("Checkpoints").transform;
 
-        Resources.LoadAll<DataItem>("");
         Resources.LoadAll<DataSound>("");
+        Resources.LoadAll<DataItem>("");
+
+        Resources.LoadAll<DataScene>("");
 
         StartCoroutine(DataScene.WaitUntilReady(() => StartCoroutine(AudioManager.WaitUntilReady(() => SwitchScene(sceneInitial)))));
     }
@@ -113,8 +121,10 @@ public class GameManager : MonoBehaviour
 
         if (sceneCurr != scene) 
         {
-            Scene sceneNext = SceneManager.GetSceneByName(DataScene.GetName(scene));
-            if (sceneNext != null) SceneManager.SetActiveScene(sceneNext);
+            SceneManager.LoadScene(DataScene.GetName(scene));
+
+            tCheckpoints = GameObject.Find("Checkpoints").transform;
+            Player.transform.position = tCheckpoints.GetChild(0).position;
         }
 
         if (sourceMusic != null) AudioManager.Instance.Stop(sourceMusic);
@@ -123,9 +133,11 @@ public class GameManager : MonoBehaviour
         sourceMusic = soundMusic == null ? null : AudioManager.Instance.PlayGlobal((AudioManager.SOUND)soundMusic, 0.0f, true);
 
         Scene = scene;
+
+        imgHUDBlack.color = Color.clear;
     }
 
-    public void TakeDamage()
+    public void TakeDamage(bool fallIntoDeathZone = false)
     {
         if (IsDead || IsGameOver) return;
 
@@ -133,6 +145,12 @@ public class GameManager : MonoBehaviour
         else Health -= takeDamageAmt;
 
         if (IsDead) Input.Disable();
+
+        if (fallIntoDeathZone) 
+        {
+            IsInDeathZone = true;
+            Input.Disable();
+        }
     }
 
     public void Heal()
@@ -149,7 +167,9 @@ public class GameManager : MonoBehaviour
 
     public void TakeItem(Item.TYPE item)
     {
-        while (IsDead || IsGameOver || Inventory.Capacity >= 2 || Inventory.Count != 0) Inventory.RemoveAt(0);
+        if (IsDead || IsGameOver) return;
+
+        while (Inventory.Count >= Inventory.Capacity) Inventory.RemoveAt(Inventory.Capacity - 1);
         Inventory.Add(item);
     }
 
@@ -172,7 +192,7 @@ public class GameManager : MonoBehaviour
         if (Inventory.Count == 0) return null;
 
         int iItem = getOther ? 1 : 0;
-        return Inventory.Count < iItem ? Inventory[iItem] : null;
+        return Inventory.Count <= iItem ? null : Inventory[iItem];
     }
 
     public void RespawnPlayer()
@@ -184,6 +204,12 @@ public class GameManager : MonoBehaviour
 
         camera.LockCamera();
         Invoke(nameof(UnlockCamera), timeRespawnUnlockCameraSecs);
+
+        if (IsInDeathZone)
+        {
+            IsInDeathZone = false;
+            Input.Enable();
+        }
     }
 
     private void UnlockCamera()

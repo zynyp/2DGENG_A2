@@ -1,5 +1,9 @@
 using System;
+using System.Collections.Generic;
+
 using UnityEngine;
+
+using Random = UnityEngine.Random;
 
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(Animator))]
@@ -40,9 +44,13 @@ public class Monster : MonoBehaviour
     [SerializeField] private float durationSpawnDelaySecs = 1.5f;
     
     [SerializeField] private float timeDespawnAfterDeathSecs = 1.16f;
+    [SerializeField] private float timeSpawnItemBeforeDespawnSecs = 0.4f;
 
     [SerializeField] private Transform tCheckAttack;
     [SerializeField] private float distCheckAttack = 0.36f;
+
+    [SerializeField] private GameObject pfItem;
+    [SerializeField] private List<Item.TYPE> items;
 
     private STATE state;
     private STATE statePrev;
@@ -98,8 +106,6 @@ public class Monster : MonoBehaviour
             {
                 case STATE.IDLE:
                 {
-                    body.gravityScale = 0.6f;
-
                     animator.Update(0.0f);
                     animator.speed = 0.0f;
 
@@ -121,6 +127,8 @@ public class Monster : MonoBehaviour
                 {
                     state = STATE.CHASE;
                     timeSpawnDelaySecs = durationSpawnDelaySecs;
+
+                    animator.speed = 1.0f;
 
                     AudioManager.Instance.PlayLocal(AudioManager.SOUND.GROUND_POP_OUT, transform.position);
                 }
@@ -235,9 +243,12 @@ public class Monster : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
-        healthCurr -= damage;
-
         bool isDead = healthCurr < 0.0f;
+        if (isDead) return;
+
+        healthCurr -= damage;
+        
+        isDead = healthCurr < 0.0f;
         if (isDead)
         {
             state = STATE.DEAD;
@@ -246,9 +257,28 @@ public class Monster : MonoBehaviour
 
             Destroy(healthBar.gameObject);
             healthBar = null;
+
+            Destroy(this.gameObject, timeDespawnAfterDeathSecs);
+            if (items.Count > 0) Invoke(nameof(SpawnItem), timeDespawnAfterDeathSecs - timeSpawnItemBeforeDespawnSecs);
+
+            if (healthBar != null && healthBar.gameObject != null)
+            {
+                Destroy(healthBar.gameObject);
+                healthBar = null;
+            }
         }
 
         animator.SetTrigger(isDead ? idTDie : idTHit);
         AudioManager.Instance.PlayLocal(isDead ? AudioManager.SOUND.ENEMY_FINAL_BLOW_SMALL : AudioManager.SOUND.ENEMY_HIT_SMALL, transform.position);
+    }
+
+    private void SpawnItem()
+    {
+        GameObject item = Instantiate(pfItem);
+
+        item.transform.position = transform.position;
+        if (item.TryGetComponent<Item>(out var i)) i.ChangeType(items[Mathf.FloorToInt(Random.Range(0, items.Count))]);
+
+        item.SetActive(true);
     }
 }

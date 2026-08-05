@@ -25,8 +25,6 @@ public class Item : MonoBehaviour
     [SerializeField] private float consumeScaleIncreasePerSec = 2.4f;
     [SerializeField] private float consumeFadePerSec = 3.2f;
 
-    [SerializeField] private Transform tTargetGate;
-
     private Vector2 posInitial;
 
     [SerializeField] private float timeMove2TargetDurationSecs = 1.2f;
@@ -34,6 +32,8 @@ public class Item : MonoBehaviour
 
     [SerializeField] private float bobDist = 0.06f;
     [SerializeField] private float bobSpeed = 5.6f;
+
+    private Transform tTargetGate;
 
     private bool hasBeenCollected;
     private bool isBeingConsumed;
@@ -64,9 +64,9 @@ public class Item : MonoBehaviour
 
             tSprite.localScale = scale;
 
-            Color color = renderer.color;
-
-            color.a -= consumeFadePerSec * Time.deltaTime;
+            Color color = Color.white;
+            
+            color.a = Mathf.Max(renderer.color.a - consumeFadePerSec * Time.deltaTime, 0.0f);
             renderer.color = color;
         }
 
@@ -85,6 +85,8 @@ public class Item : MonoBehaviour
         {
             case TYPE.KEY:
             {
+                tTargetGate = GameObject.Find("Gate").transform;
+
                 timeMove2TargetCurrSecs = 0.0f;
 
                 Invoke(nameof(GetConsumed), timeMove2TargetDurationSecs);
@@ -140,7 +142,18 @@ public class Item : MonoBehaviour
         renderer.sprite = data.sprite;
     }
 
-    private void GetConsumed(bool playCollectInsteadOfUse = false)
+    public void ChangeType(TYPE item)
+    {
+        data = DataItem.GetDataItem(item);
+        renderer.sprite = data.sprite;
+    }
+
+    private void GetConsumed()
+    {
+        GetConsumed(false);
+    }
+
+    private void GetConsumed(bool playCollectInsteadOfUse)
     {
         isBeingConsumed = true;
         Destroy(this.gameObject, consumeDurationSecs);
@@ -155,6 +168,7 @@ public class Item : MonoBehaviour
 
     private void MoveToTarget()
     {
+        if (tTargetGate == null || tTargetGate.gameObject == null) return;
         transform.position = Vector2.Lerp(posInitial, tTargetGate.position, timeMove2TargetCurrSecs / timeMove2TargetDurationSecs);
     }
 }
