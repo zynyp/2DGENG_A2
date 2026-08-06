@@ -230,6 +230,7 @@ public class Player : MonoBehaviour
 
                 if (obj.TryGetComponent<Monster>(out var m)) m.TakeDamage(attackAmt);
                 if (obj.TryGetComponent<Bat>(out var b)) b.TakeDamage(attackAmt);
+                if (obj.TryGetComponent<KingBoss>(out var k)) k.TakeDamage(attackAmt);
             }
             
             hitColliders = Physics2D.OverlapCircleAll(tCheckAttackProjectiles.position, distCheckAttackProjectiles);

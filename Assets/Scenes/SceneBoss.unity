@@ -3210,7 +3210,7 @@ GameObject:
   - component: {fileID: 905627822}
   - component: {fileID: 905627824}
   - component: {fileID: 905627823}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3226,7 +3226,7 @@ Transform:
   m_GameObject: {fileID: 905627821}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -24309,7 +24309,7 @@ GameObject:
   - component: {fileID: 1949018225}
   - component: {fileID: 1949018229}
   - component: {fileID: 1949018230}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: KingBoss
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24337,21 +24337,27 @@ MonoBehaviour:
   distCheckIsGrounded: 0.24
   stepCheckIsInTerrain: 0.1
   durationTeleportMovePostNoActionSecs: 2.92
+  durationSummonEnemiesPostNoActionSecs: 2.24
   xDiffTeleportMoveMin: 5.6
   xDiffTeleportNearPlayerMin: 2.4
   xDiffTeleportNearPlayerMax: 3.2
+  xDiffSummonEnemiesMin: 3.6
+  xDiffSummonEnemiesMax: 6.4
   durationTeleportMoveDelaySecs: 0.92
   durationSummonEnemiesDelaySecs: 0.92
-  pfEnemies: []
+  pfEnemies:
+  - {fileID: 6260137070632952971, guid: 29e8c3ad40b8879468df4f55079387e6, type: 3}
+  - {fileID: 4773817630320084822, guid: b41e52c41e5f9d44a9fde70e177c1680, type: 3}
   nEnemiesToSummonMin: 2
   nEnemiesToSummonMax: 5
+  distBatDetectPlayer: 6.4
   healthBar: {fileID: 1806737758}
   healthMax: 27
   durationDespawnAfterDeathSecs: 2.42
-  durationSpawnItemBeforeDespawnSecs: 0.75
+  durationSpawnItemBeforeDespawnSecs: 0.84
   pfItem: {fileID: 1415103133164608388, guid: bfd74ac26bed2e5419f3125d230fd342, type: 3}
   items: 05000000
-  yOffsetSpawnItem: 1.6
+  offsetSpawnItem: {x: 1.4, y: 0.9}
 --- !u!4 &1949018228
 Transform:
   m_ObjectHideFlags: 0

@@ -33,10 +33,10 @@ public class Bat : MonoBehaviour
 
     [SerializeField] private float healthMax = 2.7f;
 
-    [SerializeField] private Vector2 posPatrolArea;
+    public Vector2 posPatrolArea;
+    public float distPatrolArea;
 
-    [SerializeField] private float distPatrolArea;
-    [SerializeField] private float distStartFlying = 8.4f;
+    public float distStartFlying = 8.4f;
 
     [SerializeField] private float idleGravityFactor = 0.54f;
 

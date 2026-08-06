@@ -34,8 +34,8 @@ public class Monster : MonoBehaviour
 
     [SerializeField] private float yDiffCanAttack = 1.12f;
 
-    [SerializeField] private Vector2 posPatrolArea;
-    [SerializeField] private float distPatrolArea;
+    public Vector2 posPatrolArea;
+    public float distPatrolArea;
 
     [SerializeField] private float durationAttackCooldownSecs = 2.0f;
     [SerializeField] private float durationAttackCooldownStartSecs = 1.2f;
