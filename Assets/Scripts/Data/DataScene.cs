@@ -27,7 +27,11 @@ public class DataScene : ScriptableObject
 
     private void OnEnable()
     {
-        if (dictType2Data.TryGetValue(type, out DataScene _)) Debug.LogError($"GameManager.SCENE.{type} already exists!");
+        if (dictType2Data.TryGetValue(type, out DataScene _))
+        {
+            Debug.LogWarning($"GameManager.SCENE.{type} already exists!");
+            dictType2Data[type] = this;
+        }
         else dictType2Data.Add(type, this);
     }
 

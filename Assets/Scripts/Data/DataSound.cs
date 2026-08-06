@@ -30,7 +30,11 @@ public class DataSound : ScriptableObject
 
     private void OnEnable()
     {
-        if (dictType2Data.TryGetValue(type, out DataSound _)) Debug.LogError($"AudioManager.SOUND.{type} already exists!");
+        if (dictType2Data.TryGetValue(type, out DataSound _))
+        {
+            Debug.LogWarning($"AudioManager.SOUND.{type} already exists!");
+            dictType2Data[type] = this;
+        }
         else dictType2Data.Add(type, this);
     }
 

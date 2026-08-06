@@ -71,7 +71,7 @@ public class Player : MonoBehaviour
     [SerializeField] private float speedAnimateMoving = 0.48f;
 
     [Header("Timing")]
-    [SerializeField] private float hitCooldownMaxSecs = 2.4f;
+    [SerializeField] private float hitCooldownMaxSecs = 1.2f;
 
     [SerializeField] private float jumpMaxSecs = 0.06f;
     [SerializeField] private float jumpCheckSecs = 0.14f;
@@ -414,15 +414,13 @@ public class Player : MonoBehaviour
 
     public void GetHit()
     {
-        if (IsDead) return;
+        if (IsDead || hitCooldownSecs > 0.0f) return;
 
         GameManager.Instance.TakeDamage();
         BecomeImmune();
 
         animator.SetTrigger(IsDead ? idTDie : idTHit);
         AudioManager.Instance.PlayGlobal(IsDead ? AudioManager.SOUND.PLAYER_DIE : AudioManager.SOUND.PLAYER_GET_HIT);
-
-        if (IsDead) GameManager.Instance.EndGame();
     }
 
     public void BrieflyHideTrail()

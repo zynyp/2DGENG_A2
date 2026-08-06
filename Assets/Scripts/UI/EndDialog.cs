@@ -30,7 +30,7 @@ public class EndDialog : MonoBehaviour
 
         float timeTakenSecs = GameManager.Instance.ComputeTimeTaken();
 
-        textTimeTaken.text = $"Time Taken: {Mathf.Floor(timeTakenSecs / 60.0f)}:{Mathf.Floor(timeTakenSecs % 60.0f)}.{Mathf.Round((timeTakenSecs % 1.0f) * 1000.0f)}";
+        textTimeTaken.text = $"Time Taken: {Mathf.Floor(timeTakenSecs / 60.0f).ToString().PadLeft(2, '0')}:{Mathf.Floor(timeTakenSecs % 60.0f).ToString().PadLeft(2, '0')}.{Mathf.Round((timeTakenSecs % 1.0f) * 1000.0f).ToString().PadLeft(3, '0')}";
         textGemsCollected.text = $": {GameManager.Instance.GemsCount}";
     }
 }

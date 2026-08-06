@@ -7,6 +7,8 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 using Unity.Cinemachine;
+
+[RequireComponent(typeof(CinemachineImpulseSource))]
 public class GameManager : MonoBehaviour
 {
     public enum SCENE
@@ -30,8 +32,6 @@ public class GameManager : MonoBehaviour
 
     public List<Item.TYPE> Inventory { get; private set; }
 
-    public bool IsInDeathZone { get; private set; }
-
     public AudioSource SourceMusic { get; private set; }
 
     public InputMap Input { get; private set; }
@@ -44,6 +44,8 @@ public class GameManager : MonoBehaviour
 
     private CinemachineConfiner2D cameraConfiner;
     private CameraHooks cameraHooks;
+
+    private CinemachineImpulseSource impulseSource;
 
     [SerializeField] private SCENE sceneInitial;
     [SerializeField] private Player player;
@@ -88,8 +90,6 @@ public class GameManager : MonoBehaviour
 
         Inventory = new(){ Capacity = 2 };
 
-        IsInDeathZone = false;
-
         timeStartSecs = Time.time;
 
         tCheckpoints = GameObject.Find("Checkpoints").transform;
@@ -98,9 +98,17 @@ public class GameManager : MonoBehaviour
         cameraCollider.isTrigger = true;
 
         cameraConfiner = tCinemachine.GetComponent<CinemachineConfiner2D>();
-        cameraConfiner.BoundingShape2D = cameraCollider;
 
         cameraHooks = tCinemachine.GetComponent<CameraHooks>();
+
+        impulseSource = GetComponent<CinemachineImpulseSource>();
+
+        Resources.LoadAll<DataSound>("");
+        Resources.LoadAll<DataItem >("");
+
+        Resources.LoadAll<DataScene>("");
+
+        Resources.LoadAll<DataKingBossAnim>("");
 
         StartCoroutine(DataScene.WaitUntilReady(() => StartCoroutine(AudioManager.WaitUntilReady(() => SwitchScene(sceneInitial)))));
     }
@@ -147,7 +155,7 @@ public class GameManager : MonoBehaviour
         cameraCollider.size = (Vector2)DataScene.GetSizeConfinerCamera(scene) + new Vector2(wAdditional, hAdditional);
         cameraCollider.offset = (Vector2)DataScene.GetOffsetConfinerCamera(scene);
 
-        cameraConfiner.InvalidateBoundingShapeCache();
+        cameraConfiner.BoundingShape2D = cameraCollider;
 
         AudioManager.SOUND? soundMusic = DataScene.GetSoundMusic(scene);
         SourceMusic = soundMusic == null ? null : AudioManager.Instance.PlayGlobal((AudioManager.SOUND)soundMusic, 0.0f, true);
@@ -159,16 +167,12 @@ public class GameManager : MonoBehaviour
     {
         if (IsDead || IsGameOver) return;
 
+        impulseSource.GenerateImpulse();
+
         if (takeDamageAmt > Health) Health = 0;
         else Health -= takeDamageAmt;
 
-        if (IsDead) Input.Disable();
-
-        if (fallIntoDeathZone) 
-        {
-            IsInDeathZone = true;
-            Input.Disable();
-        }
+        if (IsDead) EndGame();
     }
 
     public void Heal()
@@ -222,12 +226,6 @@ public class GameManager : MonoBehaviour
 
         cameraHooks.LockCamera();
         Invoke(nameof(UnlockCamera), timeRespawnUnlockCameraSecs);
-
-        if (IsInDeathZone)
-        {
-            IsInDeathZone = false;
-            Input.Enable();
-        }
     }
 
     private void UnlockCamera()
@@ -239,6 +237,8 @@ public class GameManager : MonoBehaviour
     {
         if (IsGameOver) return;
         IsGameOver = true;
+
+        Input.Disable();
 
         endDialog.Init();
     }

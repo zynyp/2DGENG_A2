@@ -230,6 +230,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63d8d1fc58848874080f85e36102c8ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Healthbar
-  healthCurr: 0
-  healthMax: 0
+  healthCurr: 1
+  healthMax: 1
   tBar: {fileID: 6472207757714173116}

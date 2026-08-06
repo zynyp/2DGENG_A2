@@ -25,7 +25,11 @@ public class DataItem : ScriptableObject
 
     private void OnEnable()
     {
-        if (dictType2Data.TryGetValue(type, out DataItem _)) Debug.LogError($"Item.TYPE.{type} already exists!");
+        if (dictType2Data.TryGetValue(type, out DataItem _))
+        {
+            Debug.LogWarning($"Item.TYPE.{type} already exists!");
+            dictType2Data[type] = this;
+        }
         else dictType2Data.Add(type, this);
     }
 
