@@ -53,13 +53,15 @@ public class KingBoss : MonoBehaviour
 
     [SerializeField] private float xDiffStartActionFactor = 0.72f;
 
+    [SerializeField] private float yDiffCanAttack = 1.12f;
+
     [SerializeField] private float jumpMaxSecs = 0.04f;
     [SerializeField] private float jumpAmt     = 2.4f;
 
     [SerializeField] private float healAmtMin = 1.8f;
     [SerializeField] private float healAmtMax = 4.2f;
 
-    [SerializeField] private float xDiffTeleportProximityMin = 0.64f;
+    [SerializeField] private float xDiffTeleportProximityMin = 0.48f;
     [SerializeField] private float xDiffTeleportMoveMin = 5.6f;
 
     [SerializeField] private float xDiffTeleportNearPlayerMin = 2.4f;
@@ -67,6 +69,10 @@ public class KingBoss : MonoBehaviour
 
     [SerializeField] private float xDiffSummonEnemiesMin = 3.6f;
     [SerializeField] private float xDiffSummonEnemiesMax = 6.4f;
+
+    [SerializeField] private float durationAttackCooldownSecs = 2.0f;
+    [SerializeField] private float durationAttackCooldownStartSecs = 1.2f;
+    [SerializeField] private float durationAttackCooldownStartAnimSecs = 0.4f;
 
     [SerializeField] private float durationChargeDelaySecs = 0.56f;
 
@@ -85,6 +91,9 @@ public class KingBoss : MonoBehaviour
     [SerializeField] private float chanceToHealAgain   = 0.20f;
     [SerializeField] private float chanceToSummonAgain = 0.08f;
 
+    [SerializeField] private Transform tCheckAttack;
+    [SerializeField] private float distCheckAttack = 0.36f;
+
     [SerializeField] private Healthbar healthBar;
 
     [SerializeField] private float healthMax = 27.0f;
@@ -102,6 +111,7 @@ public class KingBoss : MonoBehaviour
     private STATE statePrev;
 
     private float timeFallingSecs;
+    private float timeAttackCooldownSecs;
 
     private bool isGrounded;
     private bool isMoving  ;
@@ -109,6 +119,8 @@ public class KingBoss : MonoBehaviour
     private bool isWallInFront;
 
     private bool hasSummoned;
+
+    private bool isPlayingAnimAttack;
 
     private static readonly int idTAttack = Animator.StringToHash("tAttack");
     private static readonly int idTCharge = Animator.StringToHash("tCharge");
@@ -145,6 +157,7 @@ public class KingBoss : MonoBehaviour
         hasSummoned = false;
 
         timePostNoActionSecs = 0.0f;
+        timeAttackCooldownSecs = 0.0f;
 
         healthBar.healthMax = healthMax;
         healthCurr = healthMax;
@@ -202,6 +215,8 @@ public class KingBoss : MonoBehaviour
         }
         
         Transform tPlayer = GameManager.Instance.Player.transform;
+        
+        float xDiff = tPlayer.position.x - transform.position.x;
 
         // do current state
         switch (state)
@@ -209,18 +224,17 @@ public class KingBoss : MonoBehaviour
             case STATE.IDLE:
             case STATE.CHASE:
             {
-                float xDiff = tPlayer.position.x - transform.position.x;
                 tSprite.localScale = new Vector3(Mathf.Sign(xDiff), 1.0f, 1.0f);
 
                 if (timePostNoActionSecs > 0.0f) break;
 
-                if (Mathf.Abs(xDiff) < xDiffTeleportProximityMin)
+                if (Mathf.Abs(xDiff) < xDiffTeleportProximityMin && !GameManager.Instance.IsDead)
                 {
                     state = STATE.TELEPORT;
                     break;
                 }
 
-                if (Mathf.Abs(xDiff) > xDiffTeleportMoveMin)
+                if (Mathf.Abs(xDiff) > xDiffTeleportMoveMin && !GameManager.Instance.IsDead)
                 {
                     if (healthCurr / healthMax < percentHealthPanic) state = Random.value switch
                         {
@@ -234,16 +248,58 @@ public class KingBoss : MonoBehaviour
                     if (state == STATE.SUMMON) hasSummoned = true;
                 }
 
-                if (state == STATE.CHASE)
+                if (state == STATE.CHASE || GameManager.Instance.IsDead)
                 {
                     if (Mathf.Abs(xDiff) < xDiffStopChasing) state = STATE.IDLE;
                     break;
                 }
 
-                if (Mathf.Abs(xDiff) > xDiffMoveMin && Mathf.Abs(xDiff) < xDiffTeleportMoveMin)
+                if (Mathf.Abs(xDiff) > xDiffMoveMin && Mathf.Abs(xDiff) < xDiffTeleportMoveMin && !GameManager.Instance.IsDead)
                 {
                     state = STATE.CHASE;
                     break;
+                }
+
+                float yDiff = tPlayer.position.y - transform.position.y;
+
+                if (Mathf.Abs(xDiff) < xDiffMoveMin && Mathf.Abs(yDiff) < yDiffCanAttack && !GameManager.Instance.IsDead)
+                {
+                    state = STATE.ATTACK;
+
+                    timeAttackCooldownSecs = durationAttackCooldownStartSecs;
+                    isPlayingAnimAttack = false;
+                }
+
+                break;
+            }
+
+            case STATE.ATTACK:
+            {
+                tSprite.localScale = new Vector3(Mathf.Sign(xDiff), 1.0f, 1.0f);
+                    
+                if (timeAttackCooldownSecs > 0.0f)
+                {
+                    if (timeAttackCooldownSecs < durationAttackCooldownStartAnimSecs && !isPlayingAnimAttack)
+                    {
+                        animator.SetTrigger(idTAttack);
+                        isPlayingAnimAttack = true;
+                    }
+
+                    break;
+                }
+
+                if (Mathf.Abs(xDiff) > xDiffMoveMin || GameManager.Instance.IsDead) state = GameManager.Instance.IsDead ? STATE.IDLE : STATE.CHASE;
+                else
+                {
+                    Collider2D[] hitColliders = Physics2D.OverlapCircleAll(transform.position + Vector3.Scale(tCheckAttack.localPosition, tSprite.localScale), distCheckAttack);
+                    foreach (Collider2D collider in hitColliders)
+                    {
+                        if (collider.transform != GameManager.Instance.Player.transform) continue;
+                        GameManager.Instance.Player.GetHit();
+                    }
+
+                    timeAttackCooldownSecs = durationAttackCooldownSecs;
+                    isPlayingAnimAttack = false;
                 }
 
                 break;
@@ -253,7 +309,7 @@ public class KingBoss : MonoBehaviour
             case STATE.TELEPORT:
             case STATE.SUMMON:
             {
-                if (timePostNoActionSecs < 0.0f) state = STATE.IDLE;
+                if (timePostNoActionSecs < 0.0f || GameManager.Instance.IsDead) state = STATE.IDLE;
                 break;
             }
         }
@@ -274,6 +330,7 @@ public class KingBoss : MonoBehaviour
         }
 
         timePostNoActionSecs -= Time.deltaTime;
+        timeAttackCooldownSecs -= Time.deltaTime;
     }
 
     private void FixedUpdate()
@@ -384,6 +441,12 @@ public class KingBoss : MonoBehaviour
 
         Gizmos.color = Color.green;
         Gizmos.DrawWireCube(transform.position, collider.size);
+
+        Gizmos.color = Color.blue;
+        Gizmos.DrawSphere(transform.position + Vector3.Scale(tCheckAttack.localPosition, tCheckAttack.localScale), 0.1f);
+
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(transform.position + Vector3.Scale(tCheckAttack.localPosition, tCheckAttack.localScale), distCheckAttack);
     }
 
     public void TakeDamage(float damage)

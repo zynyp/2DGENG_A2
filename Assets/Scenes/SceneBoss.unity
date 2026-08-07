@@ -3226,7 +3226,7 @@ Transform:
   m_GameObject: {fileID: 905627821}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.48, y: 0.2, z: 0}
+  m_LocalPosition: {x: 2, y: 1.6, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3303,7 +3303,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 119910149, guid: bfbccb39370c80d4d9f72b20f4ad259a, type: 3}
+  m_Sprite: {fileID: -1838530635, guid: e3f0ae997caf8f048bb42f4a523b5879, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -24113,6 +24113,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1874159630}
   m_CullTransparentMesh: 1
+--- !u!1 &1919420262
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1919420263}
+  m_Layer: 8
+  m_Name: PointAttack
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1919420263
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1919420262}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.84, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1949018228}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1932863753
 GameObject:
   m_ObjectHideFlags: 0
@@ -24344,16 +24375,20 @@ MonoBehaviour:
   xDiffMoveMin: 1.64
   xDiffStopChasing: 1.36
   xDiffStartActionFactor: 0.72
+  yDiffCanAttack: 1.12
   jumpMaxSecs: 0.04
   jumpAmt: 2.4
   healAmtMin: 1.8
   healAmtMax: 4.2
-  xDiffTeleportProximityMin: 0.64
+  xDiffTeleportProximityMin: 0.48
   xDiffTeleportMoveMin: 5.6
   xDiffTeleportNearPlayerMin: 2.4
   xDiffTeleportNearPlayerMax: 3.2
   xDiffSummonEnemiesMin: 3.6
   xDiffSummonEnemiesMax: 6.4
+  durationAttackCooldownSecs: 2
+  durationAttackCooldownStartSecs: 1.2
+  durationAttackCooldownStartAnimSecs: 0.4
   durationChargeDelaySecs: 0.56
   durationTeleportMoveDelaySecs: 0.92
   durationSummonEnemiesDelaySecs: 0.84
@@ -24366,6 +24401,8 @@ MonoBehaviour:
   percentHealthPanic: 0.32
   chanceToHealAgain: 0.2
   chanceToSummonAgain: 0.08
+  tCheckAttack: {fileID: 1919420263}
+  distCheckAttack: 0.36
   healthBar: {fileID: 1806737758}
   healthMax: 27
   durationDespawnAfterDeathSecs: 2.42
@@ -24387,6 +24424,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 905627822}
+  - {fileID: 1919420263}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!70 &1949018229

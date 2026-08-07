@@ -12,5 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cef69c43846cf044b19187c348836b3, type: 3}
   m_Name: SummonSummon2Idle
   m_EditorClassIdentifier: Assembly-CSharp::DataKingBossAnim
-  clips: []
+  clips:
+  - {fileID: 7400000, guid: 1ec66ee3e58172f4ab20cbd760de06c2, type: 2}
+  - {fileID: 7400000, guid: b59b000facfaf924f836664176475c6a, type: 2}
   posOffset: {x: 0, y: 0.3}
