@@ -26,7 +26,6 @@ public class Monster : MonoBehaviour
     [SerializeField] private float healthMax = 3.6f;
 
     [SerializeField] private float speedMoveMax = 2.2f;
-    [SerializeField] private float showMovingMin = 0.6f;
 
     [SerializeField] private float xDiffMoveMin = 0.84f;
     [SerializeField] private float xDiffStopChasing = 0.72f;
@@ -141,13 +140,16 @@ public class Monster : MonoBehaviour
             {
                 float yDiff = tPlayer.position.y - transform.position.y;
 
-                if (Mathf.Abs(xDiff) < xDiffMoveMin && Mathf.Abs(yDiff) < yDiffCanAttack && !GameManager.Instance.IsDead)
+                bool isMoving = Mathf.Abs(xDiff) > xDiffMoveMin;
+                if (!isMoving && Mathf.Abs(yDiff) < yDiffCanAttack && !GameManager.Instance.IsDead)
                 {
                     state = STATE.ATTACK;
 
                     timeAttackCooldownSecs = durationAttackCooldownStartSecs;
                     isPlayingAnimAttack = false;
                 }
+
+                animator.SetBool(idBIsMoving, isMoving);
 
                 break;
             }
@@ -203,15 +205,14 @@ public class Monster : MonoBehaviour
     {
         Transform tPlayer = GameManager.Instance.Player.transform;
 
-        Vector2 posPrev = body.position;
-        Vector2 pos     = body.position;
-
         // do current state
         switch (state)
         {
             case STATE.CHASE:
             {
                 if (timeSpawnDelaySecs > 0.0f) break;
+
+                Vector2 pos = body.position;
 
                 float xDiff = tPlayer.position.x - transform.position.x;
                 pos.x += Mathf.Sign(xDiff) * Mathf.Min(Mathf.Abs(xDiff) - xDiffStopChasing * xDiffStartActionFactor, speedMoveMax) * Time.fixedDeltaTime;
@@ -221,8 +222,6 @@ public class Monster : MonoBehaviour
                 break;
             }
         }
-
-        animator.SetBool(idBIsMoving, Mathf.Abs(pos.x - posPrev.x) > showMovingMin);
     }
 
     private void OnDrawGizmosSelected()

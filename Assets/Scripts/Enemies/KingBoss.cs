@@ -46,7 +46,6 @@ public class KingBoss : MonoBehaviour
     [SerializeField] private float durationSummonEnemiesPostNoActionSecs = 2.24f;
 
     [SerializeField] private float speedMoveMax = 2.8f;
-    [SerializeField] private float showMovingMin = 0.6f;
 
     [SerializeField] private float xDiffMoveMin = 1.64f;
     [SerializeField] private float xDiffStopChasing = 1.36f;
@@ -250,9 +249,22 @@ public class KingBoss : MonoBehaviour
                     if (state == STATE.SUMMON) hasSummoned = true;
                 }
 
-                if (state == STATE.CHASE || GameManager.Instance.IsDead)
+                float yDiff = tPlayer.position.y - transform.position.y;
+
+                if (state == STATE.CHASE)
                 {
-                    if (Mathf.Abs(xDiff) < xDiffStopChasing) state = STATE.IDLE;
+                    bool isMoving = Mathf.Abs(xDiff) > xDiffMoveMin;
+                    if (!isMoving && Mathf.Abs(yDiff) < yDiffCanAttack && !GameManager.Instance.IsDead)
+                    {
+                        state = STATE.ATTACK;
+
+                        timeAttackCooldownSecs = durationAttackCooldownStartSecs;
+                        isPlayingAnimAttack = false;
+                    }
+
+                    animator.SetBool(idBIsMoving, isMoving);
+
+                    if (Mathf.Abs(xDiff) < xDiffStopChasing || GameManager.Instance.IsDead) state = STATE.IDLE;
                     break;
                 }
 
@@ -261,8 +273,6 @@ public class KingBoss : MonoBehaviour
                     state = STATE.CHASE;
                     break;
                 }
-
-                float yDiff = tPlayer.position.y - transform.position.y;
 
                 if (Mathf.Abs(xDiff) < xDiffMoveMin && Mathf.Abs(yDiff) < yDiffCanAttack && !GameManager.Instance.IsDead)
                 {
@@ -339,14 +349,13 @@ public class KingBoss : MonoBehaviour
     {
         Transform tPlayer = GameManager.Instance.Player.transform;
 
-        Vector2 posPrev = body.position;
-        Vector2 pos = body.position;
-
         // do current state
         switch (state)
         {
             case STATE.CHASE:
             {
+                Vector2 pos = body.position;
+
                 float xDiff = tPlayer.position.x - transform.position.x;
                 pos.x += Mathf.Sign(xDiff) * Mathf.Min(Mathf.Abs(xDiff) - xDiffStopChasing * xDiffStartActionFactor, speedMoveMax) * Time.fixedDeltaTime;
 
@@ -367,8 +376,6 @@ public class KingBoss : MonoBehaviour
         isGrounded =
             Physics2D.Raycast(posCheckGround + Vector2.left * collider.size / 2.0f, Vector2.down, distCheckCollider, maskTerrain) ||
             Physics2D.Raycast(posCheckGround + Vector2.right * collider.size / 2.0f, Vector2.down, distCheckCollider, maskTerrain);
-
-        isMoving = Mathf.Abs(pos.x - posPrev.x) > showMovingMin;
 
         bool wallIsReallyInFront = false;
 
