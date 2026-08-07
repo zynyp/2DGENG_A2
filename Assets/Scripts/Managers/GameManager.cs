@@ -144,6 +144,11 @@ public class GameManager : MonoBehaviour
 
         Scene = scene;
 
+        Invoke(nameof(DoPostSwitchScene), 0.1f);
+    }
+
+    private void DoPostSwitchScene()
+    {
         tCheckpoints = GameObject.Find("Checkpoints").transform;
         Player.transform.position = tCheckpoints.GetChild(0).position;
 
@@ -152,12 +157,12 @@ public class GameManager : MonoBehaviour
         float hAdditional = zCamera * 2 * Mathf.Tan(camera.fieldOfView / 2.0f * Mathf.Deg2Rad);
         float wAdditional = hAdditional * camera.aspect;
 
-        cameraCollider.size = (Vector2)DataScene.GetSizeConfinerCamera(scene) + new Vector2(wAdditional, hAdditional);
-        cameraCollider.offset = (Vector2)DataScene.GetOffsetConfinerCamera(scene);
+        cameraCollider.size = (Vector2)DataScene.GetSizeConfinerCamera(Scene) + new Vector2(wAdditional, hAdditional);
+        cameraCollider.offset = (Vector2)DataScene.GetOffsetConfinerCamera(Scene);
 
         cameraConfiner.BoundingShape2D = cameraCollider;
 
-        AudioManager.SOUND? soundMusic = DataScene.GetSoundMusic(scene);
+        AudioManager.SOUND? soundMusic = DataScene.GetSoundMusic(Scene);
         SourceMusic = soundMusic == null ? null : AudioManager.Instance.PlayGlobal((AudioManager.SOUND)soundMusic, 0.0f, true);
 
         imgHUDBlack.color = Color.clear;
