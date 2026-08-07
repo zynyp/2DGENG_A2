@@ -14,7 +14,9 @@ public class KingBoss : MonoBehaviour
         IDLE,
 
         CHASE,
+        ATTACK,
 
+        CHARGE,
         TELEPORT,
         SUMMON,
 
@@ -38,19 +40,24 @@ public class KingBoss : MonoBehaviour
 
     private float timePostNoActionSecs;
 
+    [SerializeField] private float durationChargePostNoActionSecs = 1.12f;
+
     [SerializeField] private float durationTeleportMovePostNoActionSecs = 1.92f;
     [SerializeField] private float durationSummonEnemiesPostNoActionSecs = 2.24f;
 
     [SerializeField] private float speedMoveMax = 2.8f;
     [SerializeField] private float showMovingMin = 0.6f;
 
-    [SerializeField] private float xDiffMoveMin = 1.54f;
-    [SerializeField] private float xDiffStopChasing = 1.12f;
+    [SerializeField] private float xDiffMoveMin = 1.64f;
+    [SerializeField] private float xDiffStopChasing = 1.36f;
 
     [SerializeField] private float xDiffStartActionFactor = 0.72f;
 
     [SerializeField] private float jumpMaxSecs = 0.04f;
     [SerializeField] private float jumpAmt     = 2.4f;
+
+    [SerializeField] private float healAmtMin = 1.8f;
+    [SerializeField] private float healAmtMax = 4.2f;
 
     [SerializeField] private float xDiffTeleportProximityMin = 0.64f;
     [SerializeField] private float xDiffTeleportMoveMin = 5.6f;
@@ -60,6 +67,8 @@ public class KingBoss : MonoBehaviour
 
     [SerializeField] private float xDiffSummonEnemiesMin = 3.6f;
     [SerializeField] private float xDiffSummonEnemiesMax = 6.4f;
+
+    [SerializeField] private float durationChargeDelaySecs = 0.56f;
 
     [SerializeField] private float durationTeleportMoveDelaySecs  = 0.92f;
     [SerializeField] private float durationSummonEnemiesDelaySecs = 0.84f;
@@ -71,7 +80,9 @@ public class KingBoss : MonoBehaviour
 
     [SerializeField] private float distBatDetectPlayer = 6.4f;
 
-    [SerializeField] private float percentHealthSummon = 0.32f;
+    [SerializeField] private float percentHealthPanic = 0.32f;
+
+    [SerializeField] private float chanceToHealAgain   = 0.20f;
     [SerializeField] private float chanceToSummonAgain = 0.08f;
 
     [SerializeField] private Healthbar healthBar;
@@ -148,6 +159,17 @@ public class KingBoss : MonoBehaviour
             // setup new state
             switch (state)
             {
+                case STATE.CHARGE:
+                {
+                    timePostNoActionSecs = durationChargePostNoActionSecs;
+
+                    Invoke(nameof(Heal), durationChargeDelaySecs);
+
+                    animator.SetTrigger(idTCharge);
+
+                    break;
+                }
+
                 case STATE.TELEPORT:
                 {
                     timePostNoActionSecs = durationTeleportMovePostNoActionSecs;
@@ -198,8 +220,19 @@ public class KingBoss : MonoBehaviour
                     break;
                 }
 
-                if (Mathf.Abs(xDiff) > xDiffTeleportMoveMin) state = healthCurr / healthMax < percentHealthSummon && (!hasSummoned || Random.value < chanceToSummonAgain) ? STATE.SUMMON : STATE.TELEPORT;
-                if (state == STATE.SUMMON) hasSummoned = true;
+                if (Mathf.Abs(xDiff) > xDiffTeleportMoveMin)
+                {
+                    if (healthCurr / healthMax < percentHealthPanic) state = Random.value switch
+                        {
+                            var rand when                  rand < chanceToHealAgain                                                    => STATE.CHARGE,
+                            var rand when !hasSummoned || (rand > chanceToHealAgain && rand < chanceToHealAgain + chanceToSummonAgain) => STATE.SUMMON,
+
+                            _ => STATE.TELEPORT
+                        };
+                    else state = STATE.TELEPORT;
+
+                    if (state == STATE.SUMMON) hasSummoned = true;
+                }
 
                 if (state == STATE.CHASE)
                 {
@@ -216,6 +249,7 @@ public class KingBoss : MonoBehaviour
                 break;
             }
 
+            case STATE.CHARGE:
             case STATE.TELEPORT:
             case STATE.SUMMON:
             {
@@ -446,5 +480,11 @@ public class KingBoss : MonoBehaviour
 
             enemy.SetActive(true);
         }
+    }
+
+    private void Heal()
+    {
+        healthCurr += Random.Range(healAmtMin, healAmtMax);
+        AudioManager.Instance.PlayLocal(AudioManager.SOUND.BOSS_HEAL, transform.position);
     }
 }

@@ -40,7 +40,9 @@ public class AudioManager : MonoBehaviour
         GROUND_POP_OUT,
         DIVE_DOWN_SWOSH,
 
-        FINISH_GAME
+        FINISH_GAME,
+
+        BOSS_HEAL
     }
 
     public static AudioManager Instance { get; private set; }

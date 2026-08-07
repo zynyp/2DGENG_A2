@@ -24336,30 +24336,35 @@ MonoBehaviour:
     m_Bits: 64
   distCheckCollider: 0.24
   stepCheckIsInTerrain: 0.1
+  durationChargePostNoActionSecs: 1.12
   durationTeleportMovePostNoActionSecs: 1.92
   durationSummonEnemiesPostNoActionSecs: 2.24
   speedMoveMax: 2.8
   showMovingMin: 0.6
-  xDiffMoveMin: 1.54
-  xDiffStopChasing: 1.12
+  xDiffMoveMin: 1.64
+  xDiffStopChasing: 1.36
   xDiffStartActionFactor: 0.72
   jumpMaxSecs: 0.04
   jumpAmt: 2.4
+  healAmtMin: 1.8
+  healAmtMax: 4.2
   xDiffTeleportProximityMin: 0.64
   xDiffTeleportMoveMin: 5.6
   xDiffTeleportNearPlayerMin: 2.4
   xDiffTeleportNearPlayerMax: 3.2
   xDiffSummonEnemiesMin: 3.6
   xDiffSummonEnemiesMax: 6.4
+  durationChargeDelaySecs: 0.56
   durationTeleportMoveDelaySecs: 0.92
-  durationSummonEnemiesDelaySecs: 0.92
+  durationSummonEnemiesDelaySecs: 0.84
   pfEnemies:
   - {fileID: 6260137070632952971, guid: 29e8c3ad40b8879468df4f55079387e6, type: 3}
   - {fileID: 4773817630320084822, guid: b41e52c41e5f9d44a9fde70e177c1680, type: 3}
   nEnemiesToSummonMin: 2
   nEnemiesToSummonMax: 3
   distBatDetectPlayer: 6.4
-  percentHealthSummon: 0.32
+  percentHealthPanic: 0.32
+  chanceToHealAgain: 0.2
   chanceToSummonAgain: 0.08
   healthBar: {fileID: 1806737758}
   healthMax: 27
