@@ -23,15 +23,15 @@ public class DataItem : ScriptableObject
         dictType2Data = new();
     }
 
-    private void OnEnable()
-    {
-        if (dictType2Data.TryGetValue(type, out DataItem _))
-        {
-            Debug.LogWarning($"Item.TYPE.{type} already exists!");
-            dictType2Data[type] = this;
-        }
-        else dictType2Data.Add(type, this);
-    }
+    //private void OnEnable()
+    //{
+    //    if (dictType2Data.TryGetValue(type, out DataItem _))
+    //    {
+    //        Debug.LogWarning($"Item.TYPE.{type} already exists!");
+    //        dictType2Data[type] = this;
+    //    }
+    //    else dictType2Data.Add(type, this);
+    //}
 
     public static IEnumerator WaitUntilReady()
     {
@@ -42,6 +42,16 @@ public class DataItem : ScriptableObject
     {
         if (!IsReady) yield return WaitUntilReady();
         callback();
+    }
+
+    public static void AddEntry(Item.TYPE item, DataItem data)
+    {
+        if (dictType2Data.TryGetValue(item, out DataItem _))
+        {
+            Debug.LogWarning($"Item.TYPE.{item} already exists!");
+            dictType2Data[item] = data;
+        }
+        else dictType2Data.Add(item, data);
     }
 
     public static Sprite GetSprite(Item.TYPE item)

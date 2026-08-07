@@ -25,15 +25,15 @@ public class DataScene : ScriptableObject
         dictType2Data = new();
     }
 
-    private void OnEnable()
-    {
-        if (dictType2Data.TryGetValue(type, out DataScene _))
-        {
-            Debug.LogWarning($"GameManager.SCENE.{type} already exists!");
-            dictType2Data[type] = this;
-        }
-        else dictType2Data.Add(type, this);
-    }
+    //private void OnEnable()
+    //{
+    //    if (dictType2Data.TryGetValue(type, out DataScene _))
+    //    {
+    //        Debug.LogWarning($"GameManager.SCENE.{type} already exists!");
+    //        dictType2Data[type] = this;
+    //    }
+    //    else dictType2Data.Add(type, this);
+    //}
 
     public static IEnumerator WaitUntilReady()
     {
@@ -44,6 +44,16 @@ public class DataScene : ScriptableObject
     {
         if (!IsReady) yield return WaitUntilReady();
         callback();
+    }
+
+    public static void AddEntry(GameManager.SCENE scene, DataScene data)
+    {
+        if (dictType2Data.TryGetValue(scene, out DataScene _))
+        {
+            Debug.LogWarning($"GameManager.SCENE.{scene} already exists!");
+            dictType2Data[scene] = data;
+        }
+        else dictType2Data.Add(scene, data);
     }
 
     public static string GetName(GameManager.SCENE scene)

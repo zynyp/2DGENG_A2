@@ -165,6 +165,8 @@ public class KingBoss : MonoBehaviour
 
     private void Update()
     {
+        if (!DataKingBossAnim.IsReady) return;
+
         if (statePrev != state)
         {
             statePrev = state;

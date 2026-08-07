@@ -28,15 +28,15 @@ public class DataSound : ScriptableObject
         dictType2Data = new();
     }
 
-    private void OnEnable()
-    {
-        if (dictType2Data.TryGetValue(type, out DataSound _))
-        {
-            Debug.LogWarning($"AudioManager.SOUND.{type} already exists!");
-            dictType2Data[type] = this;
-        }
-        else dictType2Data.Add(type, this);
-    }
+    //private void OnEnable()
+    //{
+    //    if (dictType2Data.TryGetValue(type, out DataSound _))
+    //    {
+    //        Debug.LogWarning($"AudioManager.SOUND.{type} already exists!");
+    //        dictType2Data[type] = this;
+    //    }
+    //    else dictType2Data.Add(type, this);
+    //}
 
     public static IEnumerator WaitUntilReady()
     {
@@ -47,6 +47,16 @@ public class DataSound : ScriptableObject
     {
         if (!IsReady) yield return WaitUntilReady();
         callback();
+    }
+
+    public static void AddEntry(AudioManager.SOUND sound, DataSound data)
+    {
+        if (dictType2Data.TryGetValue(sound, out DataSound _))
+        {
+            Debug.LogWarning($"AudioManager.SOUND.{sound} already exists!");
+            dictType2Data[sound] = data;
+        }
+        else dictType2Data.Add(sound, data);
     }
 
     public static AudioClip GetRandomClip(AudioManager.SOUND sound)

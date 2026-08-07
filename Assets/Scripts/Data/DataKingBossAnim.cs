@@ -19,20 +19,20 @@ public class DataKingBossAnim : ScriptableObject
         mapClip2PosOffset = new();
     }
 
-    private void OnEnable()
-    {
-        foreach (AnimationClip clip in clips)
-        {
-            string name = clip.name;
+    //private void OnEnable()
+    //{
+    //    foreach (AnimationClip clip in clips)
+    //    {
+    //        string name = clip.name;
 
-            if (mapClip2PosOffset.TryGetValue(name, out Vector2 _))
-            {
-                Debug.LogWarning($"Animation Clip '{name}' already exists!");
-                mapClip2PosOffset[name] = posOffset;
-            }
-            else mapClip2PosOffset.Add(name, posOffset);
-        }
-    }
+    //        if (mapClip2PosOffset.TryGetValue(name, out Vector2 _))
+    //        {
+    //            Debug.LogWarning($"Animation Clip '{name}' already exists!");
+    //            mapClip2PosOffset[name] = posOffset;
+    //        }
+    //        else mapClip2PosOffset.Add(name, posOffset);
+    //    }
+    //}
 
     public static IEnumerator WaitUntilReady()
     {
@@ -43,6 +43,18 @@ public class DataKingBossAnim : ScriptableObject
     {
         if (!IsReady) yield return WaitUntilReady();
         callback();
+    }
+
+    public static void AddEntry(AnimationClip clip, Vector2 posOffset)
+    {
+        string name = clip.name;
+
+        if (mapClip2PosOffset.TryGetValue(name, out Vector2 _))
+        {
+            Debug.LogWarning($"Animation Clip '{name}' already exists!");
+            mapClip2PosOffset[name] = posOffset;
+        }
+        else mapClip2PosOffset.Add(name, posOffset);
     }
 
     public static Vector2? GetPosOffset(string name)

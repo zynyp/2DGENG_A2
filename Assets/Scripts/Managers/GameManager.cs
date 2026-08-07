@@ -103,13 +103,20 @@ public class GameManager : MonoBehaviour
 
         impulseSource = GetComponent<CinemachineImpulseSource>();
 
-        Resources.LoadAll<DataSound>("");
-        Resources.LoadAll<DataItem >("");
+        DataSound[] soundData = Resources.LoadAll<DataSound>("");
+        foreach (DataSound data in soundData) DataSound.AddEntry(data.type, data);
 
-        Resources.LoadAll<DataScene>("");
+        DataItem[] itemData = Resources.LoadAll<DataItem>("");
+        foreach (DataItem data in itemData) DataItem.AddEntry(data.type, data);
 
-        Resources.LoadAll<DataKingBossAnim>("");
+        DataScene[] sceneData = Resources.LoadAll<DataScene>("");
+        foreach (DataScene data in sceneData) DataScene.AddEntry(data.type, data);
 
+        DataKingBossAnim[] kingBossAnimData = Resources.LoadAll<DataKingBossAnim>("");
+        foreach (DataKingBossAnim data in kingBossAnimData)
+            foreach (AnimationClip clip in data.clips) DataKingBossAnim.AddEntry(clip, data.posOffset);
+
+        SceneManager.sceneLoaded += (Scene scene, LoadSceneMode mode) => DoPostSwitchScene();
         StartCoroutine(DataScene.WaitUntilReady(() => StartCoroutine(AudioManager.WaitUntilReady(() => SwitchScene(sceneInitial)))));
     }
 
@@ -137,14 +144,14 @@ public class GameManager : MonoBehaviour
 
     public void SwitchScene(SCENE scene)
     {
+        Scene = scene;
+        
         if (SourceMusic != null) AudioManager.Instance.Stop(SourceMusic);
 
         SCENE? sceneCurr = DataScene.GetSceneFromName(SceneManager.GetActiveScene().name);
-        if (sceneCurr != scene) SceneManager.LoadScene(DataScene.GetName(scene));
 
-        Scene = scene;
-
-        Invoke(nameof(DoPostSwitchScene), 0.1f);
+        if (sceneCurr == scene) DoPostSwitchScene();
+        else SceneManager.LoadScene(DataScene.GetName(scene));
     }
 
     private void DoPostSwitchScene()
