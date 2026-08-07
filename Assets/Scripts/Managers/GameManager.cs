@@ -116,7 +116,6 @@ public class GameManager : MonoBehaviour
         foreach (DataKingBossAnim data in kingBossAnimData)
             foreach (AnimationClip clip in data.clips) DataKingBossAnim.AddEntry(clip, data.posOffset);
 
-        SceneManager.sceneLoaded += (Scene scene, LoadSceneMode mode) => DoPostSwitchScene();
         StartCoroutine(DataScene.WaitUntilReady(() => StartCoroutine(AudioManager.WaitUntilReady(() => SwitchScene(sceneInitial)))));
     }
 
@@ -149,9 +148,9 @@ public class GameManager : MonoBehaviour
         if (SourceMusic != null) AudioManager.Instance.Stop(SourceMusic);
 
         SCENE? sceneCurr = DataScene.GetSceneFromName(SceneManager.GetActiveScene().name);
+        if (sceneCurr != scene) SceneManager.LoadScene(DataScene.GetName(scene));
 
-        if (sceneCurr == scene) DoPostSwitchScene();
-        else SceneManager.LoadScene(DataScene.GetName(scene));
+        Invoke(nameof(DoPostSwitchScene), 0.1f);
     }
 
     private void DoPostSwitchScene()
