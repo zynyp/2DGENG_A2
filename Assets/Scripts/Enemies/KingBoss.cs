@@ -13,6 +13,8 @@ public class KingBoss : MonoBehaviour
     {
         IDLE,
 
+        CHASE,
+
         TELEPORT,
         SUMMON,
 
@@ -30,16 +32,27 @@ public class KingBoss : MonoBehaviour
     [SerializeField] private Vector2 sizeArena;
 
     [SerializeField] private LayerMask maskTerrain;
-    [SerializeField] private float distCheckIsGrounded = 0.24f;
+    [SerializeField] private float distCheckCollider = 0.24f;
 
     [SerializeField] private float stepCheckIsInTerrain = 0.1f;
 
     private float timePostNoActionSecs;
 
-    [SerializeField] private float durationTeleportMovePostNoActionSecs = 2.92f;
+    [SerializeField] private float durationTeleportMovePostNoActionSecs = 1.92f;
     [SerializeField] private float durationSummonEnemiesPostNoActionSecs = 2.24f;
 
-    [SerializeField] private float xDiffTeleportProximityMin = 0.8f;
+    [SerializeField] private float speedMoveMax = 2.8f;
+    [SerializeField] private float showMovingMin = 0.6f;
+
+    [SerializeField] private float xDiffMoveMin = 1.54f;
+    [SerializeField] private float xDiffStopChasing = 1.12f;
+
+    [SerializeField] private float xDiffStartActionFactor = 0.72f;
+
+    [SerializeField] private float jumpMaxSecs = 0.04f;
+    [SerializeField] private float jumpAmt     = 2.4f;
+
+    [SerializeField] private float xDiffTeleportProximityMin = 0.64f;
     [SerializeField] private float xDiffTeleportMoveMin = 5.6f;
 
     [SerializeField] private float xDiffTeleportNearPlayerMin = 2.4f;
@@ -77,13 +90,17 @@ public class KingBoss : MonoBehaviour
     private STATE state;
     private STATE statePrev;
 
+    private float timeFallingSecs;
+
     private bool isGrounded;
     private bool isMoving  ;
 
+    private bool isWallInFront;
+
     private bool hasSummoned;
 
-    private static readonly int idTAttackJump = Animator.StringToHash("tAttackJump");
-    private static readonly int idTAttackDash = Animator.StringToHash("tAttackDash");
+    private static readonly int idTAttack = Animator.StringToHash("tAttack");
+    private static readonly int idTCharge = Animator.StringToHash("tCharge");
 
     private static readonly int idTTeleport = Animator.StringToHash("tTeleport");
     private static readonly int idTSummon = Animator.StringToHash("tSummon");
@@ -92,7 +109,7 @@ public class KingBoss : MonoBehaviour
     private static readonly int idBIsGrounded = Animator.StringToHash("bIsGrounded");
     private static readonly int idBIsMoving = Animator.StringToHash("bIsMoving");
 
-    private static readonly int isFVelY = Animator.StringToHash("fVelY");
+    private static readonly int idFVelY = Animator.StringToHash("fVelY");
 
     private void Awake()
     {
@@ -107,8 +124,12 @@ public class KingBoss : MonoBehaviour
         state = STATE.IDLE;
         statePrev = (STATE)Enum.GetValues(typeof(STATE)).Length;
 
+        timeFallingSecs = 0.0f;
+
         isGrounded = false;
         isMoving   = false;
+
+        isWallInFront = false;
 
         hasSummoned = false;
 
@@ -164,6 +185,7 @@ public class KingBoss : MonoBehaviour
         switch (state)
         {
             case STATE.IDLE:
+            case STATE.CHASE:
             {
                 float xDiff = tPlayer.position.x - transform.position.x;
                 tSprite.localScale = new Vector3(Mathf.Sign(xDiff), 1.0f, 1.0f);
@@ -179,6 +201,18 @@ public class KingBoss : MonoBehaviour
                 if (Mathf.Abs(xDiff) > xDiffTeleportMoveMin) state = healthCurr / healthMax < percentHealthSummon && (!hasSummoned || Random.value < chanceToSummonAgain) ? STATE.SUMMON : STATE.TELEPORT;
                 if (state == STATE.SUMMON) hasSummoned = true;
 
+                if (state == STATE.CHASE)
+                {
+                    if (Mathf.Abs(xDiff) < xDiffStopChasing) state = STATE.IDLE;
+                    break;
+                }
+
+                if (Mathf.Abs(xDiff) > xDiffMoveMin && Mathf.Abs(xDiff) < xDiffTeleportMoveMin)
+                {
+                    state = STATE.CHASE;
+                    break;
+                }
+
                 break;
             }
 
@@ -192,6 +226,8 @@ public class KingBoss : MonoBehaviour
 
         animator.SetBool(idBIsGrounded, isGrounded);
         animator.SetBool(idBIsMoving  , isMoving  );
+
+        animator.SetFloat(idFVelY, body.linearVelocityY);
 
         if (healthBar != null)
         {
@@ -208,8 +244,63 @@ public class KingBoss : MonoBehaviour
 
     private void FixedUpdate()
     {
+        Transform tPlayer = GameManager.Instance.Player.transform;
+
+        Vector2 posPrev = body.position;
+        Vector2 pos = body.position;
+
+        // do current state
+        switch (state)
+        {
+            case STATE.CHASE:
+            {
+                float xDiff = tPlayer.position.x - transform.position.x;
+                pos.x += Mathf.Sign(xDiff) * Mathf.Min(Mathf.Abs(xDiff) - xDiffStopChasing * xDiffStartActionFactor, speedMoveMax) * Time.fixedDeltaTime;
+
+                body.position = pos;
+
+                if (isGrounded && Mathf.Abs(body.linearVelocityY) < 0.01f) timeFallingSecs = 0.0f;
+                else timeFallingSecs += Time.fixedDeltaTime;
+
+                if (isWallInFront && timeFallingSecs < jumpMaxSecs) body.AddForceY(jumpAmt, ForceMode2D.Impulse);
+
+                break;
+            }
+        }
+
+        Vector2 posCheckForward = body.position + Vector2.right * collider.size / 2.0f * Mathf.Sign(tSprite.localScale.x) + collider.offset;
         Vector2 posCheckGround = body.position + Vector2.down * collider.size / 2.0f + collider.offset;
-        isGrounded = Physics2D.Raycast(posCheckGround, Vector2.down, distCheckIsGrounded, maskTerrain);
+
+        isGrounded =
+            Physics2D.Raycast(posCheckGround + Vector2.left * collider.size / 2.0f, Vector2.down, distCheckCollider, maskTerrain) ||
+            Physics2D.Raycast(posCheckGround + Vector2.right * collider.size / 2.0f, Vector2.down, distCheckCollider, maskTerrain);
+
+        isMoving = Mathf.Abs(pos.x - posPrev.x) > showMovingMin;
+
+        bool wallIsReallyInFront = false;
+
+        RaycastHit2D[] hits = Physics2D.RaycastAll(posCheckForward + Vector2.up * 0.84f * collider.size / 2.0f, Vector2.right * Mathf.Sign(transform.localScale.x), distCheckCollider, maskTerrain);
+        foreach (RaycastHit2D hit in hits)
+        {
+            if (hit.transform.name.Contains("Platform")) continue;
+
+            wallIsReallyInFront = true;
+            break;
+        }
+
+        if (!wallIsReallyInFront)
+        {
+            hits = Physics2D.RaycastAll(posCheckForward + Vector2.down * 0.84f * collider.size / 2.0f, Vector2.right * Mathf.Sign(transform.localScale.x), distCheckCollider, maskTerrain);
+            foreach (RaycastHit2D hit in hits)
+            {
+                if (hit.transform.name.Contains("Platform")) continue;
+
+                wallIsReallyInFront = true;
+                break;
+            }
+        }
+
+        isWallInFront = wallIsReallyInFront;
     }
 
     private void LateUpdate()
@@ -230,14 +321,27 @@ public class KingBoss : MonoBehaviour
         if (body == null) body = GetComponent<Rigidbody2D>();
         if (collider == null) collider = GetComponent<CapsuleCollider2D>();
 
+        Vector2 posCheckForward = body.position + Vector2.right * collider.size / 2.0f * Mathf.Sign(tSprite.localScale.x) + collider.offset ;
         Vector2 posCheckGround = body.position + Vector2.down * collider.size / 2.0f + collider.offset;
 
         Gizmos.color = Color.blue;
-        Gizmos.DrawSphere(posCheckGround, distCheckIsGrounded);
+
+        Gizmos.DrawSphere(posCheckForward + Vector2.up * collider.size / 2.0f, distCheckCollider);
+        Gizmos.DrawSphere(posCheckForward + Vector2.down * collider.size / 2.0f, distCheckCollider);
+
+        Gizmos.DrawSphere(posCheckGround + Vector2.left * collider.size / 2.0f, distCheckCollider);
+        Gizmos.DrawSphere(posCheckGround + Vector2.right * collider.size / 2.0f, distCheckCollider);
+
+        Gizmos.color = isWallInFront ? Color.green : Color.red;
+
+        Gizmos.DrawLine(posCheckForward + Vector2.up * collider.size / 2.0f, posCheckForward + Vector2.up * collider.size / 2.0f + distCheckCollider * Mathf.Sign(transform.localScale.x) * Vector2.right);
+        Gizmos.DrawLine(posCheckForward + Vector2.down * collider.size / 2.0f, posCheckForward + Vector2.down * collider.size / 2.0f + distCheckCollider * Mathf.Sign(transform.localScale.x) * Vector2.right);
 
         Gizmos.color = isGrounded ? Color.green : Color.red;
-        Gizmos.DrawLine(posCheckGround, posCheckGround + distCheckIsGrounded * Vector2.down);
-        
+
+        Gizmos.DrawLine(posCheckGround + Vector2.left * collider.size / 2.0f, posCheckGround + Vector2.left * collider.size / 2.0f + distCheckCollider * Vector2.down);
+        Gizmos.DrawLine(posCheckGround + Vector2.right * collider.size / 2.0f, posCheckGround + Vector2.right * collider.size / 2.0f + distCheckCollider * Vector2.down);
+
         Gizmos.color = Color.blue;
         Gizmos.DrawSphere(posArena, 0.1f);
 
